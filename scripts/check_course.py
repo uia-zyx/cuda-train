@@ -4,7 +4,11 @@ import re
 root=Path(__file__).resolve().parents[1]
 for p in root.rglob("*.md"):
     if "build" in p.parts:continue
-    for target in re.findall(r"\]\(([^ )]+)\)",p.read_text()):
+    # Code examples may contain C++/Triton expressions like kernel[grid](...).
+    # Fenced and inline literals are not Markdown navigation links.
+    content=re.sub(r"(?ms)^\s*```[^\n]*\n.*?^\s*```\s*$","",p.read_text())
+    content=re.sub(r"`[^`\n]*`","",content)
+    for target in re.findall(r"\]\(([^ )]+)\)",content):
         if target.startswith(("https://","http://","#","mailto:")):continue
         path=(p.parent/target.split("#")[0]).resolve()
         if not path.exists():raise SystemExit(f"Broken link: {p.relative_to(root)} -> {target}")

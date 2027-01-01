@@ -9,6 +9,10 @@ class MathLabsTests(unittest.TestCase):
         for d in LESSONS:
             with self.subTest(lesson=d.name):
                 runpy.run_path(str(d/"math_lab.py"),run_name="__main__")
+    def test_additional_engineering_labs(self):
+        for rel in ("03-math/cs_lab.py","08-profiling/metrics_lab.py","10-transformers/llm_algorithms.py","14-serving/cluster_lab.py","15-capstone/model_adapter_lab.py"):
+            with self.subTest(lab=rel):
+                runpy.run_path(str(ROOT/"lessons"/rel),run_name="__main__")
     def test_quizzes(self):
         for d in LESSONS:
             with self.subTest(lesson=d.name):

@@ -1,0 +1,73 @@
+# Ready images from GHCR; source edits and local caches stay in your checkout.
+name: cuda-train-dev
+x-dev-common: &dev-common
+  platform: linux/amd64
+  init: true
+  working_dir: /course
+  user: "${CUDA_TRAIN_UID:-1000}:${CUDA_TRAIN_GID:-1000}"
+  stdin_open: true
+  tty: true
+  command: ["/bin/sh", "-c", "sleep infinity"]
+  shm_size: "1gb"
+  volumes:
+    - .:/course
+  environment:
+    HOME: /tmp
+    USER: student
+    LOGNAME: student
+    XDG_CACHE_HOME: /course/.cuda-train-cache
+    HF_HOME: /course/.cuda-train-cache/hf
+    TORCH_EXTENSIONS_DIR: /course/.cuda-train-cache/torch-extensions
+    TRITON_CACHE_DIR: /course/.cuda-train-cache/triton
+    PYTHONDONTWRITEBYTECODE: "1"
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+services:
+  cuda-dev:
+    <<: *dev-common
+    profiles: [cuda]
+    image: "${CUDA_TRAIN_CUDA_IMAGE:-ghcr.io/uia-zyx/cuda-train-cuda-dev:cuda12.8-v1}"
+  llm-dev:
+    <<: *dev-common
+    profiles: [llm]
+    image: "${CUDA_TRAIN_LLM_IMAGE:-ghcr.io/uia-zyx/cuda-train-llm-dev:torch2.10-cu128-v1}"
+  # Explicitly opt in. This is a separate official serving image; its
+  # dependencies cannot change the PyTorch/Triton dev environment.
+  llm-server:
+    profiles: [serving]
+    platform: linux/amd64
+    image: "${CUDA_TRAIN_SERVER_IMAGE:-vllm/vllm-openai:v0.11.2@sha256:2c908d5a84ed251b6a17d179f42d06df1aff353007779ac5eecd8a0ea3fe9331}"
+    init: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    shm_size: "1gb"
+    volumes:
+      - llm-model-cache:/root/.cache/huggingface
+    command:
+      - "--model"
+      - "${CUDA_TRAIN_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--max-model-len"
+      - "2048"
+      - "--max-num-seqs"
+      - "8"
+      - "--gpu-memory-utilization"
+      - "0.75"
+      - "--enforce-eager"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+volumes:
+  llm-model-cache:

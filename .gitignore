@@ -9,3 +9,5 @@ __pycache__/
 *.jsonl
 reports/
 .env
+
+.cuda-train-cache/

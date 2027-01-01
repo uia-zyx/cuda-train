@@ -1,0 +1,7 @@
+# The CUDA-enabled torch wheel and its matching Triton dependency are installed
+# separately from the official PyTorch CUDA index, not replaced by PyPI torch.
+numpy==2.2.6
+transformers==4.57.6
+accelerate==1.12.0
+datasets==4.5.0
+safetensors==0.7.0

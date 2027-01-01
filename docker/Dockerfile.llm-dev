@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1
+# Same CUDA 12.8 toolchain as the cu128 PyTorch wheel, without duplicating
+# cuBLAS/cuDNN/NCCL runtimes already provided by the wheel.
+ARG CUDA_BASE_IMAGE=nvidia/cuda:12.8.1-base-ubuntu22.04@sha256:001469ea0f3dec85a1ca929aeea3b58ae369d4c11228b10aec1f642bb6ca7a6f
+FROM ${CUDA_BASE_IMAGE}
+ARG CUDA_TOOLKIT_MM=12.8
+ARG WITH_NSIGHT=0
+ARG TORCH_VERSION=2.10.0+cu128
+ARG PYTORCH_INDEX=https://download.pytorch.org/whl/cu128
+ARG EXTENSION_ARCH=8.6
+ENV CUDA_HOME=/usr/local/cuda-${CUDA_TOOLKIT_MM} \
+    VIRTUAL_ENV=/opt/venv \
+    PATH=/opt/venv/bin:/usr/local/cuda-${CUDA_TOOLKIT_MM}/bin:${PATH} \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+COPY docker/install-toolkit.sh /tmp/install-toolkit.sh
+RUN bash /tmp/install-toolkit.sh llm "${CUDA_TOOLKIT_MM}" "${WITH_NSIGHT}" && rm /tmp/install-toolkit.sh && python3 -m venv /opt/venv
+# Install torch from its official CUDA index; torch itself pins compatible Triton.
+RUN python -m pip install --no-cache-dir --index-url "${PYTORCH_INDEX}" "torch==${TORCH_VERSION}"
+COPY docker/requirements-llm.txt /tmp/requirements-llm.txt
+RUN python -m pip install --no-cache-dir --index-url https://pypi.org/simple -r /tmp/requirements-llm.txt && python -m pip check && rm /tmp/requirements-llm.txt
+COPY docker/bridge-wheel-headers.py /tmp/bridge-wheel-headers.py
+RUN python /tmp/bridge-wheel-headers.py && rm /tmp/bridge-wheel-headers.py
+LABEL org.opencontainers.image.source="https://github.com/uia-zyx/cuda-train" \
+      org.opencontainers.image.description="CUDA Train LLM/PyTorch/Triton development environment"
+WORKDIR /course
+COPY --chown=1000:1000 . .
+# Compile the actual course custom op for sm_86, validate imports/autograd,
+# and run real CPU-only PyTorch examples. No model weights are downloaded.
+RUN set -eu; \
+    EXPECTED_CUDA="${CUDA_TOOLKIT_MM}" TORCH_CUDA_ARCH_LIST="${EXTENSION_ARCH}" MAX_JOBS=2 python docker/smoke-llm.py; \
+    make clean; make cpu-test python-test; make clean; \
+    OMP_NUM_THREADS=2 python lessons/11-pytorch/tiny_train.py --device cpu --steps 2; \
+    OMP_NUM_THREADS=2 python lessons/11-pytorch/attention.py --device cpu --tokens 16; \
+    OMP_NUM_THREADS=1 torchrun --standalone --nproc-per-node=2 lessons/13-distributed/collectives.py --backend gloo
+RUN chown 1000:1000 /course
+ENV HOME=/tmp
+USER 1000:1000
+CMD ["/bin/bash"]

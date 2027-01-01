@@ -6,6 +6,7 @@ import html
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -13,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = (
     ("README.md", "theory", "Теория"),
     ("DEEP_DIVE.md", "deep", "Углубление и математика"),
+    ("TERMS.md", "terms", "Термины"),
+    ("VISUAL.md", "visual", "Наглядно"),
+    ("CODE_GUIDE.md", "code-guide", "Разбор кода"),
     ("PRACTICE.md", "practice", "Практика"),
     ("QUESTIONS.md", "questions", "Самопроверка"),
     ("ANSWERS.md", "answers", "Разбор ответов"),
@@ -20,6 +24,14 @@ SECTIONS = (
 DOCS = {
     "PLAN.md": "План обучения",
     "ROADMAP.md": "Полная дорожная карта (52 недели)",
+    "CS_FOUNDATIONS.md": "Основы информатики",
+    "CPP_SYNTAX.md": "Синтаксис C++ и CUDA",
+    "GLOSSARY.md": "Словарь терминов",
+    "RESEARCH.md": "Исследования и реальные проекты",
+    "JOB_TRACK.md": "Профессия CUDA-инженера",
+    "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
+    "METRICS.md": "Справочник метрик",
+    "docker/README.md": "Docker и воспроизводимый запуск",
     "EXAMPLES.md": "Все примеры",
     "INTERVIEW.md": "Собеседование",
     "SOURCES.md": "Источники",
@@ -27,7 +39,7 @@ DOCS = {
     "projects/BENCHMARK.md": "Шаблон измерений",
     "README.md": "О курсе",
 }
-CODE_SUFFIXES = {".cpp", ".hpp", ".h", ".cu", ".cuh", ".py", ".sh", ".json", ".txt"}
+CODE_SUFFIXES = {".c", ".cc", ".cxx", ".cpp", ".hpp", ".h", ".cu", ".cuh", ".py", ".sh", ".bash", ".json", ".txt", ".mk"}
 GITHUB = "https://github.com/uia-zyx/cuda-train/blob/main/"
 SECTIONS_BY_FILE = {name: key for name, key, _ in SECTIONS}
 E = lambda s: html.escape(str(s), quote=True)
@@ -52,13 +64,109 @@ def url_for(root: Path, source: Path, value: str) -> str:
     if len(parts) == 3 and parts[0] == "lessons":
         if parts[2] in SECTIONS_BY_FILE:
             return f"#lesson/{quote(parts[1])}/{SECTIONS_BY_FILE[parts[2]]}"
+        if dest.suffix == ".md" and dest.is_file():
+            return f"#lesson/{quote(parts[1])}/{quote(dest.stem.lower())}"
         if dest.suffix in CODE_SUFFIXES or dest.name == "Makefile":
             return f"#lesson/{quote(parts[1])}/code/{quote(parts[2])}"
     return GITHUB + quote(rel, safe="/")
 
+SVG_NS = "http://www.w3.org/2000/svg"
+XLINK_NS = "http://www.w3.org/1999/xlink"
+XML_NS = "http://www.w3.org/XML/1998/namespace"
+SVG_TAGS = {
+    "svg", "g", "defs", "title", "desc", "path", "rect", "circle", "ellipse", "line",
+    "polyline", "polygon", "text", "tspan", "marker", "linearGradient", "radialGradient",
+    "stop", "clipPath", "mask", "pattern", "use", "symbol",
+}
+SVG_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.svg$")
+LOCAL_REF = re.compile(r"#[A-Za-z_][A-Za-z0-9_.:-]*$")
+URL_REF = re.compile(r"url\(\s*['\"]?(#[A-Za-z_][A-Za-z0-9_.:-]*)['\"]?\s*\)", re.I)
+
+def validate_svg(path: Path) -> None:
+    """Accept only self-contained static vector diagrams. No HTML, CSS or remote refs."""
+    raw = path.read_bytes()
+    if len(raw) > 512_000 or re.search(rb"<!\s*(?:DOCTYPE|ENTITY)|<\?xml-stylesheet", raw, re.I):
+        raise ValueError(f"{path}: SVG too large or contains prohibited XML declarations")
+    try:
+        tree = ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise ValueError(f"{path}: malformed SVG: {exc}") from exc
+    if tree.tag != f"{{{SVG_NS}}}svg":
+        raise ValueError(f"{path}: expected an SVG root with SVG namespace")
+    for elem in tree.iter():
+        if not isinstance(elem.tag, str) or not elem.tag.startswith(f"{{{SVG_NS}}}") or elem.tag.rsplit("}",1)[-1] not in SVG_TAGS:
+            raise ValueError(f"{path}: prohibited SVG element {elem.tag}")
+        for key, value in elem.attrib.items():
+            local = key.rsplit("}",1)[-1].lower()
+            namespace = key[1:].split("}",1)[0] if key.startswith("{") else ""
+            if namespace and namespace not in (XLINK_NS, XML_NS):
+                raise ValueError(f"{path}: invalid SVG attribute namespace")
+            if local.startswith("on") or local in ("base", "src", "srcset"):
+                raise ValueError(f"{path}: prohibited SVG attribute {key}")
+            if local == "href":
+                if not LOCAL_REF.fullmatch(value):
+                    raise ValueError(f"{path}: external SVG href forbidden")
+            elif re.search(r"javascript\s*:|data\s*:|https?\s*:|@import|expression\s*\(|\\", value, re.I):
+                raise ValueError(f"{path}: prohibited SVG resource")
+            elif "url(" in re.sub(r"\s+", "", value.lower()):
+                stripped = URL_REF.sub("", value)
+                if re.search(r"url\s*\(", stripped, re.I):
+                    raise ValueError(f"{path}: SVG URL must reference a local id")
+    # Image is served as a separate document, never inserted into DOM.
+    # ElementTree does not preserve processing instructions; disallow all except XML header.
+    cleaned = re.sub(rb"^\s*<\?xml\s+[^?]*\?>", b"", raw, count=1, flags=re.I)
+    if b"<?" in cleaned:
+        raise ValueError(f"{path}: prohibited processing instruction")
+
+def diagram_path(root: Path, source: Path, value: str) -> Path | None:
+    try:
+        u = urlsplit(value)
+        if u.scheme or u.netloc or u.query or u.fragment:
+            return None
+        folder = (root / "docs" / "diagrams").resolve()
+        expected = root / "docs" / "diagrams"
+        if folder != expected or not folder.is_dir():
+            return None
+        p = (source.parent / u.path).resolve()
+        if p.parent != folder or not SVG_NAME.fullmatch(p.name) or not p.is_file():
+            return None
+        if (source.parent / u.path).is_symlink():
+            return None
+        return p
+    except (ValueError, OSError):
+        return None
+
+def diagram_html(root: Path, source: Path, alt: str, link: str) -> str:
+    p = diagram_path(root, source, link)
+    if p is None:
+        return '<span class="diagram-unavailable">Диаграмма недоступна: ' + E(alt) + '</span>'
+    validate_svg(p)
+    href = "./diagrams/" + quote(p.name)
+    return (f'<span class="diagram"><a href="{E(href)}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="{E(alt)} — открыть изображение полностью"><img src="{E(href)}" '
+            f'alt="{E(alt)}" loading="lazy" decoding="async"></a>'
+            f'<span class="diagram-caption">{E(alt)} · нажмите для увеличения ↗</span></span>')
+
+def copy_diagrams(root: Path, out: Path) -> int:
+    folder = root / "docs" / "diagrams"
+    if not folder.exists():
+        return 0
+    if folder.resolve() != folder:
+        raise ValueError("docs/diagrams must be a real repository directory")
+    dest = out / "diagrams"
+    dest.mkdir(exist_ok=True)
+    count = 0
+    for p in sorted(folder.glob("*.svg")):
+        if p.is_symlink() or not SVG_NAME.fullmatch(p.name):
+            raise ValueError(f"{p}: unsafe diagram filename or symlink")
+        validate_svg(p)
+        shutil.copy2(p, dest / p.name)
+        count += 1
+    return count
+
 def inline(text: str, root: Path, source: Path) -> str:
     """Subset of Markdown used in course, always escaping untrusted HTML."""
-    pattern = re.compile(r"(`[^`\n]+`|\[[^\]\n]+\]\([^)\n]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*)")
+    pattern = re.compile(r"(!?\[[^\]\n]+\]\([^)\n]+\)|`[^`\n]+`|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*)")
     result = []
     pos = 0
     for m in pattern.finditer(text):
@@ -66,6 +174,10 @@ def inline(text: str, root: Path, source: Path) -> str:
         item = m.group()
         if item.startswith("`"):
             result.append("<code>" + E(item[1:-1]) + "</code>")
+        elif item.startswith("!["):
+            mm = re.match(r"!\[([^]]+)\]\((.+)\)$", item)
+            assert mm
+            result.append(diagram_html(root, source, *mm.groups()))
         elif item.startswith("["):
             mm = re.match(r"\[([^]]+)\]\((.+)\)$", item)
             assert mm
@@ -109,7 +221,7 @@ def md_html(text: str, root: Path, source: Path) -> str:
             while i < len(lines) and not re.match(r"^\s*```", lines[i]):
                 code.append(lines[i])
                 i += 1
-            out.append(f'<div class="code-block"><div class="code-label">{E(lang)}</div><pre><code>{E(chr(10).join(code))}</code></pre></div>')
+            out.append(f'<div class="code-block" data-lang="{E(lang)}"><div class="code-label">{E(lang)}</div><pre><code>{E(chr(10).join(code))}</code></pre></div>')
         elif line.strip().startswith("$$") or line.strip() == "\\[":
             flush()
             clean = line.strip()
@@ -230,12 +342,13 @@ def main():
             txt = p.read_text(encoding="utf-8")
             docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "icon.svg"):
+    for name in ("index.html", "style.css", "app.js", "editor.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
+    diagram_count = copy_diagrams(root, out)
     data = {"lessons": lessons, "docs": docs}
     # External JavaScript data, not interpolated into an HTML script tag.
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(lessons)} lessons · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions → {out}")
+    print(f"Built {len(lessons)} lessons · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions · {diagram_count} diagrams → {out}")
 if __name__ == "__main__":
     main()

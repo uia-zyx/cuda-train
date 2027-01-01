@@ -20,7 +20,7 @@
   }
   const state = load();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
-  const phases = [["01–03 · Фундамент",1,3],["04–08 · GPU-архитектура",4,8],["09–11 · Математика и ML",9,11],["12–15 · Инженерная практика",12,15]];
+  const phases = [["01–03 · Фундамент",1,3],["04–08 · GPU-архитектура",4,8],["09–11 · Математика и машинное обучение",9,11],["12–15 · Инженерная практика",12,15]];
   const lessons = course.lessons;
   const byId = Object.fromEntries(lessons.map(l => [l.id,l]));
   const docs = Object.fromEntries(course.docs.map(d => [d.id,d]));
@@ -92,6 +92,12 @@
     container.hidden=false;
     container.innerHTML=matches.length?'<p>Найдено в материалах</p>'+matches.map(v=>'<a href="'+esc(v.href)+'">'+esc(v.title)+'<small>'+esc(v.meta)+'</small></a>').join(""):'<p>Ничего не найдено. Попробуйте другое слово.</p>';
   });
+  $("search-results").addEventListener("click",e=>{
+    const a=e.target.closest("a");
+    if(a&&a.getAttribute("href")===location.hash){
+      e.preventDefault();render(true);
+    }
+  });
   function card(l) {
     const metadata=[l.sections.length+" разделов",l.code.filter(c=>c.name!=="Makefile").length+" примеров"];
     if(l.quiz.length)metadata.push(l.quiz.length+" вопросов");
@@ -100,7 +106,10 @@
   function home() {
     const next=byId[state.last]&&!hasDone(byId[state.last])?byId[state.last]:lessons.find(l=>!hasDone(l))||lessons[0];
     const action=countDone()?"Продолжить обучение":"Начать обучение";
-    return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до CUDA-ядер, математики, PyTorch, Triton и распределённого LLM inference. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+lessonHref(next.id)+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div></div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>';
+    const links=(ids)=>ids.filter(id=>docs[id]).map(id=>'<a class="button reference-shortcut" href="'+docHref(id)+'">'+esc(docs[id].title)+' ↗</a>').join("");
+    const extraLinks=links(["CS_FOUNDATIONS.md","CPP_SYNTAX.md","GLOSSARY.md","RESEARCH.md","JOB_TRACK.md"]);
+    const llmLinks=links(["LLM_ENGINEERING.md","METRICS.md","docker/README.md"]);
+    return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до вычислений на видеокарте, математики, PyTorch, Triton и запуска языковых моделей. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+lessonHref(next.id)+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div></div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>'+(extraLinks?'<section class="study-track"><div class="eyebrow">ФУНДАМЕНТ И ПРОФЕССИЯ</div><h2>Информатика, термины и инженерная практика</h2><div class="section-actions">'+extraLinks+'</div></section>':'')+(llmLinks?'<section class="study-track"><div class="eyebrow">ОТДЕЛЬНЫЙ МАРШРУТ</div><h2>Инженер языковых моделей (LLM)</h2><p class="hint">Архитектура, запуск, производительность, метрики и измерения.</p><div class="section-actions">'+llmLinks+'</div></section>':'');
   }
   const sectionName=(l, key)=>l.sections.find(s=>s.key===key)?.title||({code:"Код",quiz:"Тест"}[key])||"Теория";
   const quizSessions=new Map();
@@ -114,6 +123,7 @@
     if(key==="code"){
       const file=l.code.find(c=>c.name===r.file)||l.code[0];
       body='<p class="hint">Исходники для изучения и локального запуска. CUDA-код не выполняется в браузере.</p><div class="file-list" aria-label="Файлы примеров">'+l.code.map(c=>'<a class="'+(c===file?"active":"")+'" href="'+lessonHref(l.id,"code",c.name)+'">'+esc(c.name)+'</a>').join("")+'</div>';
+      if(l.sections.some(s=>s.key==="code-guide"))body='<aside class="code-guide-jump"><span><strong>Разбор кода</strong><small>Пошаговое объяснение переменных, функций и синтаксиса урока.</small></span><a class="button primary" href="'+lessonHref(l.id,"code-guide")+'">Читать разбор →</a></aside>'+body;
       body+=file?'<div class="code-block"><div class="code-label"><span>'+esc(file.name)+'</span></div><pre><code>'+esc(file.text)+'</code></pre></div><a class="button" href="'+esc(file.source)+'" target="_blank" rel="noopener noreferrer">Открыть на GitHub ↗</a>':'<div class="empty">В этом уроке нет отдельных исходников.</div>';
     }else if(key==="quiz"){
       body='<div id="quiz"></div>';
@@ -147,7 +157,7 @@
   let flashIndex=0, flashShown=false, flashLesson="all", onlyUnknown=false;
   function review() {
     if(!allQuestions.length)return '<div class="eyebrow">Повторение</div><h1>Карточки</h1><div class="empty">Вопросы для карточек появятся вместе с тестами уроков.</div><a href="#home" class="button">К урокам</a>';
-    return '<div class="eyebrow">ACTIVE RECALL</div><h1>Карточки повторения</h1><p class="hint">Сначала попробуйте ответить сами. Откройте правильный ответ и отметьте, что запомнили.</p><label for="flash-lesson">Выберите урок</label><select class="flash-select" id="flash-lesson"><option value="all">Все уроки</option>'+lessons.filter(l=>l.quiz.length).map(l=>'<option value="'+esc(l.id)+'"'+(flashLesson===l.id?" selected":"")+'>'+num(l.number)+' · '+esc(l.title)+'</option>').join("")+'</select><label class="hint"><input type="checkbox" id="flash-unknown"'+(onlyUnknown?" checked":"")+'> Только невыученные</label><div id="flash-card" style="margin-top:13px"></div>';
+    return '<div class="eyebrow">АКТИВНОЕ ПОВТОРЕНИЕ</div><h1>Карточки повторения</h1><p class="hint">Сначала попробуйте ответить сами. Откройте правильный ответ и отметьте, что запомнили.</p><label for="flash-lesson">Выберите урок</label><select class="flash-select" id="flash-lesson"><option value="all">Все уроки</option>'+lessons.filter(l=>l.quiz.length).map(l=>'<option value="'+esc(l.id)+'"'+(flashLesson===l.id?" selected":"")+'>'+num(l.number)+' · '+esc(l.title)+'</option>').join("")+'</select><label class="hint"><input type="checkbox" id="flash-unknown"'+(onlyUnknown?" checked":"")+'> Только невыученные</label><div id="flash-card" style="margin-top:13px"></div>';
   }
   function flash() {
     const container=$("flash-card"); if(!container)return;
@@ -168,7 +178,13 @@
     try{if(document.execCommand("copy"))toast("Код скопирован");else toast("Выделите и скопируйте код вручную")}catch{toast("Выделите и скопируйте код вручную")}finally{area.remove()}
   }
   function addCopy() {
-    $("content").querySelectorAll(".code-block").forEach(block=>{
+    const content=$("content"),query=$("search").value;
+    if(window.CudaEditor){
+      window.CudaEditor.enhance(content,query,copy);
+      window.CudaEditor.highlightText(content,query);
+      return;
+    }
+    content.querySelectorAll(".code-block").forEach(block=>{
       const label=block.querySelector(".code-label");
       if(!label||label.querySelector("button"))return;
       const button=document.createElement("button");button.type="button";button.textContent="Копировать";button.setAttribute("aria-label","Копировать исходный код");

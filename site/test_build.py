@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from build import md_html, url_for, read_quiz
+from build import md_html, url_for, read_quiz, validate_svg, diagram_html, copy_diagrams
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -16,7 +16,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as temp:
         dest=Path(temp)
         subprocess.run([sys.executable,str(HERE/"build.py"),"--root",str(ROOT),"--out",str(dest)],check=True)
-        for f in ("index.html","style.css","app.js","data.js","icon.svg",".nojekyll"):
+        for f in ("index.html","style.css","app.js","editor.js","data.js","icon.svg",".nojekyll"):
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         assert len(data["lessons"])==15
@@ -38,4 +38,39 @@ if __name__ == "__main__":
             raise AssertionError("Invalid quiz must fail")
         except ValueError:
             pass
-    print("Static site build and content tests PASS")
+    with tempfile.TemporaryDirectory() as temp:
+        base=Path(temp).resolve()
+        source=base/"lessons"/"01-environment"/"VISUAL.md"
+        source.parent.mkdir(parents=True)
+        folder=base/"docs"/"diagrams"
+        folder.mkdir(parents=True)
+        svg=folder/"gpu.svg"
+        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><defs><marker id="arrow" markerWidth="8" markerHeight="8"><path d="M0 0L8 4L0 8Z" fill="#222"/></marker></defs><rect x="5" y="5" width="60" height="50" fill="#eee"/><line x1="20" y1="20" x2="50" y2="20" marker-end="url(#arrow)"/><text x="10" y="60">CPU &amp; GPU</text></svg>',encoding="utf-8")
+        validate_svg(svg)
+        rendered=md_html("![Память](../../docs/diagrams/gpu.svg)",base,source)
+        assert '<img src="./diagrams/gpu.svg"' in rendered
+        assert "<svg" not in rendered
+        for href in ("https://example.com/gpu.svg","javascript:alert","../../README.md","../../docs/diagrams/../secret.svg"):
+            assert "<img" not in diagram_html(base,source,"invalid",href)
+        dest=base/"dist"
+        dest.mkdir()
+        assert copy_diagrams(base,dest)==1
+        assert (dest/"diagrams"/"gpu.svg").read_bytes()==svg.read_bytes()
+        bad=folder/"invalid.svg"
+        for fragment in ('<script>alert(1)</script>', '<foreignObject><p>HTML</p></foreignObject>',
+                         '<image href="https://example.com/x.png"/>', '<rect onclick="alert(1)"/>',
+                         '<rect fill="url(https://example.com/x)"/>', '<use href="data:image/svg+xml,x"/>',
+                         '<style>@import "https://example.com/x";</style>', '<?xml-stylesheet href="outside.css"?>'):
+            bad.write_text('<svg xmlns="http://www.w3.org/2000/svg">'+fragment+'</svg>',encoding="utf-8")
+            try:
+                validate_svg(bad)
+                raise AssertionError(f"Unsafe SVG accepted: {fragment}")
+            except ValueError:
+                pass
+        bad.write_text('<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg">&x;</svg>',encoding="utf-8")
+        try:
+            validate_svg(bad)
+            raise AssertionError("Unsafe DTD accepted")
+        except ValueError:
+            pass
+    print("Static site build, content and secure SVG tests PASS")

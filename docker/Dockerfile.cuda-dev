@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+# Official lightweight base, pinned Docker Hub manifest; install the CUDA dev
+# subset instead of pulling the complete CUDA devel image.
+ARG CUDA_BASE_IMAGE=nvidia/cuda:12.8.1-base-ubuntu22.04@sha256:001469ea0f3dec85a1ca929aeea3b58ae369d4c11228b10aec1f642bb6ca7a6f
+FROM ${CUDA_BASE_IMAGE}
+ARG CUDA_TOOLKIT_MM=12.8
+ARG WITH_NSIGHT=1
+ARG CUDA_VALIDATE_ARCHES="86 89"
+ENV CUDA_HOME=/usr/local/cuda-${CUDA_TOOLKIT_MM} \
+    PATH=/usr/local/cuda-${CUDA_TOOLKIT_MM}/bin:${PATH} \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+COPY docker/install-toolkit.sh /tmp/install-toolkit.sh
+RUN bash /tmp/install-toolkit.sh cuda "${CUDA_TOOLKIT_MM}" "${WITH_NSIGHT}" && rm /tmp/install-toolkit.sh
+LABEL org.opencontainers.image.source="https://github.com/uia-zyx/cuda-train" \
+      org.opencontainers.image.description="CUDA Train C++/CUDA development environment"
+WORKDIR /course
+COPY --chown=1000:1000 . .
+# No CUDA device is used here. Compile for explicitly selected GPU architectures.
+RUN set -eu; \
+    make clean; \
+    make cpu-test python-test; \
+    make clean; \
+    for arch in ${CUDA_VALIDATE_ARCHES}; do \
+      case "$arch" in *[!0-9]*|'') exit 1;; esac; \
+      make -j2 cuda-build ARCH="$arch"; \
+      make clean; \
+    done
+RUN chown 1000:1000 /course
+ENV HOME=/tmp
+USER 1000:1000
+CMD ["/bin/bash"]
