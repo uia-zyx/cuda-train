@@ -1,6 +1,9 @@
 # Урок 09 · GEMM, библиотечный baseline, Tensor Cores
 [← Profiling](../08-profiling/README.md) · [Transformer →](../10-transformers/README.md)
 
+
+**Полный урок:** [подробное объяснение и математика](DEEP_DIVE.md) · [математический пример](math_lab.py) · [вопросы собеседования](QUESTIONS.md) · [ответы](ANSWERS.md).
+
 [Практика и самопроверка](PRACTICE.md) · [Общий маршрут](../../PLAN.md)
 
 Команды в теории запускай из корня репозитория. Чтобы запускать только этот урок из его папки, используй `make run`.

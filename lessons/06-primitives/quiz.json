@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Reduction [2,4,6] sum?",
+    "options": [
+      "2",
+      "6",
+      "12",
+      "24"
+    ],
+    "correct": 2,
+    "explanation": "2+4+6=12.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Exclusive scan [3,1,2]?",
+    "options": [
+      "[0,3,4]",
+      "[3,4,6]",
+      "[3,1,2]",
+      "[0,1,2]"
+    ],
+    "correct": 0,
+    "explanation": "Префикс без текущего элемента.",
+    "level": "Junior"
+  },
+  {
+    "question": "Что защищает __syncthreads?",
+    "options": [
+      "Всю grid",
+      "Потоки в одном block",
+      "Все CPU процессы",
+      "Сетевые запросы"
+    ],
+    "correct": 1,
+    "explanation": "Глобальные этапы разделяются launches/спец. механизмами.",
+    "level": "Senior"
+  }
+]

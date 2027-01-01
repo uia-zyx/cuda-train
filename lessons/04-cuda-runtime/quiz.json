@@ -1,0 +1,38 @@
+[
+  {
+    "question": "N=257, B=256: blocks?",
+    "options": [
+      "1",
+      "2",
+      "257",
+      "256"
+    ],
+    "correct": 1,
+    "explanation": "ceil(257/256)=2.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Общий __syncthreads работает между?",
+    "options": [
+      "Всей grid",
+      "Всеми GPU",
+      "Потоками одного блока",
+      "Процессами CPU"
+    ],
+    "correct": 2,
+    "explanation": "Барьеры CUDA ограничены scope.",
+    "level": "Junior"
+  },
+  {
+    "question": "Первое действие после kernel launch при проверке ошибки?",
+    "options": [
+      "Считать файл",
+      "Проверить launch error и затем execution",
+      "Предположить PASS",
+      "Сменить драйвер"
+    ],
+    "correct": 1,
+    "explanation": "Асинхронный fault может возникнуть позже.",
+    "level": "Senior"
+  }
+]

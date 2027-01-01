@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Что из этого обнаруживает out-of-bounds CUDA?",
+    "options": [
+      "Nsight Systems всегда",
+      "Compute Sanitizer memcheck",
+      "git diff",
+      "nvidia-smi"
+    ],
+    "correct": 1,
+    "explanation": "memcheck обнаруживает недопустимые memory accesses.",
+    "level": "Junior"
+  },
+  {
+    "question": "Что лучше для timeline copies/kernels?",
+    "options": [
+      "ncu",
+      "g++",
+      "nsys",
+      "git log"
+    ],
+    "correct": 2,
+    "explanation": "Nsight Systems для timeline всей системы.",
+    "level": "Middle"
+  },
+  {
+    "question": "10→6 ms — какое снижение latency?",
+    "options": [
+      "40%",
+      "66%",
+      "4%",
+      "60%"
+    ],
+    "correct": 0,
+    "explanation": "(10−6)/10=40%.",
+    "level": "Senior"
+  }
+]

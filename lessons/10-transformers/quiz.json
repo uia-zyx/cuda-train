@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Размер attention scores одной головы для T токенов?",
+    "options": [
+      "T×D",
+      "D×D",
+      "T×T",
+      "T×1"
+    ],
+    "correct": 2,
+    "explanation": "Q[T,d] × Kᵀ[d,T].",
+    "level": "Junior"
+  },
+  {
+    "question": "KV cache множитель 2 — почему?",
+    "options": [
+      "Два GPU",
+      "K и V",
+      "Две модели",
+      "Два batch"
+    ],
+    "correct": 1,
+    "explanation": "Хранятся и keys, и values.",
+    "level": "Middle"
+  },
+  {
+    "question": "Online softmax когда m увеличился?",
+    "options": [
+      "Сбросить весь acc",
+      "Рескейлить old numerator/denom",
+      "Удалить V",
+      "Игнорировать разницу"
+    ],
+    "correct": 1,
+    "explanation": "Иначе смешаются exponent с разными масштабами.",
+    "level": "Senior"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Что важнее before performance optimization?",
+    "options": [
+      "Корректность и воспроизводимый baseline",
+      "Красивый README",
+      "Новый GPU",
+      "Docker image"
+    ],
+    "correct": 0,
+    "explanation": "Сначала contract/reference, потом speed.",
+    "level": "Middle"
+  },
+  {
+    "question": "100 successes за20s — p95?",
+    "options": [
+      "5s",
+      "20s",
+      "5 requests/s, p95 неизвестна",
+      "0.2s"
+    ],
+    "correct": 2,
+    "explanation": "Throughput не даёт распределения latency.",
+    "level": "Senior"
+  },
+  {
+    "question": "Когда учебный курс гарантирует senior title?",
+    "options": [
+      "После 15 уроков",
+      "После 100 баллов",
+      "После GPU CI",
+      "Никогда автоматически"
+    ],
+    "correct": 3,
+    "explanation": "Нужна реальная самостоятельная практика и требования компании.",
+    "level": "Senior"
+  }
+]

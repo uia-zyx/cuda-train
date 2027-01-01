@@ -1,4 +1,4 @@
-.PHONY: run build
+.PHONY: run build math
 ROOT := ../..
 PYTHON ?= python3
 build:
@@ -6,3 +6,6 @@ build:
 run:
 	$(PYTHON) kernels.py
 	$(PYTHON) matmul.py
+
+math:
+	$(PYTHON) math_lab.py

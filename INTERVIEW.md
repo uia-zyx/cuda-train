@@ -79,3 +79,23 @@
 - 20 мин: исправить OOB у arbitrary tail и race у shared reduction; тесты.
 - 15 мин: profile memory-bound implementation, объяснить bottleneck.
 - 10 мин: system design LLM serving for 2 GPUs and 8 competing requests, KV budget/queue/SLO.
+
+## Дополнительные тренажёры по всем урокам
+
+- [01-environment: начальный → Senior, практические задания](lessons/01-environment/QUESTIONS.md) · [разбор](lessons/01-environment/ANSWERS.md)
+- [02-cpp: начальный → Senior, практические задания](lessons/02-cpp/QUESTIONS.md) · [разбор](lessons/02-cpp/ANSWERS.md)
+- [03-math: начальный → Senior, практические задания](lessons/03-math/QUESTIONS.md) · [разбор](lessons/03-math/ANSWERS.md)
+- [04-cuda-runtime: начальный → Senior, практические задания](lessons/04-cuda-runtime/QUESTIONS.md) · [разбор](lessons/04-cuda-runtime/ANSWERS.md)
+- [05-memory: начальный → Senior, практические задания](lessons/05-memory/QUESTIONS.md) · [разбор](lessons/05-memory/ANSWERS.md)
+- [06-primitives: начальный → Senior, практические задания](lessons/06-primitives/QUESTIONS.md) · [разбор](lessons/06-primitives/ANSWERS.md)
+- [07-async: начальный → Senior, практические задания](lessons/07-async/QUESTIONS.md) · [разбор](lessons/07-async/ANSWERS.md)
+- [08-profiling: начальный → Senior, практические задания](lessons/08-profiling/QUESTIONS.md) · [разбор](lessons/08-profiling/ANSWERS.md)
+- [09-linear-algebra: начальный → Senior, практические задания](lessons/09-linear-algebra/QUESTIONS.md) · [разбор](lessons/09-linear-algebra/ANSWERS.md)
+- [10-transformers: начальный → Senior, практические задания](lessons/10-transformers/QUESTIONS.md) · [разбор](lessons/10-transformers/ANSWERS.md)
+- [11-pytorch: начальный → Senior, практические задания](lessons/11-pytorch/QUESTIONS.md) · [разбор](lessons/11-pytorch/ANSWERS.md)
+- [12-triton: начальный → Senior, практические задания](lessons/12-triton/QUESTIONS.md) · [разбор](lessons/12-triton/ANSWERS.md)
+- [13-distributed: начальный → Senior, практические задания](lessons/13-distributed/QUESTIONS.md) · [разбор](lessons/13-distributed/ANSWERS.md)
+- [14-serving: начальный → Senior, практические задания](lessons/14-serving/QUESTIONS.md) · [разбор](lessons/14-serving/ANSWERS.md)
+- [15-capstone: начальный → Senior, практические задания](lessons/15-capstone/QUESTIONS.md) · [разбор](lessons/15-capstone/ANSWERS.md)
+
+[Полная дорожная карта и критерии компетенций](ROADMAP.md).

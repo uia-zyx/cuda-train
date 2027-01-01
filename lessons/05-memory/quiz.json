@@ -1,0 +1,38 @@
+[
+  {
+    "question": "FP32 warp contiguous logical bytes?",
+    "options": [
+      "32",
+      "64",
+      "128",
+      "256"
+    ],
+    "correct": 2,
+    "explanation": "32×4=128 B.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Что делает shared[32][33] при чтении колонок?",
+    "options": [
+      "Удаляет все barriers",
+      "Разносит разные адреса по банкам в этой модели",
+      "Увеличивает VRAM в 33 раза",
+      "Гарантирует 100% occupancy"
+    ],
+    "correct": 1,
+    "explanation": "33k mod32=k.",
+    "level": "Middle"
+  },
+  {
+    "question": "Что такое spilling?",
+    "options": [
+      "Перенос лишних регистров в local memory",
+      "Гарантия быстрого kernel",
+      "Дублирование GPU",
+      "Переполнение Ethernet"
+    ],
+    "correct": 0,
+    "explanation": "Local memory может быть backed device memory.",
+    "level": "Senior"
+  }
+]

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111714">
+  <meta name="description" content="Практический курс CUDA: от C++ и математики до многопроцессорного GPU inference.">
+  <title>CUDA Train · практический курс</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к уроку</a>
+  <header class="topbar">
+    <button class="icon-button mobile-menu" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Открыть оглавление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="#home" aria-label="CUDA Train, главная"><span class="mark"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 1 24 7.4v11.2L13 25 2 18.6V7.4L13 1Z" stroke="currentColor" stroke-width="1.6"/><path d="m15 5-7 9h5l-2 7 8-10h-6l2-6Z" fill="currentColor"/></svg></span><span>cuda<span class="brand-accent">/</span>train<small>GPU ENGINEERING</small></span></a>
+    <nav class="top-links" aria-label="Главная навигация"><a href="#home">Уроки</a><a href="#review">Повторение</a><a href="#doc/PLAN.md">План</a></nav>
+    <div class="top-actions">
+      <button id="theme" class="icon-button" aria-label="Переключить тему" title="Переключить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.6A8.5 8.5 0 0 1 8.4 4 8.5 8.5 0 1 0 20 15.6z"/></svg></button>
+      <a class="icon-button github" href="https://github.com/uia-zyx/cuda-train" target="_blank" rel="noopener noreferrer" aria-label="Открыть исходники GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 19c-4.5 1-4.5-2.5-6-3m12 6v-3.1a2.8 2.8 0 0 0-.8-2.1c2.8-.3 5.8-1.4 5.8-6.2A4.9 4.9 0 0 0 17.7 7 4.6 4.6 0 0 0 17.6 3.5S16.5 3.2 14 4.9a13.4 13.4 0 0 0-5 0C6.5 3.2 5.4 3.5 5.4 3.5A4.6 4.6 0 0 0 5.3 7 4.9 4.9 0 0 0 4 10.6c0 4.8 3 5.9 5.8 6.2a2.8 2.8 0 0 0-.8 2.1V22"/></svg></a>
+    </div>
+  </header>
+  <div class="shell">
+    <div id="overlay" class="overlay" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Оглавление">
+      <div class="sidebar-inner">
+        <a href="#home" class="side-home">Обзор курса <span>↗</span></a>
+        <div class="progress-box"><div class="progress-title"><strong>Ваш прогресс</strong><span id="progress-count">0 / 15</span></div><progress id="progress-total" value="0" max="15">0</progress><small id="progress-note">Отметьте пройденные уроки</small></div>
+        <label class="search-label" for="search">Поиск по материалам</label>
+        <div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Например, warp…" autocomplete="off"></div>
+        <div id="search-results" class="search-results" aria-live="polite" hidden></div>
+        <nav id="lesson-nav" aria-label="Уроки"></nav>
+        <div class="resources"><p>МАТЕРИАЛЫ</p><nav id="doc-nav" aria-label="Материалы курса"></nav><a href="#review" class="resource-link">Карточки повторения <span>↗</span></a></div>
+        <small class="storage-note">Прогресс сохраняется только на этом устройстве.</small>
+      </div>
+    </aside>
+    <main id="content" class="main-content" tabindex="-1">
+      <noscript><p>Для интерактивного учебника нужен JavaScript. <a href="https://github.com/uia-zyx/cuda-train/tree/main/lessons">Читать все уроки на GitHub</a>.</p></noscript>
+      <p class="loading">Загрузка материалов…</p>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

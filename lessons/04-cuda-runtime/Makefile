@@ -1,4 +1,4 @@
-.PHONY: run build
+.PHONY: run build math
 ROOT := ../..
 PYTHON ?= python3
 build:
@@ -7,3 +7,6 @@ run: build
 	$(ROOT)/build/cuda/01_index
 	$(ROOT)/build/cuda/02_vector
 	$(ROOT)/build/cuda/03_fusion
+
+math:
+	$(PYTHON) math_lab.py

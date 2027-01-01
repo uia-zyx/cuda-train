@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Что хранит Tensor, кроме значений?",
+    "options": [
+      "shape/strides/dtype/device",
+      "Только имя",
+      "Только адрес CPU",
+      "HTTP порт"
+    ],
+    "correct": 0,
+    "explanation": "Metadata тензора определяет представление.",
+    "level": "Junior"
+  },
+  {
+    "question": "ReLU z<0 gradient?",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "Inf"
+    ],
+    "correct": 0,
+    "explanation": "На отрицательной стороне функция постоянна.",
+    "level": "Middle"
+  },
+  {
+    "question": "Fake kernel должен…",
+    "options": [
+      "Реально запускать GPU",
+      "Возвращать корректную metadata формы/dtype/device",
+      "Только печатать число",
+      "Всегда возвращать float64"
+    ],
+    "correct": 1,
+    "explanation": "Fake/meta используется при tracing/compilation.",
+    "level": "Senior"
+  }
+]

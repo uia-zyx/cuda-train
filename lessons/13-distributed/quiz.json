@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Что делает all-gather?",
+    "options": [
+      "Суммирует",
+      "Собирает chunks всех ranks",
+      "Удаляет weights",
+      "Выключает GPU"
+    ],
+    "correct": 1,
+    "explanation": "Каждый получает concatenated contributions.",
+    "level": "Junior"
+  },
+  {
+    "question": "4 DP, 2 local batch, 4 accum — global batch?",
+    "options": [
+      "8",
+      "16",
+      "32",
+      "64"
+    ],
+    "correct": 2,
+    "explanation": "4×2×4=32.",
+    "level": "Middle"
+  },
+  {
+    "question": "Gloo CPU тест доказывает NCCL скорость?",
+    "options": [
+      "Да",
+      "Нет, проверяет лишь алгоритм",
+      "Только на Windows",
+      "Только с Docker"
+    ],
+    "correct": 1,
+    "explanation": "Hardware and backend differ.",
+    "level": "Senior"
+  }
+]

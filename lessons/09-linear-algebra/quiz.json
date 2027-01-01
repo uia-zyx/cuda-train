@@ -1,0 +1,38 @@
+[
+  {
+    "question": "M×K умножить на K×N — результат?",
+    "options": [
+      "K×K",
+      "M×N",
+      "N×M",
+      "M×K"
+    ],
+    "correct": 1,
+    "explanation": "Внешние размеры.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Зачем tiling?",
+    "options": [
+      "Меняет O(MNK) на O(1)",
+      "Reuse A/B в shared/registers",
+      "Делает результат INT8",
+      "Удаляет все guards"
+    ],
+    "correct": 1,
+    "explanation": "Меньше повторных глобальных загрузок.",
+    "level": "Middle"
+  },
+  {
+    "question": "FP16 input, FP32 accumulate: что гарантируется?",
+    "options": [
+      "Абсолютно точный результат",
+      "Снижение ошибок accumulation, не восстановление input precision",
+      "Всегда Tensor Core",
+      "Всегда 2× performance"
+    ],
+    "correct": 1,
+    "explanation": "Precision input и accumulation различаются.",
+    "level": "Senior"
+  }
+]

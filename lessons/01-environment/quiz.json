@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Сколько байт занимает FP32?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "32"
+    ],
+    "correct": 1,
+    "explanation": "32 бита / 8 = 4 байта.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Что показывает nvcc --version?",
+    "options": [
+      "Версию GPU",
+      "Версию RAM",
+      "Версию компилятора Toolkit",
+      "Число CUDA ядер"
+    ],
+    "correct": 2,
+    "explanation": "nvcc — компилятор; nvidia-smi показывает данные драйвера и GPU.",
+    "level": "Junior"
+  },
+  {
+    "question": "12 MB при идеальном 100 GB/s — это…",
+    "options": [
+      "0.12 ms",
+      "12 ms",
+      "1.2 s",
+      "120 ms"
+    ],
+    "correct": 0,
+    "explanation": "12e6 / 100e9 с = 0.00012 с.",
+    "level": "Middle"
+  }
+]

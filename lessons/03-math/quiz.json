@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Размер A[4,3]×B[3,2]?",
+    "options": [
+      "4×2",
+      "3×3",
+      "4×3",
+      "2×4"
+    ],
+    "correct": 0,
+    "explanation": "Внутренняя K=3, внешние M=4,N=2.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Softmax равных logits [1000,1000]?",
+    "options": [
+      "[1,1]",
+      "[0,0]",
+      "[0.5,0.5]",
+      "Inf"
+    ],
+    "correct": 2,
+    "explanation": "После вычитания max exp(0)=1, делим на 2.",
+    "level": "Junior"
+  },
+  {
+    "question": "Производная (3x+1)² в x=1?",
+    "options": [
+      "8",
+      "24",
+      "12",
+      "16"
+    ],
+    "correct": 1,
+    "explanation": "Chain rule 2(3x+1)×3=24.",
+    "level": "Middle"
+  }
+]

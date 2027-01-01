@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Что лучше для контроля overload?",
+    "options": [
+      "Безлимитная очередь",
+      "Bounded admission и timeout",
+      "Скрывать ошибки",
+      "Рестарт на каждый запрос"
+    ],
+    "correct": 1,
+    "explanation": "Ограничение ресурсов и предсказуемая latency.",
+    "level": "Junior"
+  },
+  {
+    "question": "200 generated tokens за 2s?",
+    "options": [
+      "100 tok/s",
+      "400 tok/s",
+      "200ms TTFT",
+      "2 tok/s"
+    ],
+    "correct": 0,
+    "explanation": "Tokens/wall time.",
+    "level": "Middle"
+  },
+  {
+    "question": "Сервер не отдаёт usage, точный tok/s из SSE chunks?",
+    "options": [
+      "Всегда по числу chunks",
+      "Всегда по числу слов",
+      "Нельзя считать точным без token accounting",
+      "По размеру UTF-8 bytes"
+    ],
+    "correct": 2,
+    "explanation": "Chunk не равен токену.",
+    "level": "Senior"
+  }
+]

@@ -1,4 +1,4 @@
-.PHONY: run build
+.PHONY: run build math
 ROOT := ../..
 PYTHON ?= python3
 build:
@@ -8,3 +8,6 @@ run: build
 	$(ROOT)/build/cuda/13_rmsnorm
 	$(ROOT)/build/cuda/14_online_attention
 	$(PYTHON) paged_cache.py
+
+math:
+	$(PYTHON) math_lab.py

@@ -1,0 +1,38 @@
+[
+  {
+    "question": "CUDA stream — это…",
+    "options": [
+      "Сетевой сокет",
+      "Очередь GPU операций с ordering",
+      "Видеодекодер",
+      "Новый процесс Linux"
+    ],
+    "correct": 1,
+    "explanation": "Команды в одном stream упорядочены.",
+    "level": "Начальный"
+  },
+  {
+    "question": "Stage durations 2,6,3ms, steady-state идеальная скорость?",
+    "options": [
+      "1/11 batch/ms",
+      "1/6 batch/ms",
+      "6 batch/ms",
+      "1/2 batch/ms"
+    ],
+    "correct": 1,
+    "explanation": "Самый медленный этап 6ms.",
+    "level": "Middle"
+  },
+  {
+    "question": "Почему replay graph может сломаться после free buffer?",
+    "options": [
+      "Graphs копируют всю память",
+      "Адреса captured операций могут стать невалидными",
+      "Graph обновляет адреса всегда",
+      "Потому что нет CPU"
+    ],
+    "correct": 1,
+    "explanation": "Lifetime addresses обязан быть обеспечен.",
+    "level": "Senior"
+  }
+]

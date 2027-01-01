@@ -1,0 +1,38 @@
+[
+  {
+    "question": "Neutral value для masked sum?",
+    "options": [
+      "-Inf",
+      "0",
+      "1",
+      "NaN"
+    ],
+    "correct": 1,
+    "explanation": "Ноль не меняет sum.",
+    "level": "Junior"
+  },
+  {
+    "question": "K=19, BK=16: steps?",
+    "options": [
+      "1",
+      "2",
+      "19",
+      "16"
+    ],
+    "correct": 1,
+    "explanation": "ceil(19/16)=2.",
+    "level": "Middle"
+  },
+  {
+    "question": "Autotune сначала должен…",
+    "options": [
+      "Проверять correctness и совместимый workload",
+      "Игнорировать NaN",
+      "Запускать одним измерением",
+      "Заявлять Tensor Core всегда"
+    ],
+    "correct": 0,
+    "explanation": "Скорость без корректности не цель.",
+    "level": "Senior"
+  }
+]
