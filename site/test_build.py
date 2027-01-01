@@ -20,6 +20,10 @@ if __name__ == "__main__":
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         assert len(data["lessons"])==15
+        if (ROOT/"NEURAL_NETWORKS_FROM_ZERO.md").is_file():
+            chapters=[d for d in data["docs"] if d.get("track")=="NEURAL_NETWORKS_FROM_ZERO.md"]
+            assert [d["chapter"] for d in chapters]==list(range(1,21))
+            assert all(d["html"] and d["text"] for d in chapters)
         assert [x["number"] for x in data["lessons"]]==list(range(1,16))
         assert all({"theory","practice"} <= {s["key"] for s in l["sections"]} for l in data["lessons"])
         for lesson in data["lessons"]:

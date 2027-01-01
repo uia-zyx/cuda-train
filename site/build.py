@@ -31,6 +31,7 @@ DOCS = {
     "GLOSSARY.md": "Словарь терминов",
     "RESEARCH.md": "Исследования и реальные проекты",
     "JOB_TRACK.md": "Профессия CUDA-инженера",
+    "NEURAL_NETWORKS_FROM_ZERO.md": "Создание нейросетей с нуля (20 глав)",
     "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
     "QUANTIZATION.md": "Квантование и форматы",
     "TRAINING.md": "Обучение и оптимизаторы",
@@ -347,7 +348,18 @@ def main():
         p = root / name
         if p.is_file():
             txt = p.read_text(encoding="utf-8")
-            docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
+            if name == "NEURAL_NETWORKS_FROM_ZERO.md":
+                parts = re.split(r"(?m)^(## \d+\. [^\n]+)\n", txt)
+                if len(parts) != 41:
+                    raise ValueError("Neural networks curriculum needs 20 ordered chapters")
+                docs.append({"id": name, "title": label, "html": md_html(parts[0], root, p), "text": parts[0]})
+                for idx in range(1, len(parts), 2):
+                    number = (idx + 1) // 2
+                    title = parts[idx][3:]
+                    body = parts[idx+1]
+                    docs.append({"id": f"{name}/chapter/{number:02}", "title": title, "html": md_html(body, root, p), "text": body, "chapter": number, "track": name})
+            else:
+                docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
     out.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "style.css", "app.js", "editor.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)

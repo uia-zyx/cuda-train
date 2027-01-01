@@ -15,6 +15,7 @@
 - [Практикум: железо, кластер, продуктив](HARDWARE_LABS.md)
 - [235 терминов на русском](GLOSSARY.md)
 - [Синтаксис C++/CUDA с нуля](CPP_SYNTAX.md)
+- [Создание нейросетей с нуля: 20 последовательных глав](NEURAL_NETWORKS_FROM_ZERO.md)
 - [LLM Engineering: отдельный маршрут](LLM_ENGINEERING.md)
 - [FP4, NVFP4, MXFP4 и вся цепочка квантизации](QUANTIZATION.md)
 - [Обучение, оптимизаторы и настройка LLM](TRAINING.md)
