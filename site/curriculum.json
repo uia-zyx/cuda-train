@@ -260,6 +260,146 @@
     "moduleTitle": "Математика с полного нуля"
   },
   {
+    "source": "MATH_DEPTH.md",
+    "heading": "01. Десятичные и двоичные дроби: почему 0.1+0.2 не ровно 0.3",
+    "title": "Десятичные и двоичные дроби: почему 0.1+0.2 не ровно 0.3",
+    "check": "3/8 и 1/5: какая дробь конечна в двоичной системе?",
+    "answer": "3/8=0.011₂; 1/5 имеет бесконечную двоичную запись.",
+    "id": "mathdepth-5757455381c0",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "02. ULP, абсолютная и относительная ошибка",
+    "title": "ULP, абсолютная и относительная ошибка",
+    "check": "эталон 1000, вычислено 1001, atol=.1,rtol=.002. Проходит ли проверка |a−b|≤atol+rtol·|b|?",
+    "answer": "да, 1≤.1+2=2.1.",
+    "id": "mathdepth-c3b1a816a675",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "03. Потеря значимости и обусловленность задачи",
+    "title": "Потеря значимости и обусловленность задачи",
+    "check": "A=diag(1,10⁻³), какой κ₂(A)?",
+    "answer": "1/10⁻³=1000.",
+    "id": "mathdepth-ae894e56893e",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "04. Логарифмические вычисления и log-sum-exp",
+    "title": "Логарифмические вычисления и log-sum-exp",
+    "check": "LSE([10,10])?",
+    "answer": "10+ln(2)≈10.693147.",
+    "id": "mathdepth-09e15765f2bb",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "05. Частные производные и матрица Якоби",
+    "title": "Частные производные и матрица Якоби",
+    "check": "F(x,y)=[x²,xy], в точке x=3,y=2 матрица Якоби?",
+    "answer": "[[6,0],[2,3]].",
+    "id": "mathdepth-861b9c488b81",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "06. Цепное правило для векторов, VJP и JVP",
+    "title": "Цепное правило для векторов, VJP и JVP",
+    "check": "J=[3,4], направление v=[2,−1]ᵀ (верхний T означает транспонирование в столбец), Jv=?",
+    "answer": "3×2−4=2.",
+    "id": "mathdepth-06c1fbb1eb3c",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "07. Проверка градиента: почему слишком маленький шаг тоже плох",
+    "title": "Проверка градиента: почему слишком маленький шаг тоже плох",
+    "check": "если x+h == x в выбранном формате, годится ли h для central difference?",
+    "answer": "нет, возмущение неразличимо в этой арифметике; выбери масштаб шага/точность.",
+    "id": "mathdepth-beb32afdb5dc",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "08. Broadcasting: как не перепутать форму и данные",
+    "title": "Broadcasting: как не перепутать форму и данные",
+    "check": "формы [4,1,3] и [2,3]. Выход?",
+    "answer": "слева у второго [1,2,3], совместимый результат [4,2,3].",
+    "id": "mathdepth-1040d4d0c524",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "09. Ранг матрицы и низкоранговые разложения",
+    "title": "Ранг матрицы и низкоранговые разложения",
+    "check": "W [100,200], ΔW низкоранговое r=4. Сколько чисел в A и B вместе и в полной W?",
+    "answer": "4×(100+200)=1200 против 100×200=20 000.",
+    "id": "mathdepth-e1cd669f7adf",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "10. Ортогональность, проекция и нормировка",
+    "title": "Ортогональность, проекция и нормировка",
+    "check": "x=[2,3], u=[1,0], какая проекция?",
+    "answer": "[2,0], остаток [0,3] ортогонален u.",
+    "id": "mathdepth-34bc2b70b4b9",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "11. Случайные величины, ожидание и дисперсия",
+    "title": "Случайные величины, ожидание и дисперсия",
+    "check": "X=−1 или 1 с вероятностями .5 и .5. E и Var?",
+    "answer": "E=0, Var=1.",
+    "id": "mathdepth-53a1a790e1cc",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "12. Распределения и sampling: что делает генерация токенов",
+    "title": "Распределения и sampling: что делает генерация токенов",
+    "check": "p=[.1,.2,.7], u=.25. Какой ID при нумерации с нуля?",
+    "answer": "1, поскольку .25 находится в [.1,.3).",
+    "id": "mathdepth-1ef6af176bbe",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "13. Энтропия, cross-entropy, KL и правдоподобие",
+    "title": "Энтропия, cross-entropy, KL и правдоподобие",
+    "check": "если p=q=[.5,.5], каков KL, H и CE?",
+    "answer": "KL=0, H=CE=ln2≈.693147.",
+    "id": "mathdepth-3d6db01bdf8b",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
+    "source": "MATH_DEPTH.md",
+    "heading": "14. Ландшафт оптимизации: выпуклость, локальные минимумы и масштаб градиента",
+    "title": "Ландшафт оптимизации: выпуклость, локальные минимумы и масштаб градиента",
+    "check": "при градиентном спуске x=0, производная нулевая. Можно ли заключить, что найден минимум?",
+    "answer": "нет, это может быть локальный максимум, седловая точка, минимум или другая стационарная точка; нужно исследовать функцию и кривизну.",
+    "id": "mathdepth-e18fa0e4eac8",
+    "module": "mathdepth",
+    "moduleTitle": "Математика: углублённые основы"
+  },
+  {
     "source": "CPP_SYNTAX.md",
     "heading": "1. Как из текста получается программа",
     "title": "Сборка C++: от .cpp к бинарнику",
@@ -398,6 +538,146 @@
     "id": "cpp-db1a1947940b",
     "module": "cpp",
     "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "01. Где находится объект и когда он живёт",
+    "title": "Где находится объект и когда он живёт",
+    "check": "Владелец unique_ptr уничтожен; переменная raw pointer ещё существует. Можно ли читать значение через неё?",
+    "answer": "Нет. Хранение переменной с адресом не продлевает lifetime объекта. После освобождения адрес становится висячим.",
+    "id": "cppdepth-d92bb9429d78",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "02. Висячие адреса: ссылки, перераспределение и use-after-free",
+    "title": "Висячие адреса: ссылки, перераспределение и use-after-free",
+    "check": "Почему pointer, полученный v.data(), перестаёт быть пригоден после v.reserve(v.capacity()+1)?",
+    "answer": "reserve принудительно перераспределяет хранилище; прежние ссылки, указатели и итераторы недействительны. Получите v.data() заново.",
+    "id": "cppdepth-0d64f8c805fb",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "03. RAII и время жизни асинхронного задания",
+    "title": "RAII и время жизни асинхронного задания",
+    "check": "Почему pinned host buffer, использованный в cudaMemcpyAsync, нельзя освобождать сразу после вызова?",
+    "answer": "Вызов может вернуться до завершения копирования. Дождитесь соответствующего события/потока и проверьте ошибку, затем освобождайте.",
+    "id": "cppdepth-229e2de46f13",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "04. Перемещение: unique_ptr, shared_ptr и weak_ptr",
+    "title": "Перемещение: unique_ptr, shared_ptr и weak_ptr",
+    "check": "Что происходит с unique_ptr после передачи через std::move в другой unique_ptr? Продлевает ли weak_ptr жизнь объекта?",
+    "answer": "Новый unique_ptr становится единственным владельцем, исходный пуст. weak_ptr не является сильным владельцем и не продлевает жизнь.",
+    "id": "cppdepth-8e9ceb67e8e0",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "05. Значение, ссылка и const: контракт функции",
+    "title": "Значение, ссылка и const: контракт функции",
+    "check": "Чем const int* отличается от int* const?",
+    "answer": "Первый запрещает менять int через указатель, но позволяет сменить адрес. Второй запрещает менять адрес, но позволяет изменить int.",
+    "id": "cppdepth-5f652c0aa430",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "06. Alignment, padding и sizeof: почему структура весит больше суммы полей",
+    "title": "Alignment, padding и sizeof: почему структура весит больше суммы полей",
+    "check": "При alignof(uint32_t)=4 у структуры uint8_t kind; uint32_t count; offset(count)=4, sizeof=8. Сколько padding и сколько памяти на миллион структур?",
+    "answer": "3 байта padding между полями, 8 000 000 байт на миллион структур. Конкретный layout проверяется для целевой ABI.",
+    "id": "cppdepth-176571eea7c7",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "07. Байты, двоичные числа и порядок записи",
+    "title": "Байты, двоичные числа и порядок записи",
+    "check": "Какие четыре байта будут в little-endian протоколе для 0x01020304?",
+    "answer": "04 03 02 01. Извлекаем младшие 8 бит маской 0xFF и последовательно сдвигаем число.",
+    "id": "cppdepth-37b53ccc2f7b",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "08. C++ memory model: конкурентное чтение и запись",
+    "title": "C++ memory model: конкурентное чтение и запись",
+    "check": "Два CPU-потока без mutex выполняют ++count на обычном int. После join итог читается. Почему join не исправляет программу?",
+    "answer": "Записи конфликтуют между собой до join, возникает data race и UB. join ждёт завершение, но не упорядочивает два одновременно выполнявшихся инкремента.",
+    "id": "cppdepth-03af0eec6d41",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "09. Atomics: relaxed, acquire и release без магии",
+    "title": "Atomics: relaxed, acquire и release без магии",
+    "check": "Почему relaxed store/load флага недостаточно для публикации неатомарного массива data?",
+    "answer": "Relaxed атомарен лишь для флага, не создаёт нужный happens-before для data. Store-release и load-acquire, читающий опубликованное значение, могут установить эту связь.",
+    "id": "cppdepth-233ab36a3eb2",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "10. Cache lines и false sharing: независимые данные тормозят друг друга",
+    "title": "Cache lines и false sharing: независимые данные тормозят друг друга",
+    "check": "Почему две разные атомарные переменные могут замедлиться, если лежат в одной линии CPU-кэша?",
+    "answer": "При частых записях когерентность перемещает право модификации всей линии между ядрами: false sharing. Это проблема производительности, не data race.",
+    "id": "cppdepth-dd4767609a5f",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "11. Ошибки, исключения и граница API",
+    "title": "Ошибки, исключения и граница API",
+    "check": "Достаточно ли cudaGetLastError сразу после запуска kernel, чтобы подтвердить успешное исполнение?",
+    "answer": "Нет. Запуск асинхронный; немедленная проверка ловит ошибки запуска, а проверенная синхронизация подтверждает завершение без обнаруженных runtime ошибок.",
+    "id": "cppdepth-218cb7ab7c5f",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "12. Шаблоны, constexpr, перегрузки и специализация без лишнего кода",
+    "title": "Шаблоны, constexpr, перегрузки и специализация без лишнего кода",
+    "check": "Сколько блоков по 256 потоков нужно для 1025 элементов и почему выражение n/b+(n%b!=0) удобно?",
+    "answer": "5. Четыре полных блока покрывают 1024, нужен ещё один; формула избегает промежуточного переполнения n+b-1 при b>0.",
+    "id": "cppdepth-bb5c9b34a880",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "13. Сборка, линковка, ABI и граница host/device",
+    "title": "Сборка, линковка, ABI и граница host/device",
+    "check": "При компиляции main.cpp функция объявлена, но объектный файл реализации не передан линковщику. Что произойдёт и делает ли extern C все типы универсальными?",
+    "answer": "Линковщик не найдёт символ (undefined reference). extern C задаёт языковую связь, но типы, layout, соглашения о вызове и владении должны согласоваться отдельно.",
+    "id": "cppdepth-1ebf454dcc24",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "source": "CPP_DEPTH.md",
+    "heading": "14. Санитайзеры и тесты: найти ошибку раньше профилирования",
+    "title": "Санитайзеры и тесты: найти ошибку раньше профилирования",
+    "check": "Почему ASan и TSan запускают отдельно и почему CPU ASan не заменяет GPU memcheck?",
+    "answer": "Оба санитайзера несовместимы в одной сборке GCC. ASan инструментирует CPU-память; CUDA device-код диагностируют отдельными NVIDIA Compute Sanitizer тестами.",
+    "id": "cppdepth-940888202121",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии"
   },
   {
     "source": "lessons/04-cuda-runtime/START_HERE.md",
@@ -2218,6 +2498,146 @@
     "id": "gpu-52e5c041d92a",
     "module": "gpu",
     "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "01. Что компилятор реально сделал: PTX, SASS, cubin и fatbin",
+    "title": "Что компилятор реально сделал: PTX, SASS, cubin и fatbin",
+    "check": "Почему нельзя определить реальное число аппаратных регистров kernel, просто посчитав регистры `%r` в PTX?",
+    "answer": "PTX виртуален; allocation, оптимизация и возможные spill определяются при компиляции под конкретный SM. Нужно смотреть `ptxas -v` и resource usage соответствующего cubin.",
+    "id": "hardwaredepth-e5168111ea62",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "02. Coalescing глубже: 32-байтовые секторы и различие между L1, L2, DRAM",
+    "title": "Coalescing глубже: 32-байтовые секторы и различие между L1, L2, DRAM",
+    "check": "Для 32 lane, адрес `32*i`, каждый читает один float. Сколько 32 B секторов и почему результат не равен автоматически трафику DRAM?",
+    "answer": "32 сектора, 12.5% полезных байтов в секторной модели. L1/L2 кэширование, соседние запросы и работа контроллера меняют фактически перенесённые DRAM байты.",
+    "id": "hardwaredepth-cc224402eac6",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "03. Shared memory: банк, broadcast, padding и swizzle",
+    "title": "Shared memory: банк, broadcast, padding и swizzle",
+    "check": "В простом `float[32][32]` каждая lane читает своё слово одного столбца. Почему добавление одного столбца меняет число банков с 1 до 32?",
+    "answer": "Шаг меняется с 32 на 33 слова. `32*i mod 32=0`, тогда как `33*i mod 32=i`, поэтому distinct accesses распределяются по отдельным банкам.",
+    "id": "hardwaredepth-4cd62eaa4d9e",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "04. Registers, spills и реальная граница occupancy",
+    "title": "Registers, spills и реальная граница occupancy",
+    "check": "Если occupancy ограничена 32 KiB shared на блок, поможет ли гарантированно `-maxrregcount=32`, когда регистров раньше было 64?",
+    "answer": "Нет. В примере лимит остаётся три блока shared, уменьшение регистров не повышает верхнюю occupancy и может добавить spill.",
+    "id": "hardwaredepth-a278929b21cf",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "05. Warp mask, shuffle, ballot и независимое планирование потоков",
+    "title": "Warp mask, shuffle, ballot и независимое планирование потоков",
+    "check": "Можно ли вызвать `__activemask()` после условного выхода из ветви и считать, что получена маска всех потоков, логически удовлетворяющих условию?",
+    "answer": "Нет. Это моментальный набор active lane; при независимом планировании он может отличаться. Участников нужного collective определяют явно до divergence.",
+    "id": "hardwaredepth-67ed5d9d0798",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "06. Warp-aggregated atomics: уменьшаем конкуренцию без изменения результата",
+    "title": "Warp-aggregated atomics: уменьшаем конкуренцию без изменения результата",
+    "check": "Можно ли считать global `counter` числом уже готовых выходных элементов во время выполняющегося kernel?",
+    "answer": "Нет, атомик резервирует диапазон; данные могут ещё записываться. Нужна отдельная гарантия завершения/публикации перед чтением потребителем.",
+    "id": "hardwaredepth-e0dad49500a0",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "07. Persistent kernels и динамическая очередь работы",
+    "title": "Persistent kernels и динамическая очередь работы",
+    "check": "Почему общий глобальный барьер, ожидающий завершения всех CTA обычного kernel, может зависнуть?",
+    "answer": "Часть CTA может ещё не быть запущена из-за ресурсов занятой GPU; уже резидентные blocks ждут тех, кому не освобождают место. Нужен поддерживаемый cooperative launch или другой алгоритм.",
+    "id": "hardwaredepth-59bb703bb1d5",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "08. cp.async: конвейер global-to-shared без промежуточного регистра",
+    "title": "cp.async: конвейер global-to-shared без промежуточного регистра",
+    "check": "Почему `cp.async.wait_group 0` в одной lane не доказывает, что другой поток может безопасно читать весь shared tile?",
+    "answer": "Он ждёт копии соответствующего выдающего потока и не заменяет синхронизацию потребителей других lane/CTA. Нужен согласованный producer-consumer протокол.",
+    "id": "hardwaredepth-28784d056ddc",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "09. Tensor Memory Accelerator, mbarrier и передача плиток Hopper",
+    "title": "Tensor Memory Accelerator, mbarrier и передача плиток Hopper",
+    "check": "Две FP16 плитки 64×64 в одной фазе transfer: какой суммарный полезный объём и почему нельзя просто ждать завершения первой?",
+    "answer": "16 384 байта. Потребитель должен дождаться корректно объявленной полной фазы и требуемой memory visibility, иначе он может читать ещё не готовую вторую плитку.",
+    "id": "hardwaredepth-24cbe64130ae",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "10. Matmul autotune: формы матриц, tile и выбор cuBLASLt алгоритма",
+    "title": "Matmul autotune: формы матриц, tile и выбор cuBLASLt алгоритма",
+    "check": "Почему нельзя кэшировать лучший cuBLASLt algorithm только по M,N,K?",
+    "answer": "Выбор зависит от архитектуры, версии, dtype, layout/stride/alignment, epilogue и workspace. При несовпадении контракта ускорение и даже корректная работа не гарантируются.",
+    "id": "hardwaredepth-945e7f996d7f",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "11. CUDA Graphs и stream-ordered allocator: lifetime — часть корректности",
+    "title": "CUDA Graphs и stream-ordered allocator: lifetime — часть корректности",
+    "check": "Если `cudaMallocAsync` сразу вернул pointer, можно ли использовать его в другом stream без зависимости от allocating stream?",
+    "answer": "Нет. Нужна гарантия выполнения allocation до доступа (согласованный stream порядок или event dependencies); иначе use before allocation.",
+    "id": "hardwaredepth-7558bd1ec21f",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "12. NCCL, P2P и топология: измеряем транспорт, а не только число карт",
+    "title": "NCCL, P2P и топология: измеряем транспорт, а не только число карт",
+    "check": "Почему `NCCL_P2P_DISABLE=1` полезна при диагностике, но не должна оставаться включённой автоматически?",
+    "answer": "Она принудительно исключает прямой transport, позволяет сравнить fallback и локализовать дефект. Реальный эффект зависит от topology; исправный прямой путь может быть значительно быстрее.",
+    "id": "hardwaredepth-5583da0eb30c",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "13. CUDA ошибки: различаем ошибки запуска, асинхронное выполнение и отравленный контекст",
+    "title": "CUDA ошибки: различаем ошибки запуска, асинхронное выполнение и отравленный контекст",
+    "check": "Почему после `cudaGetLastError()==cudaSuccess` всё равно может понадобиться проверка `cudaStreamSynchronize` для отладки?",
+    "answer": "Launch может быть только поставлен в очередь; ошибки фактического асинхронного исполнения становятся видны при соответствующем ожидании/проверке. Очистка last-error не восстанавливает фатальный контекст.",
+    "id": "hardwaredepth-35faf6803689",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "HARDWARE_DEPTH.md",
+    "heading": "14. Nsight counters и regression gate разных устройств: проверяем причину и результат",
+    "title": "Nsight counters и regression gate разных устройств: проверяем причину и результат",
+    "check": "Кандидат быстрее на RTX4060, но медленнее на A40 на 10% при допустимой регрессии 5%. Можно ли включить его одинаковым default сразу на обеих GPU?",
+    "answer": "Нет. Нужно понять и исправить регрессию либо применять проверенный device-specific путь с безопасным fallback, сохраняя честный статус тестов каждой GPU.",
+    "id": "hardwaredepth-b7e523042654",
+    "module": "hardwaredepth",
+    "moduleTitle": "GPU: продвинутая инженерия ядер"
   },
   {
     "source": "CUDA_13_5.md",

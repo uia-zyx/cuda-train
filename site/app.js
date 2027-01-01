@@ -136,17 +136,38 @@
     document.querySelectorAll(".top-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===("#"+(r.page==="doc"?"doc/"+r.doc.id:r.page==="review"?"review":"home"))));
   }
   // Full-text search indexes the actual lesson text, code files, and question data.
-  const searchable=curriculum.map(item=>({title:item.title,meta:"Урок "+num(studyNumber(item))+" · "+item.moduleTitle,text:[item.text,item.check,item.answer].join(" "),href:studyHref(item.id)})).concat(lessons.flatMap(l=>[
+  let searchable;
+  const getSearchable=()=>searchable??=curriculum.map(item=>({title:item.title,meta:"Урок "+num(studyNumber(item))+" · "+item.moduleTitle,text:[item.text,item.check,item.answer].join(" "),href:studyHref(item.id)})).concat(lessons.flatMap(l=>[
     ...l.sections.map(s=>({title:l.title,meta:s.title,text:s.text,href:lessonHref(l.id,s.key)})),
     ...l.code.map(c=>({title:l.title,meta:c.name,text:c.text,href:lessonHref(l.id,"code",c.name)})),
     ...l.quiz.map(q=>({title:l.title,meta:"Тест",text:q.question+" "+q.options.join(" ")+" "+q.explanation,href:lessonHref(l.id,"quiz")}))
-  ])).concat(course.docs.map(d=>({title:d.title,meta:"Материалы",text:d.text,href:docHref(d.id)}))).map(v=>({...v,hay:norm(v.title+" "+v.meta+" "+v.text)}));
+  ])).concat(course.docs.map(d=>({title:d.title,meta:"Материалы",text:d.text,href:docHref(d.id)})));
+  // Build normalization off the critical initial render, respecting the
+  // browser's idle budget. Synchronous search still covers every item in
+  // the original order when the reader types before warmup completes.
+  let warmCursor=0;
+  function warmSearch(){
+    const run=deadline=>{
+      const list=getSearchable();
+      let count=0;
+      while(warmCursor<list.length&&count<96&&(count===0||deadline.timeRemaining()>2)){
+        const v=list[warmCursor++];v.hay??=norm(v.title+" "+v.meta+" "+v.text);count++;
+      }
+      if(warmCursor<list.length)warmSearch();
+    };
+    if(typeof requestIdleCallback==="function")requestIdleCallback(run,{timeout:500});
+    else setTimeout(()=>{const end=performance.now()+5;run({timeRemaining:()=>Math.max(0,end-performance.now())});},16);
+  }
   $("search").addEventListener("input",()=>{
     const query=norm($("search").value.trim());
     const container=$("search-results");
     if(!query){container.hidden=true;return}
     const terms=query.split(/\s+/).filter(Boolean);
-    const matches=searchable.filter(v=>terms.every(t=>v.hay.includes(t))).slice(0,14);
+    const matches=[];
+    for(const v of getSearchable()){
+      v.hay??=norm(v.title+" "+v.meta+" "+v.text);
+      if(terms.every(t=>v.hay.includes(t))){matches.push(v);if(matches.length===14)break;}
+    }
     container.hidden=false;
     container.innerHTML=matches.length?'<p>Найдено в материалах</p>'+matches.map(v=>'<a href="'+esc(v.href)+'">'+esc(v.title)+'<small>'+esc(v.meta)+'</small></a>').join(""):'<p>Ничего не найдено. Попробуйте другое слово.</p>';
   });
@@ -380,4 +401,5 @@
   $("sidebar").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
   document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("content").focus();$("content").scrollIntoView()});
   render();
+  warmSearch();
 })();

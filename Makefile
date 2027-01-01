@@ -32,3 +32,24 @@ sanitize: cuda-build
 	compute-sanitizer --tool racecheck --error-exitcode 99 build/cuda/05_reduce
 clean:
 	rm -rf build
+
+# Advanced C++ labs use explicit separate translation units, not the CUDA
+# examples' per-file main pattern.
+.PHONY: cpu-depth-test
+build/cpu/cpp_depth_lab: lessons/02-cpp/cpp_depth_lab.cpp
+	@mkdir -p build/cpu
+	$(CXX) $(CXXFLAGS) -pthread $< -o $@
+build/cpu/cpp_depth_abi: lessons/02-cpp/cpp_depth_abi_main.cpp lessons/02-cpp/cpp_depth_api.cpp lessons/02-cpp/cpp_depth_api.hpp
+	@mkdir -p build/cpu
+	$(CXX) $(CXXFLAGS) lessons/02-cpp/cpp_depth_abi_main.cpp lessons/02-cpp/cpp_depth_api.cpp -o $@
+cpu-depth-test: build/cpu/cpp_depth_lab build/cpu/cpp_depth_abi
+	build/cpu/cpp_depth_lab
+	build/cpu/cpp_depth_abi
+cpu-test: cpu-depth-test
+
+.PHONY: cuda-depth-build
+build/cuda/hardware_depth_cuda: lessons/05-memory/hardware_depth_cuda.cu
+	@mkdir -p build/cuda
+	$(NVCC) $(NVFLAGS) $< -o $@
+cuda-depth-build: build/cuda/hardware_depth_cuda
+cuda-build: cuda-depth-build
