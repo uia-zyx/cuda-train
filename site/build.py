@@ -506,7 +506,7 @@ def main():
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     # Pages and embedded previews may cache files by URL. Give each static
     # dependency its exact content revision; new HTML never loads old data.js.
-    index = (out / "index.html").read_text(encoding="utf-8")
+    index = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
     for name in ("data.js", "editor.js", "terms.js", "app.js", "style.css"):
         stamp = hashlib.sha256((out / name).read_bytes()).hexdigest()[:16]
         old = f'"./{name}"'

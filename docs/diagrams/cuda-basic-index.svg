@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="348" viewBox="0 0 720 348" role="img">
+<title>Три блока, локальные и глобальные индексы</title>
+<desc>Три блока по четыре локальных потока, в каждом номера 0–3. Глобальные номера последовательно 0–11. Последние 10 и 11 исключены условием i меньше 10.</desc>
+<rect width="720" height="348" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#171717">
+ <text x="26" y="35" font-size="25" font-weight="700">Локальный номер начинается заново</text>
+ <g>
+  <rect x="25" y="58" width="218" height="169" rx="6" fill="#f3f3f3" stroke="#444" stroke-width="2"/>
+  <rect x="251" y="58" width="218" height="169" rx="6" fill="#f3f3f3" stroke="#444" stroke-width="2"/>
+  <rect x="477" y="58" width="218" height="169" rx="6" fill="#f3f3f3" stroke="#444" stroke-width="2"/>
+  <g font-size="20" font-weight="700" text-anchor="middle"><text x="134" y="83">Блок 0</text><text x="360" y="83">Блок 1</text><text x="586" y="83">Блок 2</text></g>
+  <g font-size="14" text-anchor="middle"><text x="134" y="104">threadIdx.x (местный)</text><text x="360" y="104">threadIdx.x (местный)</text><text x="586" y="104">threadIdx.x (местный)</text></g>
+  <g font-size="23" text-anchor="middle">
+   <text x="55" y="133">0</text><text x="107" y="133">1</text><text x="159" y="133">2</text><text x="211" y="133">3</text>
+   <text x="281" y="133">0</text><text x="333" y="133">1</text><text x="385" y="133">2</text><text x="437" y="133">3</text>
+   <text x="507" y="133">0</text><text x="559" y="133">1</text><text x="611" y="133">2</text><text x="663" y="133">3</text>
+  </g>
+  <g font-size="15" text-anchor="middle"><text x="134" y="154">i (глобальный)</text><text x="360" y="154">i (глобальный)</text><text x="586" y="154">i (глобальный)</text></g>
+  <g fill="#383838" stroke="#222">
+   <rect x="32" y="163" width="46" height="46" rx="3"/><rect x="84" y="163" width="46" height="46" rx="3"/><rect x="136" y="163" width="46" height="46" rx="3"/><rect x="188" y="163" width="46" height="46" rx="3"/>
+   <rect x="258" y="163" width="46" height="46" rx="3"/><rect x="310" y="163" width="46" height="46" rx="3"/><rect x="362" y="163" width="46" height="46" rx="3"/><rect x="414" y="163" width="46" height="46" rx="3"/>
+   <rect x="484" y="163" width="46" height="46" rx="3"/><rect x="536" y="163" width="46" height="46" rx="3"/>
+  </g>
+  <g fill="#fff" stroke="#777" stroke-dasharray="5 3" stroke-width="2"><rect x="588" y="163" width="46" height="46" rx="3"/><rect x="640" y="163" width="46" height="46" rx="3"/></g>
+  <g fill="#fff" font-size="23" text-anchor="middle">
+   <text x="55" y="195">0</text><text x="107" y="195">1</text><text x="159" y="195">2</text><text x="211" y="195">3</text>
+   <text x="281" y="195">4</text><text x="333" y="195">5</text><text x="385" y="195">6</text><text x="437" y="195">7</text>
+   <text x="507" y="195">8</text><text x="559" y="195">9</text>
+  </g>
+  <g fill="#555" font-size="20" text-anchor="middle"><text x="611" y="194">10</text><text x="663" y="194">11</text></g>
+  <path d="M593 168 L629 204 M645 168 L681 204" stroke="#555" stroke-width="1.8"/>
+ </g>
+ <rect x="25" y="240" width="670" height="54" rx="5" fill="#fff" stroke="#777"/>
+ <text x="360" y="263" font-size="18" text-anchor="middle">i = blockIdx.x × blockDim.x + threadIdx.x</text>
+ <text x="360" y="286" font-size="20" font-weight="700" text-anchor="middle">Для блока 2, потока 1: 2 × 4 + 1 = 9</text>
+ <rect x="30" y="310" width="20" height="20" fill="#383838"/><text x="61" y="326" font-size="17">i &lt; 10: записываем</text>
+ <rect x="373" y="310" width="20" height="20" fill="#fff" stroke="#777" stroke-dasharray="4 2" stroke-width="2"/><text x="403" y="326" font-size="17">10 и 11: пропускаем</text>
+</g>
+</svg>

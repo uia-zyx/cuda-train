@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img">
+<title>Три независимые проверки первого ядра</title>
+<desc>Первая проверка CUDA GetLastError сообщает уже обнаруженные ошибки запуска, вторая DeviceSynchronize проверяет завершение, третья сравнивает вычисленные числа с эталоном.</desc>
+<rect width="720" height="316" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#171717">
+ <text x="27" y="37" font-size="25" font-weight="700">Запуск, исполнение, результат</text>
+ <g stroke="#555" stroke-width="1.5" fill="#f3f3f3">
+  <rect x="27" y="56" width="666" height="76" rx="5"/>
+  <rect x="27" y="142" width="666" height="76" rx="5"/>
+  <rect x="27" y="228" width="666" height="76" rx="5"/>
+ </g>
+ <g fill="#353535"><rect x="42" y="69" width="49" height="49" rx="5"/><rect x="42" y="155" width="49" height="49" rx="5"/><rect x="42" y="241" width="49" height="49" rx="5"/></g>
+ <g font-size="29" font-weight="700" fill="#fff" text-anchor="middle"><text x="66" y="103">1</text><text x="66" y="189">2</text><text x="66" y="275">3</text></g>
+ <g font-size="19" font-weight="700"><text x="109" y="81">cudaGetLastError()</text><text x="109" y="167">cudaDeviceSynchronize()</text><text x="109" y="253">Проверить h после D2H</text></g>
+ <g font-size="17"><text x="109" y="104">Проверить обнаруженные ошибки запуска.</text><text x="109" y="124">Например, неверные размеры сетки.</text>
+ <text x="109" y="190">Дождаться выполнения и проверить статус.</text><text x="109" y="210">Ошибка во время вычисления может выявиться здесь.</text>
+ <text x="109" y="276">Даже без ошибок формула может быть неверной.</text><text x="109" y="296">Ожидаем 1…10, а не 2…11.</text></g>
+</g>
+</svg>

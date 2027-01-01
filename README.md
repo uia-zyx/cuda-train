@@ -16,7 +16,7 @@
 - [Видео по каждому уроку, русские лекции](VIDEO_LESSONS.md)
 - [GPU tuning и шардирование реального LLM-движка](GPU_TUNING.md)
 - [Практикум: железо, кластер, продуктив](HARDWARE_LABS.md)
-- [403 терминов на русском](GLOSSARY.md)
+- [405 терминов на русском](GLOSSARY.md)
 - [Синтаксис C++/CUDA с нуля](CPP_SYNTAX.md)
 - [Оценка качества и эксплуатация LLM](EVALUATION_PRODUCTION.md)
 - [Практическая инженерия vLLM: код, профили, диагностика](ENGINE_PROFILING.md)

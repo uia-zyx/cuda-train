@@ -1,6 +1,16 @@
 # Наглядная схема урока 04
 
-![Схема 4. 12 потоков для 10 элементов; индексы 10,11 не пишут.](../../docs/diagrams/04-cuda-runtime.svg)
+![Путь данных от CPU к GPU и обратно.](../../docs/diagrams/cuda-basic-lifecycle.svg)
+
+![40 байт на десять int; адрес и индекс.](../../docs/diagrams/cuda-basic-bytes.svg)
+
+![Двенадцать потоков: локальные номера повторяются в блоках, глобальные номера 10 и 11 не пишут.](../../docs/diagrams/cuda-basic-index.svg)
+
+![Четыре настройки CUDA и два аргумента ядра.](../../docs/diagrams/cuda-basic-launch.svg)
+
+![CPU отправляет асинхронный запуск, ждёт и получает результат.](../../docs/diagrams/cuda-basic-timeline.svg)
+
+![Проверка запуска, исполнения и чисел — три этапа.](../../docs/diagrams/cuda-basic-status.svg)
 
 ## Как читать
 
