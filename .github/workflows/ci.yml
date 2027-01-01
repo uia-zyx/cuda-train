@@ -1,0 +1,22 @@
+name: Course checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make cpu-test python-test
+      - run: python3 -m compileall -q examples tests scripts
+  cuda-compile:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.5.1-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y --no-install-recommends make g++
+      - run: make cuda-build ARCH=86
+      - run: make clean && make cuda-build ARCH=89
