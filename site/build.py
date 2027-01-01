@@ -37,6 +37,9 @@ DOCS = {
     "LLM_ARCHITECTURES.md": "Продвинутые архитектуры LLM",
     "INFERENCE_FRONTIER.md": "Передовые технологии инференса",
     "CUDA_13_5.md": "CUDA 13.5 — новый GPU-трек",
+    "DATA_TOKENIZATION.md": "Подготовка данных и токенизация",
+    "EVALUATION_PRODUCTION.md": "Оценка и эксплуатация LLM",
+    "ENGINE_PROFILING.md": "Инженерия реального inference-движка",
     "NEURAL_NETWORKS_FROM_ZERO.md": "Создание нейросетей с нуля (20 глав)",
     "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
     "QUANTIZATION.md": "Квантование и форматы",
@@ -337,12 +340,69 @@ def lesson_data(root: Path, path: Path) -> dict:
             code.append({"name": p.name, "text": p.read_text(encoding="utf-8"), "source": GITHUB + quote(p.relative_to(root).as_posix(), safe="/")})
     return {"id": path.name, "number": int(path.name.split("-")[0]), "title": title, "sections": sections, "code": code, "quiz": read_quiz(path / "quiz.json")}
 
-def build_curriculum(root: Path) -> list[dict]:
+def build_glossary(root: Path) -> list[dict]:
+    """Use only the curated definitions in the repository; no generated guesses."""
+    path = root / "GLOSSARY.md"
+    if not path.is_file():
+        return []
+    entries, seen = [], set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        parts = [x.strip() for x in line.strip("|").split("|")]
+        if len(parts) != 4 or parts[0].lower() in {"термин", "english"} or set(parts[0]) <= {"-", ":"}:
+            continue
+        term, pronunciation, meaning, example = parts
+        key = term.casefold()
+        if not term or not meaning or key in seen:
+            continue
+        seen.add(key)
+        entries.append({"term": term, "pronunciation": pronunciation, "meaning": meaning, "example": example})
+    return entries
+
+def glossary_matchers(entries: list[dict]) -> list[tuple[int, re.Pattern]]:
+    # Match exact terms and explicitly slash-separated aliases. Do not match
+    # substring "int" inside "print" or invent synonyms; prefer the longest
+    # overlapping phrase (e.g. "CUDA Graph" rather than bare CUDA).
+    result = []
+    for i, entry in enumerate(entries):
+        aliases = [entry["term"]]
+        if " / " in entry["term"]:
+            aliases.extend(entry["term"].split(" / "))
+        for alias in aliases:
+            alias = alias.strip()
+            if len(alias) < 2:
+                continue
+            value = re.escape(alias).replace(r"\ ", r"\s+")
+            plural = r"(?:s|es)?" if alias.isalpha() and alias.isascii() and len(alias) > 3 and not alias.isupper() and not alias.lower().endswith("s") else ""
+            result.append((i, re.compile(r"(?<![\w])"+value+plural+r"(?![\w])", re.I)))
+    return result
+
+def lesson_glossary(text: str, matchers: list[tuple[int, re.Pattern]]) -> list[int]:
+    hits = []
+    for i, pattern in matchers:
+        match = pattern.search(text)
+        if match:
+            hits.append((match.start(), -(match.end()-match.start()), i))
+    hits.sort()
+    result = []
+    matched_spans = []
+    for pos, neg_len, i in hits:
+        end = pos - neg_len
+        if any(pos < stop and end > start for start, stop in matched_spans):
+            continue
+        if i not in result:
+            result.append(i)
+            matched_spans.append((pos, end))
+    return result[:18]
+
+def build_curriculum(root: Path, glossary: list[dict] | None = None) -> list[dict]:
     """Curated independent phone lessons; stable IDs preserve learning progress."""
     manifest = root / "site" / "curriculum.json"
     if not manifest.is_file():
         return []
     raw = json.loads(manifest.read_text(encoding="utf-8"))
+    matchers = glossary_matchers(glossary if glossary is not None else build_glossary(root))
     seen_ids, seen_sections = set(), set()
     modules = {}
     finished_modules = set()
@@ -387,6 +447,7 @@ def build_curriculum(root: Path) -> list[dict]:
             "title": item["title"], "number": number, "html": md_html(body + reference, root, source),
             "text": body, "check": item["check"], "answer": item["answer"],
             "source": item["source"],
+            "terms": lesson_glossary(item["title"]+"\n"+body, matchers),
         })
     return output
 
@@ -423,7 +484,8 @@ def main():
     for name in ("index.html", "style.css", "app.js", "editor.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
-    data = {"lessons": lessons, "docs": docs, "curriculum": build_curriculum(root)}
+    glossary = build_glossary(root)
+    data = {"lessons": lessons, "docs": docs, "curriculum": build_curriculum(root, glossary), "glossary": glossary}
     # External JavaScript data, not interpolated into an HTML script tag.
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")

@@ -1,5 +1,5 @@
 """Execute all independent CPU mathematics labs and validate question data."""
-import json, runpy, unittest
+import json, runpy, unittest, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 LESSONS=sorted((ROOT/"lessons").glob("[0-9][0-9]-*"))
@@ -10,9 +10,13 @@ class MathLabsTests(unittest.TestCase):
             with self.subTest(lesson=d.name):
                 runpy.run_path(str(d/"math_lab.py"),run_name="__main__")
     def test_additional_engineering_labs(self):
-        for rel in ("03-math/cs_lab.py","08-profiling/metrics_lab.py","10-transformers/llm_algorithms.py","14-serving/cluster_lab.py","15-capstone/model_adapter_lab.py","09-linear-algebra/quantization_lab.py","11-pytorch/optimizer_lab.py","15-capstone/neural_networks_lab.py","15-capstone/architecture_lab.py","03-math/math_depth_lab.py","05-memory/hardware_depth_lab.py"):
+        for rel in ("03-math/cs_lab.py","08-profiling/metrics_lab.py","10-transformers/llm_algorithms.py","14-serving/cluster_lab.py","15-capstone/model_adapter_lab.py","09-linear-algebra/quantization_lab.py","11-pytorch/optimizer_lab.py","15-capstone/neural_networks_lab.py","15-capstone/architecture_lab.py","03-math/math_depth_lab.py","05-memory/hardware_depth_lab.py","10-transformers/data_tokenization_lab.py"):
             with self.subTest(lab=rel):
                 runpy.run_path(str(ROOT/"lessons"/rel),run_name="__main__")
+    def test_evaluation_production_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/15-capstone/evaluation_production_lab.py")],check=True)
+    def test_engine_profiling_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/14-serving/engine_profiling_lab.py")],check=True)
     def test_quizzes(self):
         for d in LESSONS:
             with self.subTest(lesson=d.name):

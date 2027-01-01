@@ -264,3 +264,18 @@ mark.active-hit{color:var(--ed-active-text)}
   .micro-check,.micro-footer{padding:15px}.micro-study-nav{gap:7px}.micro-study-nav .button{padding:10px 7px;font-size:.84rem}
 }
 @media(max-width:355px){.micro-stats>div{padding:9px 7px}.micro-stats span{font-size:.65rem}.micro-stats strong{font-size:1rem}}
+
+/* Compact definitions at the point of study; no overlay and no hidden keyboard trap. */
+.micro-terms{margin:0 0 24px;padding:0 16px;border:1px solid var(--border,#777);border-radius:12px}
+.micro-terms summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:14px 0;font-weight:650;list-style:none}
+.micro-terms summary::-webkit-details-marker{display:none}
+.micro-terms summary small{font-weight:500;opacity:.72}
+.micro-terms summary span::after{content:" ＋";opacity:.7}
+.micro-terms[open] summary span::after{content:" −"}
+.micro-terms dl{display:grid;gap:0;margin:0}
+.micro-term{padding:10px 0;border-top:1px solid var(--border,#777);overflow-wrap:anywhere}
+.micro-term dt{font-weight:700;font-size:1rem}
+.micro-term dd{margin:4px 0 0;font-size:.94rem;line-height:1.55}
+.micro-term dd small{display:block;opacity:.8;margin-top:3px}
+.term-pronunciation{font-weight:450;opacity:.76}
+.micro-terms .section-actions{padding:10px 0}

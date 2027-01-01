@@ -29,6 +29,13 @@ if __name__ == "__main__":
             assert all(len(l["text"].split())>=45 and l["check"].strip() and l["answer"].strip() and l["html"] for l in curriculum)
             assert {"architectures","frontier","cuda135"} <= {l["module"] for l in curriculum}
             assert all("<script>" not in l["html"] and 'href="javascript:' not in l["html"] for l in curriculum)
+            glossary=data["glossary"]
+            assert len(glossary)>=200 and len({t["term"].casefold() for t in glossary})==len(glossary)
+            assert all(0<=i<len(glossary) for l in curriculum for i in l["terms"])
+            lifetime=next(l for l in curriculum if l["title"]=="Lifetime асинхронных буферов")
+            assert "Lifetime" in {glossary[i]["term"] for i in lifetime["terms"]}
+            assert sum(bool(l["terms"]) for l in curriculum) >= len(curriculum)*.8
+
 
         if (ROOT/"NEURAL_NETWORKS_FROM_ZERO.md").is_file():
             chapters=[d for d in data["docs"] if d.get("track")=="NEURAL_NETWORKS_FROM_ZERO.md"]

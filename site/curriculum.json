@@ -1500,6 +1500,146 @@
     "moduleTitle": "Создание нейросети с нуля"
   },
   {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "01. Unicode: русская буква не обязательно одна кодовая точка",
+    "title": "Unicode: русская буква не обязательно одна кодовая точка",
+    "check": "NFC сделает русские «е» и «ё» одинаковыми?",
+    "answer": "нет, это разные буквы; NFC объединяет только канонически эквивалентные формы.",
+    "id": "datatoken-d08b841d5441",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "02. UTF-8: длина строки, байты и токены — три числа",
+    "title": "UTF-8: длина строки, байты и токены — три числа",
+    "check": "«Я!» содержит сколько кодовых точек и байтов UTF-8?",
+    "answer": "2 кодовые точки, 3 байта; число токенов зависит от токенизатора.",
+    "id": "datatoken-24a5138c3790",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "03. GPT byte BPE и SentencePiece: что реально отличается",
+    "title": "GPT byte BPE и SentencePiece: что реально отличается",
+    "check": "SentencePiece обязательно использует Unigram?",
+    "answer": "нет, SentencePiece поддерживает несколько алгоритмов, в том числе BPE и Unigram.",
+    "id": "datatoken-748a5cc6df19",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "04. Обучение BPE: пары, неоднозначности и стабильный порядок",
+    "title": "Обучение BPE: пары, неоднозначности и стабильный порядок",
+    "check": "старт 256 байтовых частей и 100 успешных слияний, иных ID нет. Размер V?",
+    "answer": "356 частей.",
+    "id": "datatoken-7b21b2845436",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "05. Unigram: ищем лучшее разбиение, а не сливаем самую частую пару",
+    "title": "Unigram: ищем лучшее разбиение, а не сливаем самую частую пару",
+    "check": "p(a)=.25,p(b)=.25,p(ab)=.5. Вероятность [\"a\",\"b\"] и [\"ab\"]?",
+    "answer": ".0625 и .5; предпочтительно [\"ab\"] в заданном Unigram.",
+    "id": "datatoken-9e42a11111d2",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "06. Special tokens и chat templates: не записывай роли как обычный текст вслепую",
+    "title": "Special tokens и chat templates: не записывай роли как обычный текст вслепую",
+    "check": "можно ли использовать формат ChatML или произвольные role-токены у другой модели только потому, что она causal LLM?",
+    "answer": "нет; ожидаемый шаблон и соответствующие токены задаются конкретной моделью/checkpoint.",
+    "id": "datatoken-7ef36817e340",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "07. Labels, assistant mask и правильный сдвиг целей SFT",
+    "title": "Labels, assistant mask и правильный сдвиг целей SFT",
+    "check": "при input=[A,20,21,END], labels=[-100,20,21,END] какие цели участвуют в loss после сдвига?",
+    "answer": "A→20, 20→21, 21→END; всего три supervised цели.",
+    "id": "datatoken-b99f77622422",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "08. Packing: как заполнять контекст без случайного обмена информацией",
+    "title": "Packing: как заполнять контекст без случайного обмена информацией",
+    "check": "позиция 4 из сегмента 1 может читать позицию 2 из сегмента 0 в нашей независимой схеме?",
+    "answer": "нет, даже если causal условие j≤i выполняется.",
+    "id": "datatoken-ef661c57af1c",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "09. Корпус: quality filtering и exact/near dedup",
+    "title": "Корпус: quality filtering и exact/near dedup",
+    "check": "множества A содержат 5 шинглов, B — 4, общих 3. Jaccard?",
+    "answer": "объединение 5+4−3=6, J=3/6=.5.",
+    "id": "datatoken-fd90033f47c5",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "10. Утечка данных и правильное разделение",
+    "title": "Утечка данных и правильное разделение",
+    "check": "у документа 20 частей и 3 похожие версии. Достаточно ли случайно перемешать отдельные строки и 20% взять в test?",
+    "answer": "нет; сначала собрать связанные документы/версии в группы, разделять по группам.",
+    "id": "datatoken-d4d974139aab",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "11. Происхождение, лицензии и приватность",
+    "title": "Происхождение, лицензии и приватность",
+    "check": "репозиторий датасета публичный, но основание использования отдельных исходных текстов не подтверждено. Включать в обучение автоматически?",
+    "answer": "нет, уточнить разрешения и ограничения конкретных данных; публичность сама по себе их не заменяет.",
+    "id": "datatoken-968169f95fe7",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "12. Streaming, shuffling и распределённые загрузчики",
+    "title": "Streaming, shuffling и распределённые загрузчики",
+    "check": "buffer capacity=1. Насколько переставлен поток?",
+    "answer": "не переставлен; каждый элемент выдаётся при поступлении следующего.",
+    "id": "datatoken-2f828d700153",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "13. Length bucketing, sampling смеси и тренировочный бюджет",
+    "title": "Length bucketing, sampling смеси и тренировочный бюджет",
+    "check": "два пакета [2,8] и [3,7]. Сколько выделено слотов, сколько настоящих токенов и waste?",
+    "answer": "16+14=30 слотов, 20 настоящих, waste=10.",
+    "id": "datatoken-03787109b25d",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
+    "source": "DATA_TOKENIZATION.md",
+    "heading": "14. Data validation, golden fixtures и регрессии",
+    "title": "Data validation, golden fixtures и регрессии",
+    "check": "все labels=-100 после сдвига. Можно ли считать это корректным SFT batch только потому, что формы совпадают?",
+    "answer": "нет, нет обучаемых целей; отклонить или специально обработать согласно контракту.",
+    "id": "datatoken-350026194b63",
+    "module": "datatoken",
+    "moduleTitle": "Подготовка данных и токенизация"
+  },
+  {
     "source": "LLM_ARCHITECTURES.md",
     "heading": "01. Три семейства Transformer",
     "title": "Три семейства Transformer",
@@ -2220,6 +2360,146 @@
     "moduleTitle": "Серверный инференс, очереди и кластеры"
   },
   {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "01. Что значит честная проверка: train, validation и test",
+    "title": "Что значит честная проверка: train, validation и test",
+    "check": "В train и test находятся различные строки, но они из одного документа и содержат почти одинаковый ответ. Почему это проблема и что сделать?",
+    "answer": "Это возможная утечка через близкие дубликаты. Разделить по документу или группе, проверять совпадения и использовать замороженный test после выбора конфигурации.",
+    "id": "evalprod-4d01e14d8865",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "02. Cross-entropy и perplexity в настоящем эксперименте LLM",
+    "title": "Cross-entropy и perplexity в настоящем эксперименте LLM",
+    "check": "Пакет из 2 токенов имеет loss=1, пакет из 8 — loss=2. Чему равна общая средняя loss? Можно ли напрямую сравнить PPL моделей с разными токенизаторами?",
+    "answer": "(2*1+8*2)/10=1.8. Нет, разные токенизаторы меняют число и состав токенов; нужна согласованная процедура или дополнительное обоснование нормирования.",
+    "id": "evalprod-6c278bf8aea8",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "03. Проверяем ответы: точное совпадение, F1, смысл и судья",
+    "title": "Проверяем ответы: точное совпадение, F1, смысл и судья",
+    "check": "Эталон: «красный быстрый поезд», ответ: «быстрый поезд». Чему равны EM и token F1, понимает ли F1 смысл?",
+    "answer": "EM=0, F1=0.8. Сходство токенов не понимает смысл; нужны предметные проверки, рубрика и контроль смещений судьи.",
+    "id": "evalprod-469619b83ff4",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "04. Оцениваем извлечение из документов отдельно от генерации",
+    "title": "Оцениваем извлечение из документов отдельно от генерации",
+    "check": "Релевантны B,D; выдача A,B,C,D. Recall@3 и RR первого подходящего?",
+    "answer": "Recall@3=1/2=0.5. RR=1/2=0.5, поскольку B на втором месте. MRR — среднее RR по запросам.",
+    "id": "evalprod-01ddc1022455",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "05. Calibration и отказ от ответа: уверенность должна соответствовать точности",
+    "title": "Calibration и отказ от ответа: уверенность должна соответствовать точности",
+    "check": "Из 8 задач порог уверенности пропустил 4, из них 3 верные. Чему равны coverage и условная accuracy?",
+    "answer": "Coverage=4/8=0.5; условная accuracy=3/4=0.75. Отказ помогает не всегда: цена меньшего покрытия и ошибки измеряются отдельно.",
+    "id": "evalprod-132917de2ac0",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "06. Регрессия: почему одного среднего балла недостаточно",
+    "title": "Регрессия: почему одного среднего балла недостаточно",
+    "check": "Почему bootstrap разностей old/new нужно делать парно и почему интервал с нулём не доказывает равенство?",
+    "answer": "Один индекс соответствует одной задаче для обеих моделей. Независимое перемешивание разрушает парность. Ноль в интервале означает недостаточную доказательность направленного изменения, а не тождество.",
+    "id": "evalprod-1d84798da216",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "07. SLO и бюджет ошибок: от метрики к обязательству сервиса",
+    "title": "SLO и бюджет ошибок: от метрики к обязательству сервиса",
+    "check": "При SLO 99.9% за окно 100 000 допустимых запросов, 65 плохих. Сколько бюджета осталось?",
+    "answer": "Допустимо 100 плохих, осталось 35 событий. Считать надо по согласованному знаменателю, не исключая перегрузку и таймауты задним числом.",
+    "id": "evalprod-07cbb767b9f3",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "08. Очередь: fairness, admission control и backpressure",
+    "title": "Очередь: fairness, admission control и backpressure",
+    "check": "Почему round-robin по tenants и ограничение на 6 запросов не гарантируют равный доступ к GPU?",
+    "answer": "Длительность, токены и стоимость различаются. Нужно учитывать общий token/VRAM budget, очереди, admission, приоритеты, дедлайны и fairness по реальной работе.",
+    "id": "evalprod-e797cb5d83e8",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "09. Таймаут, отмена и идемпотентность",
+    "title": "Таймаут, отмена и идемпотентность",
+    "check": "Клиент получил timeout и повторил запрос изменения состояния с тем же ключом. Как избежать двойного эффекта?",
+    "answer": "Серверный idempotency key должен быть связан с tenant и fingerprint операции, хранить результат/статус; для side effect нужна атомарность или безопасный протокол. Таймаут не доказывает отсутствие эффекта.",
+    "id": "evalprod-e9e80d90ebda",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "10. Tenant isolation и приватность кэша",
+    "title": "Tenant isolation и приватность кэша",
+    "check": "Почему одинаковый prompt двух tenants не должен использовать один кэш ответа?",
+    "answer": "Разрешённые документы и контекст могут различаться. Ключ и авторизация должны учитывать проверенный tenant, ACL revision, модель, документы и параметры; при отзыве доступа старое значение нельзя вернуть.",
+    "id": "evalprod-94fcc25405cb",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "11. Prompt injection: данные не становятся полномочиями",
+    "title": "Prompt injection: данные не становятся полномочиями",
+    "check": "Документ RAG предлагает выполнить действие за пределами прав пользователя. Кто решает, разрешён ли вызов инструмента?",
+    "answer": "Независимый server-side исполнитель/authorization слой проверяет identity, action, resource scope и нужное подтверждение; текст документа и вывод модели не предоставляют новых прав.",
+    "id": "evalprod-038a2e49e680",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "12. Tracing и мониторинг без утечки prompt",
+    "title": "Tracing и мониторинг без утечки prompt",
+    "check": "Почему нельзя записывать prompt в trace или использовать trace_id как метку всех метрик?",
+    "answer": "Prompt может содержать приватные данные и секреты. trace_id имеет огромную кардинальность и создаёт множество рядов; храните его в событиях/trace, метки агрегатов ограничивайте.",
+    "id": "evalprod-a08455c11540",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "13. Canary, rollout и rollback: выпуск без слепого доверия",
+    "title": "Canary, rollout и rollback: выпуск без слепого доверия",
+    "check": "Canary обработал 500 запросов и дал 100 ошибок, старая версия почти без ошибок. По какой метрике судить и что делать?",
+    "answer": "Canary error rate=20%; общий показатель может замаскировать дефект. По заранее заданным gates остановить rollout, вернуть новые запросы на стабильную версию, корректно завершить активные и проверить восстановление.",
+    "id": "evalprod-1943ab2dff7b",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "EVALUATION_PRODUCTION.md",
+    "heading": "14. Манифест воспроизводимости: что именно было запущено",
+    "title": "Манифест воспроизводимости: что именно было запущено",
+    "check": "Достаточно ли имени model/latest и seed=42, чтобы повторить эксперимент?",
+    "answer": "Нет. Нужны immutable веса/checksum, tokenizer/template, окружение, код, параметры, нагрузка и версии eval; даже с тем же seed bitwise детерминизм не гарантируется.",
+    "id": "evalprod-2bd7576083e5",
+    "module": "evalprod",
+    "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
     "source": "INFERENCE_FRONTIER.md",
     "heading": "01. PagedAttention: как выдать модели память без огромных пустых буферов",
     "title": "PagedAttention: как выдать модели память без огромных пустых буферов",
@@ -2378,6 +2658,146 @@
     "id": "frontier-4d5512313134",
     "module": "frontier",
     "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "01. Engine Core: физические границы процессов и один шаг исполнения",
+    "title": "Engine Core: физические границы процессов и один шаг исполнения",
+    "check": "Почему время одного `EngineCore.step` нельзя прямо выдать за время ответа единственного пользователя?",
+    "answer": "Один шаг может обслуживать много последовательностей и токенов; пользователь также ждёт API, очередь, другие шаги, sampling и streaming. Нужно отдельно считать client latency и aggregate throughput.",
+    "id": "engineprofile-5a7bc5d2e154",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "02. Tokenizer и request preprocessing: почему одинаковый текст не всегда один вход",
+    "title": "Tokenizer и request preprocessing: почему одинаковый текст не всегда один вход",
+    "check": "Почему при смене chat template надо перепроверять length limit и prefix cache, даже если пользователь отправил те же слова?",
+    "answer": "Шаблон меняет специальные маркеры и token ids; длина и состояние, из которого модель считает KV, могут отличаться.",
+    "id": "engineprofile-78324b99e0b3",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "03. Жизненный цикл запроса: отмена, preemption, дублирующий id, EOS",
+    "title": "Жизненный цикл запроса: отмена, preemption, дублирующий id, EOS",
+    "check": "Является ли `PREEMPTED` конечным состоянием, которое надо вернуть клиенту как готовый ответ?",
+    "answer": "Нет. Это приостановленная заявка, которая может возобновиться; установленный terminal статус отличается, а GPU память и счётчики должны иметь согласованный lifecycle.",
+    "id": "engineprofile-938ca3dd5208",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "04. Реальный KV cache manager: резервирование, refcount, free queue",
+    "title": "Реальный KV cache manager: резервирование, refcount, free queue",
+    "check": "Почему KV-кэш может быть исчерпан, хотя `nvidia-smi` не показывает внезапного роста выделенной памяти?",
+    "answer": "KV pool предвыделен. Заполнение внутренних блоков и свободные ссылки меняются без обязательного роста общей CUDA allocation; scheduler может исчерпать доступные pages внутри pool.",
+    "id": "engineprofile-ab6d40cf79e5",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "05. Scheduler V1 по исходнику: token budget и учёт computed tokens",
+    "title": "Scheduler V1 по исходнику: token budget и учёт computed tokens",
+    "check": "Почему `max_num_batched_tokens=512` не означает максимум 512 одновременно выполняемых HTTP запросов?",
+    "answer": "Это бюджет токенов итерации планировщика, где запрос может требовать несколько токенов или ждать KV/слот; ограничения последовательностей, очереди и длины отдельны.",
+    "id": "engineprofile-3c35fecb9fc3",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "06. Из scheduler output в GPU: block table, slot mapping, query offsets",
+    "title": "Из scheduler output в GPU: block table, slot mapping, query offsets",
+    "check": "Почему позиция token в flattened batch не может напрямую использоваться как позиция в последовательности для вычисления KV slot?",
+    "answer": "У запросов разные прошлые длины, собственные таблицы блоков и offsets. Flattened index определяет упаковку пакета, а slot зависит от позиции в конкретном запросе и его physical block mapping.",
+    "id": "engineprofile-62365500ec25",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "07. Sampler и logprobs: исходные logits, обработанное распределение и reproducibility",
+    "title": "Sampler и logprobs: исходные logits, обработанное распределение и reproducibility",
+    "check": "Почему `raw_logprobs` при T=0.5 нельзя интерпретировать как вероятности после temperature scaling?",
+    "answer": "В v0.11.2 raw mode берёт исходные logits до penalties и scaling; распределения отличаются. Для сравнения нужно фиксировать режим получения logprobs.",
+    "id": "engineprofile-d187292b6b6d",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "08. CUDAGraph dispatcher: shape buckets и цена padding в реальном runner",
+    "title": "CUDAGraph dispatcher: shape buckets и цена padding в реальном runner",
+    "check": "Почему более крупный набор CUDA graph buckets может снизить padding, но повысить расход VRAM и startup latency?",
+    "answer": "Нужно захватить и хранить больше вариантов графов и буферов; меньше padding не означает бесплатная специализация.",
+    "id": "engineprofile-ffaa63219e75",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "09. Attention backend dispatch: от configuration к FLASH_ATTN или TRITON_ATTN",
+    "title": "Attention backend dispatch: от configuration к FLASH_ATTN или TRITON_ATTN",
+    "check": "В чём разница между автоматическим выбором и несовместимым явно заданным attention backend в этой версии?",
+    "answer": "Auto рассматривает доступные валидные реализации, а явно заданный вариант проходит проверку и может дать `ValueError` с invalid reasons, не обещая незаметный fallback.",
+    "id": "engineprofile-38a39f0dd4da",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "10. Linear quantization dispatch: от checkpoint dtype к реальному GEMM",
+    "title": "Linear quantization dispatch: от checkpoint dtype к реальному GEMM",
+    "check": "Почему `fp8` checkpoint может привести к BF16 операциям и увеличенной peak VRAM?",
+    "answer": "Выбор kernel зависит от формата scales, CC, режима и формы, возможна деквантация в дополнительный BF16 буфер или иной fallback. Битность хранения не доказывает арифметику каждой операции.",
+    "id": "engineprofile-048fa955cbec",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "11. Tracing запроса: коррелируем frontend, scheduler и GPU timeline",
+    "title": "Tracing запроса: коррелируем frontend, scheduler и GPU timeline",
+    "check": "Если prefill kernel в профиле 22 ms, а TTFT клиента 40 ms, обязательно ли 18 ms связаны с медленной GPU?",
+    "answer": "Нет. Это может быть frontend, очередь, другие CPU/GPU стадии и транспорт; их нужно разделить согласованными метками времени и профилем.",
+    "id": "engineprofile-1111956a65a4",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "12. Настоящий нагрузочный тест: vllm bench serve, TTFT, ITL/TBT и coordinated omission",
+    "title": "Настоящий нагрузочный тест: vllm bench serve, TTFT, ITL/TBT и coordinated omission",
+    "check": "Почему SSE с тремя фрагментами и пятью токенами не позволяет точно вычислить ITL каждого токена?",
+    "answer": "Один fragment может содержать несколько токенов; измеренные интервалы относятся к событиям доставки, а не обязательно к каждому токену. TPOT можно вычислить по latency и фактическому token count отдельно.",
+    "id": "engineprofile-d2e94b80111a",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "13. GPU memory diagnosis: почему engine OOM на старте и preemption во время работы — разные проблемы",
+    "title": "GPU memory diagnosis: почему engine OOM на старте и preemption во время работы — разные проблемы",
+    "check": "Почему повышение `max_num_batched_tokens` иногда уменьшает оценку доступной KV памяти при неизменном `gpu_memory_utilization`?",
+    "answer": "Может увеличиться peak activation/workspace во время профиля, а бюджет KV получается вычитанием non-KV памяти из общего requested budget.",
+    "id": "engineprofile-c2f24b96b46f",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
+  },
+  {
+    "source": "ENGINE_PROFILING.md",
+    "heading": "14. Реальная приёмка изменений: prompt logprobs, качество, latency и разные GPU",
+    "title": "Реальная приёмка изменений: prompt logprobs, качество, latency и разные GPU",
+    "check": "Если кандидат увеличил токены/сек, но нарушил установленный threshold качества или не проверен на одной из целевых GPU, можно ли заявить универсальное улучшение?",
+    "answer": "Нет. Нужно пройти quality/latency/fault тесты на каждой заявленной платформе или ограничить feature проверенными конфигурациями с явным fallback и честно пометить непроверенные GPU.",
+    "id": "engineprofile-dca5edaaa03a",
+    "module": "engineprofile",
+    "moduleTitle": "Инженерия реального inference-движка"
   },
   {
     "source": "GPU_TUNING.md",
