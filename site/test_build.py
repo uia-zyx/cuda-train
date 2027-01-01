@@ -1,6 +1,7 @@
 """Standard-library checks for generated content and Markdown safety."""
 import argparse
 import json
+import hashlib
 import re
 import subprocess
 import sys
@@ -20,6 +21,10 @@ if __name__ == "__main__":
         for f in ("index.html","style.css","app.js","editor.js","terms.js","data.js","icon.svg",".nojekyll"):
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
+        index=(dest/"index.html").read_text(encoding="utf-8")
+        for name in ("data.js","editor.js","terms.js","app.js","style.css"):
+            stamp=hashlib.sha256((dest/name).read_bytes()).hexdigest()[:16]
+            assert f'"./{name}?v={stamp}"' in index
         assert len(data["lessons"])==15
         if (ROOT/"site"/"curriculum.json").is_file():
             curriculum=data["curriculum"]

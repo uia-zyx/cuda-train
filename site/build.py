@@ -2,6 +2,7 @@
 """Build a self-contained, no-network-required static course website."""
 from __future__ import annotations
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -503,6 +504,16 @@ def main():
     data = {"lessons": lessons, "docs": docs, "curriculum": build_curriculum(root, glossary), "glossary": glossary}
     # External JavaScript data, not interpolated into an HTML script tag.
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    # Pages and embedded previews may cache files by URL. Give each static
+    # dependency its exact content revision; new HTML never loads old data.js.
+    index = (out / "index.html").read_text(encoding="utf-8")
+    for name in ("data.js", "editor.js", "terms.js", "app.js", "style.css"):
+        stamp = hashlib.sha256((out / name).read_bytes()).hexdigest()[:16]
+        old = f'"./{name}"'
+        if old not in index:
+            raise ValueError(f"Static dependency not found: {name}")
+        index = index.replace(old, f'"./{name}?v={stamp}"')
+    (out / "index.html").write_text(index, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Built {len(data['curriculum'])} independent lessons · {len(lessons)} reference modules · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions · {diagram_count} diagrams → {out}")
 if __name__ == "__main__":
