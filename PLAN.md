@@ -30,3 +30,21 @@
 | 24 | Собеседование | timed задания, ревью, whiteboard | защита 2–3 экспериментов, 45–60 мин интервью |
 
 **Необязательный продвинутый семестр (12–24 недели):** write a Triton/CUDA contribution; изучить аппаратные инструкции Tensor Core; воспроизвести идею FlashAttention (block online softmax, не копия всего проекта); сравнить paged KV и contiguous cache; fine-tune маленькую модель; distributed training/checkpoint/recovery. Уровень Senior требует реальных production задач, а не только прохождения курса.
+
+## Папки по порядку
+
+- [01-environment](lessons/01-environment/README.md)
+- [02-cpp](lessons/02-cpp/README.md)
+- [03-math](lessons/03-math/README.md)
+- [04-cuda-runtime](lessons/04-cuda-runtime/README.md)
+- [05-memory](lessons/05-memory/README.md)
+- [06-primitives](lessons/06-primitives/README.md)
+- [07-async](lessons/07-async/README.md)
+- [08-profiling](lessons/08-profiling/README.md)
+- [09-linear-algebra](lessons/09-linear-algebra/README.md)
+- [10-transformers](lessons/10-transformers/README.md)
+- [11-pytorch](lessons/11-pytorch/README.md)
+- [12-triton](lessons/12-triton/README.md)
+- [13-distributed](lessons/13-distributed/README.md)
+- [14-serving](lessons/14-serving/README.md)
+- [15-capstone](lessons/15-capstone/README.md)

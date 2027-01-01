@@ -3,14 +3,16 @@ NVCC ?= nvcc
 ARCH ?= native
 CXXFLAGS ?= -O2 -g -std=c++17 -Wall -Wextra -Wpedantic
 NVFLAGS ?= -O3 -std=c++17 -lineinfo -arch=$(if $(filter native,$(ARCH)),native,sm_$(ARCH))
-CPP := $(wildcard examples/cpp/*.cpp)
-CUDA := $(wildcard examples/cuda/*.cu)
-CPUBIN := $(patsubst examples/cpp/%.cpp,build/cpu/%,$(CPP))
-GPUBIN := $(patsubst examples/cuda/%.cu,build/cuda/%,$(CUDA))
+CPP := $(wildcard lessons/*/[0-9][0-9]_*.cpp)
+CUDA := $(wildcard lessons/*/[0-9][0-9]_*.cu)
+CPUBIN := $(addprefix build/cpu/,$(notdir $(CPP:.cpp=)))
+GPUBIN := $(addprefix build/cuda/,$(notdir $(CUDA:.cu=)))
+vpath %.cpp $(sort $(dir $(CPP)))
+vpath %.cu $(sort $(dir $(CUDA)))
 
 .PHONY: cpu-build cpu-test python-test cuda-build cuda-test sanitize clean
 cpu-build: $(CPUBIN)
-build/cpu/%: examples/cpp/%.cpp
+build/cpu/%: %.cpp
 	@mkdir -p build/cpu
 	$(CXX) $(CXXFLAGS) -pthread $< -o $@
 cpu-test: cpu-build
@@ -19,7 +21,7 @@ python-test:
 	python3 -m unittest discover -s tests -v
 	python3 scripts/check_course.py
 cuda-build: $(GPUBIN)
-build/cuda/%: examples/cuda/%.cu include/lab.cuh
+build/cuda/%: %.cu include/lab.cuh
 	@mkdir -p build/cuda
 	$(NVCC) $(NVFLAGS) -Iinclude $< -lcublas -o $@
 cuda-test: cuda-build

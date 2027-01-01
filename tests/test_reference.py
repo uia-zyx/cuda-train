@@ -1,6 +1,8 @@
 import math, random, sys, unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"examples/python"))
+
+for lesson in ("03-math","10-transformers","14-serving"):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"lessons"/lesson))
 from reference import softmax, rmsnorm, matmul, rope, causal_attention, online_attention, KVCache, quant_int8, dequant_int8, kv_bytes, roofline
 from paged_cache import BlockPool
 from scheduler import Request,simulate

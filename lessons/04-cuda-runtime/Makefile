@@ -1,0 +1,9 @@
+.PHONY: run build
+ROOT := ../..
+PYTHON ?= python3
+build:
+	$(MAKE) -C $(ROOT) build/cuda/01_index build/cuda/02_vector build/cuda/03_fusion
+run: build
+	$(ROOT)/build/cuda/01_index
+	$(ROOT)/build/cuda/02_vector
+	$(ROOT)/build/cuda/03_fusion

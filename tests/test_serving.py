@@ -2,7 +2,7 @@
 import json,sys,threading,unittest
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"examples/serving"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"lessons/14-serving"))
 from benchmark import request,percentile
 
 class Handler(BaseHTTPRequestHandler):

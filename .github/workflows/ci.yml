@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: make cpu-test python-test
-      - run: python3 -m compileall -q examples tests scripts
+      - run: python3 -m compileall -q lessons tests scripts
   cuda-compile:
     runs-on: ubuntu-latest
     container: nvidia/cuda:12.5.1-devel-ubuntu22.04
