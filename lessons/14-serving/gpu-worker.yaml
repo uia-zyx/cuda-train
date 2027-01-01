@@ -1,0 +1,114 @@
+# REPRESENTATIVE TEMPLATE: replace example.invalid image AND preprovision PVC.
+# Requires GPU plugin, compatible NVIDIA driver/runtime, node label, and a
+# non-root model worker providing /startup, /ready, /live, /metrics, SIGTERM drain.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-lab
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-worker
+  namespace: llm-lab
+spec:
+  replicas: 2 # omit when managing replicas via HPA/GitOps
+  selector:
+    matchLabels: {app: llm-worker}
+  minReadySeconds: 30
+  progressDeadlineSeconds: 1800
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: llm-worker}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 90
+      nodeSelector:
+        llm.example.com/pool: ampere
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: llm
+          effect: NoSchedule
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: llm-worker}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: registry.example.invalid/llm-worker:replace-with-verified-digest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          # Your image must implement these contracts; no pretend stock API.
+          env:
+            - {name: MODEL_DIR, value: /models}
+            - {name: HOME, value: /tmp}
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+            limits:
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            readOnlyRootFilesystem: true
+          startupProbe:
+            httpGet: {path: /startup, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 120
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - {name: model, mountPath: /models, readOnly: true}
+            - {name: temp, mountPath: /tmp}
+      volumes:
+        - name: model
+          persistentVolumeClaim: {claimName: llm-model-v1, readOnly: true}
+        - name: temp
+          emptyDir: {sizeLimit: 2Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-worker
+  namespace: llm-lab
+spec:
+  type: ClusterIP
+  selector: {app: llm-worker}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+# Example total quota exceeds HPA max + rollout surge; choose real capacity.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: llm-quota
+  namespace: llm-lab
+spec:
+  hard:
+    requests.nvidia.com/gpu: "7"
+    requests.cpu: "16"
+    requests.memory: 64Gi

@@ -54,6 +54,9 @@ if __name__ == "__main__":
         rendered=md_html(source,ROOT,src)
         assert "<table>" in rendered and "&lt;cstdio&gt;" in rendered and "<script>" not in rendered and 'href="javascript:' not in rendered
         assert url_for(ROOT,src,"reference.py")=="#lesson/03-math/code/reference.py"
+        assert url_for(ROOT,ROOT/"CLUSTER_SERVING_DEPTH.md","lessons/14-serving/gpu-worker.yaml")=="#lesson/14-serving/code/gpu-worker.yaml"
+        serving=next(x for x in data["lessons"] if x["id"]=="14-serving")
+        assert {"gpu-worker.yaml","gpu-hpa.yaml","prometheus-adapter-rules.yaml","cluster_serving_lab.py"} <= {x["name"] for x in serving["code"]}
         assert url_for(ROOT,src,"../04-cuda-runtime/README.md")=="#lesson/04-cuda-runtime/theory"
         assert url_for(ROOT,src,"START_HERE.md")=="#lesson/03-math/start"
 

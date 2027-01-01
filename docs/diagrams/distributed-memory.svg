@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img">
+  <title>Реплики DDP и шарды FSDP</title>
+  <desc>Четыре части модели в каждой реплике DDP; в FSDP каждый из двух GPU хранит половину между вычислениями. Для текущего слоя возможен временный сбор всех частей.</desc>
+  <rect x="1" y="1" width="638" height="408" rx="18" fill="#fafafa" stroke="#111" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#111">
+    <text x="28" y="38" font-size="24" font-weight="700">Как хранится модель</text>
+    <text x="28" y="76" font-size="18" font-weight="700">DDP: две полные копии</text>
+    <g stroke="#111" stroke-width="1.5">
+      <rect x="28" y="98" width="278" height="94" rx="7" fill="#fff"/><rect x="334" y="98" width="278" height="94" rx="7" fill="#fff"/>
+      <g fill="#ddd"><rect x="45" y="139" width="59" height="36"/><rect x="104" y="139" width="59" height="36"/><rect x="163" y="139" width="59" height="36"/><rect x="222" y="139" width="59" height="36"/><rect x="351" y="139" width="59" height="36"/><rect x="410" y="139" width="59" height="36"/><rect x="469" y="139" width="59" height="36"/><rect x="528" y="139" width="59" height="36"/></g>
+    </g>
+    <g font-size="16"><text x="45" y="125">GPU 0</text><text x="351" y="125">GPU 1</text></g>
+    <g font-size="18" text-anchor="middle"><text x="74" y="163">A</text><text x="133" y="163">B</text><text x="192" y="163">C</text><text x="251" y="163">D</text><text x="380" y="163">A</text><text x="439" y="163">B</text><text x="498" y="163">C</text><text x="557" y="163">D</text></g>
+    <text x="28" y="223" font-size="18" font-weight="700">FSDP: части весов между шагами</text>
+    <g stroke="#111" stroke-width="1.5">
+      <rect x="28" y="244" width="278" height="94" rx="7" fill="#fff"/><rect x="334" y="244" width="278" height="94" rx="7" fill="#fff"/>
+      <g fill="#ddd"><rect x="45" y="285" width="59" height="36"/><rect x="104" y="285" width="59" height="36"/><rect x="469" y="285" width="59" height="36"/><rect x="528" y="285" width="59" height="36"/></g>
+      <g fill="none" stroke-dasharray="4 4"><rect x="163" y="285" width="118" height="36"/><rect x="351" y="285" width="118" height="36"/></g>
+    </g>
+    <g font-size="16"><text x="45" y="271">GPU 0</text><text x="351" y="271">GPU 1</text></g>
+    <g font-size="18" text-anchor="middle"><text x="74" y="309">A</text><text x="133" y="309">B</text><text x="498" y="309">C</text><text x="557" y="309">D</text></g>
+    <text x="28" y="369" font-size="16">При вычислении слой временно собирает данные.</text>
+    <text x="28" y="392" font-size="16">Это схема весов, не полный расчёт VRAM.</text>
+  </g>
+</svg>

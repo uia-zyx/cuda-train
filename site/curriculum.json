@@ -2040,6 +2040,146 @@
     "moduleTitle": "PyTorch, обучение и оптимизаторы"
   },
   {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "01. Имя, объект и копия Python",
+    "title": "Имя, объект и копия Python",
+    "check": "a=[[1]], b=a.copy(), a[0][0]=7. Чему равно b?",
+    "answer": "[[7]], вложенный список не копировался.",
+    "id": "pythondepth-b846dc03b472",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "02. Buffer protocol и memoryview: адреса без создания второго массива",
+    "title": "Buffer protocol и memoryview: адреса без создания второго массива",
+    "check": "bytes(memoryview(bytearray([1,2]))) сохранили до изменения первого элемента на 9. Изменится ли bytes?",
+    "answer": "нет, это отдельная неизменяемая копия.",
+    "id": "pythondepth-103a3df66d67",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "03. Dtype: байты, перевод значений и переинтерпретация",
+    "title": "Dtype: байты, перевод значений и переинтерпретация",
+    "check": "int32 4 байта и float32 4 байта. Означает ли одинаковый размер, что их численные значения одинаково декодируются?",
+    "answer": "нет; размер общий, интерпретация битов разная.",
+    "id": "pythondepth-720dfeea9723",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "04. Shape, stride и storage offset: точный адрес элемента",
+    "title": "Shape, stride и storage offset: точный адрес элемента",
+    "check": "shape=(3,4), strides=(4,1) элементов, offset=2. Адрес x[2,1] в элементах?",
+    "answer": "2+2×4+1=11.",
+    "id": "pythondepth-81cb136e7d69",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "05. Contiguous, reshape и неожиданное выделение памяти",
+    "title": "Contiguous, reshape и неожиданное выделение памяти",
+    "check": "transpose всегда копирует элементы?",
+    "answer": "нет, может менять только shape/stride. Для плотного row-major после transpose иногда нужна явная копия.",
+    "id": "pythondepth-b33f4de554b2",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "06. Срезы, расширение и опасность записи в общие ячейки",
+    "title": "Срезы, расширение и опасность записи в общие ячейки",
+    "check": "у [2,3] тензора strides=(0,1). Указатели для индексов (0,2) и (1,2) разные?",
+    "answer": "нет, оба смещения 2, запись в обе позиции требует особой осторожности.",
+    "id": "pythondepth-c625bb4aa724",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "07. NumPy ↔ PyTorch: кто владеет памятью и где возникает копия",
+    "title": "NumPy ↔ PyTorch: кто владеет памятью и где возникает копия",
+    "check": "torch.from_numpy(a) и torch.tensor(a) в приведённом CPU примере дают одинаковые значения. Делят ли оба память с a?",
+    "answer": "from_numpy делит, tensor создаёт копию.",
+    "id": "pythondepth-d3dd84629ebf",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "08. Device, dtype и передача CPU↔GPU: не обрести CUDA по имени переменной",
+    "title": "Device, dtype и передача CPU↔GPU: не обрести CUDA по имени переменной",
+    "check": "x — CPU Tensor. x.to(\"cuda\") выполнено без присваивания. Где остаётся исходный x?",
+    "answer": "на CPU; результат переноса нужно сохранить/использовать отдельно.",
+    "id": "pythondepth-a5756fbe4795",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "09. Autograd graph: лист, промежуточный узел, накопление",
+    "title": "Autograd graph: лист, промежуточный узел, накопление",
+    "check": "x.grad=8, следующий отдельный backward даёт вклад 6, градиент не сбрасывали. Что в x.grad?",
+    "answer": "14.",
+    "id": "pythondepth-2cc0653a5cd9",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "10. Мутация, detach, no_grad, inference_mode и eval",
+    "title": "Мутация, detach, no_grad, inference_mode и eval",
+    "check": "detach гарантирует независимые байты? И отключает ли model.eval() запись градиентов?",
+    "answer": "нет, detach обычно делит storage; eval не отключает запись autograd.",
+    "id": "pythondepth-c9c07761cf63",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "11. Gradcheck и тесты градиента: ошибка формулы или ошибка реализации?",
+    "title": "Gradcheck и тесты градиента: ошибка формулы или ошибка реализации?",
+    "check": "gradcheck failed на expanded input со stride=(0,1). Почему это не немедленное доказательство неправильной производной?",
+    "answer": "численное возмущение одной логической позиции изменяет другие, потому что адрес общий; надо проверять независимые ячейки.",
+    "id": "pythondepth-4614d04b452b",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "12. AMP, autocast и масштабирование маленьких градиентов",
+    "title": "AMP, autocast и масштабирование маленьких градиентов",
+    "check": "при scale=128 видим grad_scaled=256. Каким будет unscaled grad?",
+    "answer": "256/128=2.",
+    "id": "pythondepth-66db60375f85",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "13. Профилирование PyTorch: найти копию, а не играть в проценты",
+    "title": "Профилирование PyTorch: найти копию, а не играть в проценты",
+    "check": "после transpose профиль показывает contiguous/clone/copy и выделение. Почему полезно сначала проверить strides, а не уменьшать batch наугад?",
+    "answer": "можно найти скрытые копии и убрать их или выбрать layout-aware kernel, не меняя смысл вычисления.",
+    "id": "pythondepth-547edb40ac86",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
+    "source": "PYTHON_TORCH_DEPTH.md",
+    "heading": "14. Custom op: контракт, fake-метаданные и отдельные доказательства",
+    "title": "Custom op: контракт, fake-метаданные и отдельные доказательства",
+    "check": "opcheck прошёл. Можно ли заключить, что backward математически верен и GPU kernel быстрее?",
+    "answer": "нет; отдельно нужны numerical gradcheck, forward oracle и фактический GPU замер.",
+    "id": "pythondepth-1dd9d4b8d4c4",
+    "module": "pythondepth",
+    "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
+  },
+  {
     "source": "lessons/12-triton/START_HERE.md",
     "heading": "Маленький пример индексов",
     "title": "Triton program_id, arange и mask",
@@ -2248,6 +2388,146 @@
     "id": "dist-0d9450ed3435",
     "module": "dist",
     "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "01. Карта ranks и групп: какие GPU учат разные данные, а какие одну модель",
+    "title": "Карта ranks и групп: какие GPU учат разные данные, а какие одну модель",
+    "check": "Если `DP=2, TP=2, PP=2, CP=2`, сколько независимых копий обучающего батча видит модель?",
+    "answer": "Две по оси DP. Остальные оси разделяют вычисления внутри одной DP-реплики, а не добавляют новые независимые примеры.",
+    "id": "distributeddepth-15c47c6d349e",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "02. DDP: правильная математика глобального градиента при разных длинах batch",
+    "title": "DDP: правильная математика глобального градиента при разных длинах batch",
+    "check": "Для 2 rank с суммами градиентов 6 и 6 при 2 и 6 токенах, почему ответ 2 ошибочен?",
+    "answer": "Он усредняет локальные средние с одинаковым весом rank, а каждый токен должен иметь вес 1/8; правильный gradient равен 12/8=1.5.",
+    "id": "distributeddepth-ae8a82a79178",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "03. Gradient accumulation, `no_sync` и bucket reducer: перестраиваем расписание обменов",
+    "title": "Gradient accumulation, `no_sync` и bucket reducer: перестраиваем расписание обменов",
+    "check": "Почему `with ddp.no_sync(): loss.backward()` без помещения соответствующего forward внутрь блока недостаточно?",
+    "answer": "Документированный протокол требует, чтобы forward тоже происходил в контексте; иначе DDP может выполнить синхронизацию, несмотря на обёрнутый backward.",
+    "id": "distributeddepth-ec7e8055eb69",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "04. AdamW и mixed precision: считаем optimizer state, а не только вес модели",
+    "title": "AdamW и mixed precision: считаем optimizer state, а не только вес модели",
+    "check": "Почему запуск модели с BF16 autocast не доказывает, что optimizer и его градиенты тоже хранится в BF16?",
+    "answer": "Autocast выбирает типы конкретных вычислений, а параметры, gradients и optimizer states могут оставаться FP32. Их фактический dtype проверяется отдельно.",
+    "id": "distributeddepth-d567b4398b7d",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "05. ZeRO-1/2/3: разбираемся с дублированием и стоимостью offload",
+    "title": "ZeRO-1/2/3: разбираемся с дублированием и стоимостью offload",
+    "check": "Почему Stage3 ≈28 GB/rank в нашем примере не означает, что такая модель точно обучается на GPU с 32 GB?",
+    "answer": "Это только идеальный размер разрезанного постоянного состояния; unsharded groups, activations, workspaces, prefetch, allocator и другие расходы могут превысить остаток.",
+    "id": "distributeddepth-185132c33614",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "06. FSDP2 `fully_shard`: место границ шардирования определяет peak memory",
+    "title": "FSDP2 `fully_shard`: место границ шардирования определяет peak memory",
+    "check": "Почему одна all-gather группа на всю модель может исчерпать GPU, хотя модель в sharded state занимает намного меньше памяти?",
+    "answer": "Для forward материализуется нужная группа полных weights; если это вся модель, временный unsharded buffer большой. Мелкие группы уменьшают peak, а prefetch/reshard меняют trade-off.",
+    "id": "distributeddepth-746519e94b8f",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "07. Tensor parallel: доказываем корректность линейного слоя и его backward",
+    "title": "Tensor parallel: доказываем корректность линейного слоя и его backward",
+    "check": "Почему в row-parallel сложении partial результаты нельзя на каждом rank сначала прибавить один и тот же bias?",
+    "answer": "Сумма P partial outputs прибавила бы bias P раз. Смещение должно применяться один раз (или иной математически эквивалентной разбивкой) после общей редукции.",
+    "id": "distributeddepth-c0ef22bdcbbc",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "08. Pipeline parallel: bubble, 1F1B и нормировка loss по микропакетам",
+    "title": "Pipeline parallel: bubble, 1F1B и нормировка loss по микропакетам",
+    "check": "Почему предварительное деление loss на число microbatches опасно при `scale_grads=True` у pipeline schedule?",
+    "answer": "Schedule уже масштабирует градиенты по числу microbatches, и дополнительное деление может занизить итоговый gradient в K раз. Нормировки должны быть математически согласованы.",
+    "id": "distributeddepth-e5d039348c7b",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "09. Context parallel: глобальный softmax при вычислении attention частями",
+    "title": "Context parallel: глобальный softmax при вычислении attention частями",
+    "check": "Почему недостаточно вычислять attention отдельно на каждом context shard и усреднять получившиеся outputs?",
+    "answer": "Полный attention нормируется по всем допустимым scores; shards имеют разные суммы экспонент. Необходимо учитывать глобальную нормировку и причинную маску, а не среднее локальных softmax.",
+    "id": "distributeddepth-72e9b25d0ff9",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "10. NCCL, RDMA и коллективы обучения: локализуем потери коммуникации",
+    "title": "NCCL, RDMA и коллективы обучения: локализуем потери коммуникации",
+    "check": "Почему увеличение NCCL timeout или принудительное включение P2P нельзя считать исправлением коллективной ошибки?",
+    "answer": "Причина может быть в несогласованном порядке операций, упавшем rank или недоступном physical transport. Timeout лишь дольше откладывает отказ, а P2P настройка не создаёт аппаратную возможность и не исправляет correctness.",
+    "id": "distributeddepth-f37c40d6007d",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "11. Activation checkpointing: повтор вычисления, RNG и память backward",
+    "title": "Activation checkpointing: повтор вычисления, RNG и память backward",
+    "check": "Почему нельзя без проверки выключить `preserve_rng_state` для checkpoint сегмента с dropout?",
+    "answer": "Повторный forward в backward может использовать другую маску dropout, чем исходный; градиенты перестают быть воспроизводимыми относительно reference. Это отдельное решение о численной корректности.",
+    "id": "distributeddepth-909d4e7d3f56",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "12. Gradient norm, AMP overflow и согласованный optimizer step",
+    "title": "Gradient norm, AMP overflow и согласованный optimizer step",
+    "check": "Почему нельзя сначала применить clipping к масштабированным FP16 gradients, а затем unscale?",
+    "answer": "Норма была бы в искусственно увеличенных единицах, из-за чего clipping меняет математически нужный градиент. Сначала unscale, затем global-aware norm/clipping.",
+    "id": "distributeddepth-c04c12dc1da5",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "13. Training OOM и эксплуатационный профиль: определяем этап пиков, MFU и scaling",
+    "title": "Training OOM и эксплуатационный профиль: определяем этап пиков, MFU и scaling",
+    "check": "Почему успешный первый forward не является доказательством, что модель помещается в training VRAM?",
+    "answer": "Пики backward, optimizer lazy state, all-gather, временные buffers и checkpoint могут возникать позже. Измерять нужно все фазы, а не только загрузку весов/forward.",
+    "id": "distributeddepth-33fb47216b5d",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
+  },
+  {
+    "source": "DISTRIBUTED_TRAINING_DEPTH.md",
+    "heading": "14. Checkpoint/recovery: воспроизводимое обучение после сбоя rank и изменения topology",
+    "title": "Checkpoint/recovery: воспроизводимое обучение после сбоя rank и изменения topology",
+    "check": "Достаточно ли при перезапуске AdamW загрузить сохранённые веса модели и выставить прежний seed?",
+    "answer": "Нет. Нужны optimizer moments/step, scheduler, scaler при использовании, RNG и позиция данных/шагов; иначе следующее обновление не совпадает с непрерывным обучением.",
+    "id": "distributeddepth-5012003d2cb5",
+    "module": "distributeddepth",
+    "moduleTitle": "Распределённое обучение и память"
   },
   {
     "source": "lessons/14-serving/START_HERE.md",
@@ -2498,6 +2778,146 @@
     "id": "evalprod-2bd7576083e5",
     "module": "evalprod",
     "moduleTitle": "Оценка, безопасность и эксплуатация LLM"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "01. Один контейнер: кто на самом деле управляет GPU",
+    "title": "Один контейнер: кто на самом деле управляет GPU",
+    "check": "Внутри контейнера nvidia-smi видит GPU. Доказывает ли это, что любой CUDA kernel и модель работают?",
+    "answer": "Нет. Подтверждена видимость через NVML. Нужно отдельно проверить драйвер/Toolkit compatibility, запуск CUDA-kernel, dtype, VRAM и минимальный inference.",
+    "id": "clusterdepth-618395331caf",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "02. Pod, Deployment, Service: переход с Docker на Kubernetes",
+    "title": "Pod, Deployment, Service: переход с Docker на Kubernetes",
+    "check": "Deployment replicas=2, каждый worker запрашивает 1 GPU. Это одна модель на двух GPU?",
+    "answer": "Нет, это две независимые реплики worker с собственными моделями. Модельный параллелизм настраивается внутри движка/worker отдельно.",
+    "id": "clusterdepth-d661c279fa89",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "03. GPU Device Plugin: ресурс nvidia.com/gpu и видимость устройств",
+    "title": "GPU Device Plugin: ресурс nvidia.com/gpu и видимость устройств",
+    "check": "Что означает requests.nvidia.com/gpu=1? А memory: 16Gi?",
+    "answer": "Целый опубликованный GPU extended resource, не гигабайты VRAM. Memory в Kubernetes здесь означает CPU RAM/cgroup.",
+    "id": "clusterdepth-5771208c293d",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "04. GPU-пулы и placement: размещаем нужную модель на подходящем железе",
+    "title": "GPU-пулы и placement: размещаем нужную модель на подходящем железе",
+    "check": "Чем nodeSelector отличается от toleration? Гарантирует ли ScheduleAnyway размещение на разных узлах?",
+    "answer": "nodeSelector жёстко выбирает допустимые узлы; toleration позволяет игнорировать taint. ScheduleAnyway мягко предпочитает распределение, но не гарантирует HA.",
+    "id": "clusterdepth-c7213fb5d1bf",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "05. Startup, readiness, liveness: три разных проверки",
+    "title": "Startup, readiness, liveness: три разных проверки",
+    "check": "Почему Pod Running может оставаться NotReady и почему startup отличается от liveness?",
+    "answer": "Модель может ещё загружаться. Startup допускает длительный первичный запуск, readiness управляет маршрутизацией, liveness обнаруживает безвозвратную неисправность процесса.",
+    "id": "clusterdepth-4e333909afd9",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "06. Graceful shutdown: перестаём принимать и дожидаемся работающих запросов",
+    "title": "Graceful shutdown: перестаём принимать и дожидаемся работающих запросов",
+    "check": "Grace period 90 секунд, preStop выполняется 10 секунд. Сколько времени остаётся процессу и почему нужно drain?",
+    "answer": "Ориентировочно 80 секунд общего бюджета. Drain запрещает новые запросы и завершает/корректно отменяет уже принятые до освобождения ресурсов.",
+    "id": "clusterdepth-a1ad25fe5c17",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "07. Модели и кэш: как не скачать 40 ГБ на каждый рестарт",
+    "title": "Модели и кэш: как не скачать 40 ГБ на каждый рестарт",
+    "check": "Два Pod копируют по 40 GiB через один общий канал 1 GiB/s. Какой идеальный нижний предел и что делать с кэшем?",
+    "answer": "80 секунд только для передачи. Проверенный immutable кэш/предзагрузка уменьшают повторные загрузки; следите за PVC access modes, I/O и атомарной публикацией.",
+    "id": "clusterdepth-e65ccddc64d9",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "08. Целый GPU, MIG и time-slicing: границы изоляции",
+    "title": "Целый GPU, MIG и time-slicing: границы изоляции",
+    "check": "GPU 48 GiB рекламирует четыре time-slicing реплики. Получит ли каждая гарантированные 12 GiB VRAM?",
+    "answer": "Нет. Time-slicing не обеспечивает аппаратное разделение VRAM и отказов, в отличие от поддерживаемых MIG-инстансов.",
+    "id": "clusterdepth-d7c36d3fd7b6",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "09. Prometheus и DCGM: две разные стороны наблюдения",
+    "title": "Prometheus и DCGM: две разные стороны наблюдения",
+    "check": "Какой тип метрики нужен для текущего числа ожидающих токенов? Можно ли считать rate gauge как счётчик?",
+    "answer": "Gauge. rate предназначен для нарастающих счётчиков; текущий уровень очереди измеряют напрямую, с корректными labels и устранением дубликатов.",
+    "id": "clusterdepth-00b7c109af57",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "10. HPA и Prometheus Adapter: масштабируемся по токенам в очереди",
+    "title": "HPA и Prometheus Adapter: масштабируемся по токенам в очереди",
+    "check": "Два Ready Pod имеют среднюю очередь 3000 токенов, цель 1200. Сколько желаемых реплик по простой формуле?",
+    "answer": "ceil(2*3000/1200)=5. Реальный HPA учитывает readiness, пропуски метрик, stabilization и policies; нужен Custom Metrics API.",
+    "id": "clusterdepth-9c8a6cc2e4bb",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "11. GPU autoscaling: Pod Pending не означает, что масштабирование работает",
+    "title": "GPU autoscaling: Pod Pending не означает, что масштабирование работает",
+    "check": "На двух узлах свободно по одному GPU. Может ли scheduler разместить один Pod с запросом 2 GPU?",
+    "answer": "Нет. Ресурсы одного Pod не складываются между узлами. Нужен один node с двумя GPU или специально спроектированная multi-node архитектура.",
+    "id": "clusterdepth-cd01488c1777",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "12. Rolling update и canary в настоящих Deployment",
+    "title": "Rolling update и canary в настоящих Deployment",
+    "check": "2 реплики, каждая использует GPU, maxSurge=1, maxUnavailable=0. Сколько GPU нужно для беспрерывного rolling update?",
+    "answer": "Не менее трёх доступных для workload GPU при прочих равных. Без свободного ресурса rollout может остановиться; это не автоматический rollback.",
+    "id": "clusterdepth-c73fe113ba97",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "13. Troubleshooting: от Pending до неправильных ответов",
+    "title": "Troubleshooting: от Pending до неправильных ответов",
+    "check": "Pod Pending. Какие две проверки сделать прежде, чем менять лимиты или перезапускать сервер?",
+    "answer": "kubectl describe pod и события; проверяем причину scheduling (GPU, selector/taints, PVC, CPU/RAM). Не лечим гипотезу без доказательств.",
+    "id": "clusterdepth-29159965bc5c",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
+  },
+  {
+    "source": "CLUSTER_SERVING_DEPTH.md",
+    "heading": "14. Tenancy, квоты и локальный эксперимент с очередью",
+    "title": "Tenancy, квоты и локальный эксперимент с очередью",
+    "check": "Почему namespace и ResourceQuota не заменяют tenant isolation и token budget?",
+    "answer": "Namespace — административная область, ResourceQuota ограничивает K8s ресурсы, а запросы/токены и права пользователей контролирует API/worker; нужны RBAC, поддерживаемая NetworkPolicy и изоляция данных.",
+    "id": "clusterdepth-9a273930909f",
+    "module": "clusterdepth",
+    "moduleTitle": "Развёртывание LLM в GPU-кластере"
   },
   {
     "source": "INFERENCE_FRONTIER.md",

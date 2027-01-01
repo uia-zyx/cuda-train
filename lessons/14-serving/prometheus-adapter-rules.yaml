@@ -1,0 +1,12 @@
+# MERGE into installed Prometheus Adapter config, not kubectl apply.
+# Scrape targets must carry actual namespace/pod labels; verify discovery.
+rules:
+  - seriesQuery: 'llm_queued_tokens{namespace!="",pod!=""}'
+    resources:
+      overrides:
+        namespace: {resource: namespace}
+        pod: {resource: pod}
+    name:
+      matches: "^llm_queued_tokens$"
+      as: "llm_queued_tokens"
+    metricsQuery: 'max(<<.Series>>{<<.LabelMatchers>>}) by (<<.GroupBy>>)'

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img">
+  <title>Готовность реплики и направление трафика</title>
+  <desc>Service отправляет запрос только готовому Pod. Pod, загружающий модель, не получает новые запросы. HPA и метрики наблюдают нагрузку.</desc>
+  <rect x="1" y="1" width="638" height="428" rx="18" fill="#fafafa" stroke="#111" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#111" text-anchor="middle">
+    <text x="320" y="39" font-size="24" font-weight="700">От запроса до GPU</text>
+    <rect x="210" y="57" width="220" height="50" rx="8" fill="#ddd" stroke="#111" stroke-width="1.5"/>
+    <text x="320" y="89" font-size="20">Клиент / запрос</text>
+    <path d="M320 107V128" stroke="#111" stroke-width="2"/><path d="M313 123L320 135L327 123Z"/>
+    <rect x="210" y="136" width="220" height="54" rx="8" fill="#111"/>
+    <text x="320" y="169" fill="#fff" font-size="20">Service</text>
+    <g stroke="#111" stroke-width="2.5" fill="none"><path d="M270 190V217H150V244"/><path d="M370 190V217H490V244" stroke-dasharray="5 6"/></g>
+    <path d="M143 237L150 249L157 237Z" fill="#111"/>
+    <path d="M480 234L500 249M500 234L480 249" stroke="#111" stroke-width="3"/>
+    <g stroke="#111" stroke-width="1.5"><rect x="26" y="251" width="248" height="94" rx="8" fill="#ddd"/><rect x="366" y="251" width="248" height="94" rx="8" fill="#fff" stroke-dasharray="5 4"/></g>
+    <text x="150" y="281" font-size="20" font-weight="700">Pod A · готов</text>
+    <text x="150" y="308" font-size="16">Модель в памяти GPU</text>
+    <text x="150" y="331" font-size="16">readiness: true</text>
+    <text x="490" y="281" font-size="20" font-weight="700">Pod B · запуск</text>
+    <text x="490" y="308" font-size="16">Модель загружается</text>
+    <text x="490" y="331" font-size="16">readiness: false</text>
+    <text x="320" y="379" font-size="17">Запуск и обновление не равны готовности.</text>
+    <text x="320" y="403" font-size="17">HPA может запрашивать новые реплики по метрике.</text>
+  </g>
+</svg>

@@ -17,14 +17,15 @@
     if (/^(bash|sh|shell|zsh|console|terminal)$/.test(s)||/\.(sh|bash)$/.test(s)) return "bash";
     if (s==="makefile"||s==="make"||/\.mk$/.test(s)) return "makefile";
     if (s==="json"||/\.json$/.test(s)) return "json";
+    if (/^(yaml|yml)$/.test(s)||/\.ya?ml$/.test(s)) return "yaml";
     return "text";
   }
-  const labels = {cpp:"C++",cuda:"CUDA/C++",python:"Python",bash:"Bash",makefile:"Makefile",json:"JSON",text:"Текст"};
+  const labels = {cpp:"C++",cuda:"CUDA/C++",python:"Python",bash:"Bash",makefile:"Makefile",json:"JSON",yaml:"YAML",text:"Текст"};
   function lex(source, lang) {
     const out=[];
     const emit=(kind,a,b)=>{if(b>a)out.push({kind,text:source.slice(a,b),start:a})};
     let i=0;
-    const cfamily=lang==="cpp"||lang==="cuda", py=lang==="python", shell=lang==="bash"||lang==="makefile";
+    const cfamily=lang==="cpp"||lang==="cuda", py=lang==="python", shell=lang==="bash"||lang==="makefile", yaml=lang==="yaml";
     const word=/[A-Za-z_][A-Za-z0-9_]*/y;
     const number=/(?:0[xX][\da-fA-F]+|0[bB][01]+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(?:[uUlLfF]+)?/y;
     const whitespace=/[^\S\n]+/y;
@@ -44,7 +45,7 @@
       const ch=source[i],next=source[i+1];
       if(cfamily&&ch==="/"&&next==="/"){const e=source.indexOf("\n",i+2);const end=e<0?source.length:e;emit("comment",i,end);i=end;continue}
       if(cfamily&&ch==="/"&&next==="*"){const e=source.indexOf("*/",i+2);const end=e<0?source.length:e+2;emit("comment",i,end);i=end;continue}
-      if(ch==="#"&&(py||shell||cfamily&&beforeOnLine(i))){
+      if(ch==="#"&&(py||shell||cfamily&&beforeOnLine(i)||yaml&&(i===0||/\s/.test(source[i-1])))){
         const e=source.indexOf("\n",i+1),end=e<0?source.length:e;
         emit(cfamily?"meta":"comment",i,end);i=end;continue;
       }
@@ -62,12 +63,18 @@
       }
       if(ch==='"'||ch==="'"||shell&&ch==="`"){
         const end=consumeQuoted(i,ch);
-        const kind=lang==="json"&&/^\s*:/.test(source.slice(end,end+64))?"property":"string";
+        const kind=(lang==="json"||yaml)&&/^[^\S\n]*:/.test(source.slice(end,end+64))?"property":"string";
         emit(kind,i,end);i=end;continue;
       }
       if(shell&&ch==="$"){
         const m=/^\$(?:\([^\n)]*\)|\{[^\n}]*\}|[A-Za-z_][A-Za-z0-9_]*|[?@<*#0-9$])/.exec(source.slice(i));
         if(m){emit("builtin",i,i+m[0].length);i+=m[0].length;continue}
+      }
+      // Lightweight YAML highlighting, not a YAML parser. Map keys include resource names
+      // such as nvidia.com/gpu; scalar values and all whitespace remain byte-for-byte intact.
+      if(yaml){
+        const m=/^[A-Za-z_][A-Za-z0-9_./-]*(?=[ \t]*:(?:[ \t]|\n|$))/.exec(source.slice(i));
+        if(m){emit("property",i,i+m[0].length);i+=m[0].length;continue}
       }
       number.lastIndex=i;
       const n=number.exec(source);
@@ -88,7 +95,7 @@
         }else if(shell){
           if(SH_KEYWORDS.has(w))kind="keyword";
           else if(lang==="makefile"&&/^\s*[:=]/.test(source.slice(word.lastIndex,word.lastIndex+32)))kind="property";
-        }else if(lang==="json"&&/^(true|false|null)$/.test(w))kind="keyword";
+        }else if((lang==="json"||yaml)&&/^(true|false|null)$/i.test(w))kind="keyword";
         emit(kind,i,word.lastIndex);i=word.lastIndex;continue;
       }
       whitespace.lastIndex=i;const sp=whitespace.exec(source);

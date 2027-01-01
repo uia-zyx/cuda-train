@@ -17,6 +17,12 @@ class MathLabsTests(unittest.TestCase):
         subprocess.run([sys.executable,str(ROOT/"lessons/15-capstone/evaluation_production_lab.py")],check=True)
     def test_engine_profiling_lab(self):
         subprocess.run([sys.executable,str(ROOT/"lessons/14-serving/engine_profiling_lab.py")],check=True)
+    def test_python_torch_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/11-pytorch/python_torch_depth_lab.py")],check=True)
+    def test_distributed_training_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/13-distributed/distributed_training_depth_lab.py")],check=True)
+    def test_cluster_serving_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/14-serving/cluster_serving_lab.py")],check=True)
     def test_quizzes(self):
         for d in LESSONS:
             with self.subTest(lesson=d.name):

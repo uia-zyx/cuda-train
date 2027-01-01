@@ -38,6 +38,9 @@ DOCS = {
     "INFERENCE_FRONTIER.md": "Передовые технологии инференса",
     "CUDA_13_5.md": "CUDA 13.5 — новый GPU-трек",
     "DATA_TOKENIZATION.md": "Подготовка данных и токенизация",
+    "PYTHON_TORCH_DEPTH.md": "Python, NumPy и PyTorch: память и отладка",
+    "DISTRIBUTED_TRAINING_DEPTH.md": "Распределённое обучение и память",
+    "CLUSTER_SERVING_DEPTH.md": "Развёртывание LLM в GPU-кластере",
     "EVALUATION_PRODUCTION.md": "Оценка и эксплуатация LLM",
     "ENGINE_PROFILING.md": "Инженерия реального inference-движка",
     "NEURAL_NETWORKS_FROM_ZERO.md": "Создание нейросетей с нуля (20 глав)",
@@ -56,7 +59,7 @@ DOCS = {
     "projects/BENCHMARK.md": "Шаблон измерений",
     "README.md": "О курсе",
 }
-CODE_SUFFIXES = {".c", ".cc", ".cxx", ".cpp", ".hpp", ".h", ".cu", ".cuh", ".py", ".sh", ".bash", ".json", ".txt", ".mk"}
+CODE_SUFFIXES = {".c", ".cc", ".cxx", ".cpp", ".hpp", ".h", ".cu", ".cuh", ".py", ".sh", ".bash", ".json", ".txt", ".mk", ".yaml", ".yml"}
 GITHUB = "https://github.com/uia-zyx/cuda-train/blob/main/"
 SECTIONS_BY_FILE = {name: key for name, key, _ in SECTIONS}
 E = lambda s: html.escape(str(s), quote=True)

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" role="img">
+  <title>Один буфер памяти, два представления</title>
+  <desc>Шесть чисел хранятся подряд. Обычная матрица два на три и транспонированная три на два используют один буфер с разными шагами.</desc>
+  <rect x="1" y="1" width="638" height="408" rx="18" fill="#fafafa" stroke="#111" stroke-width="2"/>
+  <g font-family="sans-serif" fill="#111">
+    <text x="30" y="39" font-size="24" font-weight="700">Один буфер · два вида</text>
+    <text x="30" y="76" font-size="18">Storage: числа лежат подряд</text>
+    <g font-size="20" text-anchor="middle" stroke="#111" stroke-width="1.5">
+      <g fill="#e1e1e1"><rect x="30" y="93" width="90" height="46"/><rect x="120" y="93" width="90" height="46"/><rect x="210" y="93" width="90" height="46"/><rect x="300" y="93" width="90" height="46"/><rect x="390" y="93" width="90" height="46"/><rect x="480" y="93" width="90" height="46"/></g>
+      <g fill="#111" stroke="none"><text x="75" y="122">0</text><text x="165" y="122">1</text><text x="255" y="122">2</text><text x="345" y="122">3</text><text x="435" y="122">4</text><text x="525" y="122">5</text></g>
+    </g>
+    <g stroke="#111" stroke-width="2" fill="none"><path d="M170 139V164H150V184"/><path d="M430 139V164H460V184"/></g>
+    <g fill="#111"><path d="M143 176L150 188L157 176Z"/><path d="M453 176L460 188L467 176Z"/></g>
+    <text x="30" y="212" font-size="19" font-weight="700">shape (2, 3)</text>
+    <text x="350" y="212" font-size="19" font-weight="700">shape (3, 2)</text>
+    <text x="30" y="238" font-size="16">stride (3, 1)</text>
+    <text x="350" y="238" font-size="16">stride (1, 3)</text>
+    <g fill="#eee" stroke="#111" stroke-width="1.5">
+      <rect x="30" y="250" width="210" height="78"/><path d="M100 250V328M170 250V328M30 289H240"/>
+      <rect x="350" y="250" width="140" height="117"/><path d="M420 250V367M350 289H490M350 328H490"/>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="65" y="276">0</text><text x="135" y="276">1</text><text x="205" y="276">2</text>
+      <text x="65" y="315">3</text><text x="135" y="315">4</text><text x="205" y="315">5</text>
+      <text x="385" y="276">0</text><text x="455" y="276">3</text><text x="385" y="315">1</text><text x="455" y="315">4</text><text x="385" y="354">2</text><text x="455" y="354">5</text>
+    </g>
+    <text x="30" y="393" font-size="17">Данные не копируются при транспонировании вида.</text>
+  </g>
+</svg>
