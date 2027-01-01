@@ -69,3 +69,9 @@ These are examples found on 2027-01-01. Listings can close; course requirements 
 | 15 | [Speculative decoding](https://arxiv.org/abs/2211.17192), [GPTQ](https://arxiv.org/abs/2210.17323), [LLMs from scratch](https://github.com/rasbt/LLMs-from-scratch/) | самостоятельное внедрение новой модели |
 
 Путь изучения каждого исходника: прочитай [разбор научной идеи](RESEARCH.md), открой исходник/README официального репозитория и его тесты, выбери release под своё оборудование, повтори небольшой эксперимент на компьютере. С телефона достаточно прочитать русское объяснение, ответить на вопросы и разобрать код.
+
+## Современные числовые форматы и обучение
+
+- [NVIDIA Transformer Engine FP8/FP4 primer](https://docs.nvidia.com/deeplearning/transformer-engine/examples/fp8_primer.html), [NVFP4](https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/nvfp4/nvfp4.html), [матрица поддержки](https://docs.nvidia.com/deeplearning/transformer-engine/support_matrix.html).
+- [OCP MX](https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf), [vLLM quantization](https://docs.vllm.ai/en/latest/features/quantization/).
+- [PyTorch optim](https://docs.pytorch.org/docs/stable/optim.html), [Hugging Face training](https://huggingface.co/docs/transformers/main/training). Все формулы и задания: [QUANTIZATION](QUANTIZATION.md) и [TRAINING](TRAINING.md).

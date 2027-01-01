@@ -98,3 +98,14 @@
 2. Объясни тензор shape/stride/dtype/device, autograd, grad_output и выбор CUDA stream.
 3. Проверь пустой/некратный блок тензор и неверный dtype. Для многомерного входа kernel пользуется numel и линейным представлением contiguous.
 4. Измени длину T в tiny_train, не нарушив размеры таблицы позиций. Проследи loss и accuracy. Не приписывай модели реальные языковые способности.
+
+## Дополнительные практикумы: optimizer_lab.py и training_lab.py
+
+- `schedule(step,total,warmup,peak,floor)` вычисляет LR: step — индекс обновления, total — число обновлений, warmup — длина разогрева, peak/floor — максимальный/минимальный шаг.
+- `optimize(name,steps)`: `w` вес, `g=w-3` производная, `m` первый момент, `v` второй момент, `t` счётчик шага от 1, `update` направление спуска. `history` — история потерь; `sqrt` корень, `**` возведение в степень. `assert` проверяет аналитический минимум.
+- `training_lab.main`: `argparse` разбирает параметры командной строки; `a` namespace; `device` устройство; `V,T,D` словарь, контекст, размер эмбеддинга.
+- `Tiny(nn.Module)`: `super().__init__` регистрирует модуль; `token,pos` эмбеддинги, `block` Transformer, `out` выходные logits. `forward(x)`: `length` длина, `mask.triu(1)` запрещает видеть будущие токены.
+- `batch(rng,n,validation)` строит детерминированные синтетические последовательности из отдельного генератора; `x,y` вход и цель со сдвигом на один токен, `seq[:,:-1]` все строки без последнего столбца. Стартовые токены разделены, правило одинаковое.
+- `opt` оптимизатор, `dtype` числовой формат AMP, `scaler` динамическое масштабирование FP16. `evaluate()` переключает eval, считает loss без градиентов и возвращает float.
+- `ratio` расписание LR, `group` группа параметров, `loss/a.accum` нормализация микробатча. `scale().backward()` градиент, `unscale_` отмена scaling, `clip_grad_norm_` ограничение нормы, `step/update` обновляют веса/scaler.
+- `before,after` loss на одинаковой validation выборке; `elapsed` время, `exp(after)` perplexity, `max_memory_allocated` пиковая torch GPU память. CPU проверяет алгоритм, производительность GPU проверяется отдельно.

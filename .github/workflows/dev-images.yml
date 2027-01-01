@@ -5,13 +5,12 @@ on:
     paths:
       - "docker/**"
       - "compose.dev.yml"
-      - "lessons/**"
+      - "lessons/**/*.cu"
+      - "lessons/**/*.cpp"
       - "include/**"
       - "tests/**"
       - "scripts/**"
       - "projects/**"
-      - "docs/**"
-      - "*.md"
       - "Makefile"
       - ".github/workflows/dev-images.yml"
   workflow_dispatch:
@@ -20,7 +19,7 @@ permissions:
   packages: write
 concurrency:
   group: cuda-train-dev-images-main
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     if: github.ref == 'refs/heads/main'

@@ -30,6 +30,8 @@ DOCS = {
     "RESEARCH.md": "Исследования и реальные проекты",
     "JOB_TRACK.md": "Профессия CUDA-инженера",
     "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
+    "QUANTIZATION.md": "Квантование и форматы",
+    "TRAINING.md": "Обучение и оптимизаторы",
     "METRICS.md": "Справочник метрик",
     "docker/README.md": "Docker и воспроизводимый запуск",
     "EXAMPLES.md": "Все примеры",

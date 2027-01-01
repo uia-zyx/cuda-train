@@ -20,3 +20,7 @@ GEMM C[M,N]=A[M,K]B[K,N], примерно 2MNK FLOPs. Naive one-thread per elem
 
 **Упражнения:** M=123 K=67 N=131 проверить tails; увеличить M/K/N и сравнить GFLOPS=2MNK/(ms*1e6). Сравни FP32/FP16 при одинаковом допустимом error. Добавь FP16 non-aligned shapes и per-channel scale. Используй [CUTLASS](https://github.com/NVIDIA/cutlass) примеры и сравни с собственным kernel. 
 **Gate:** сравниваешь с cuBLAS корректно, можешь объяснить layouts, FP16 range, overflow и почему naive kernel медленнее для крупных матриц.
+
+## Углубление
+
+[Квантизация и современные форматы](../../QUANTIZATION.md)

@@ -80,3 +80,8 @@ Serving route: auth → admission → queue → scheduler → workers → SSE. T
 | A15–A16 | scheduling, API/SLO, rollout новой архитектуры | staging/canary/rollback plan, load report |
 
 Используй этот раздел параллельно [52-недельной дорожной карте](ROADMAP.md), не прибавляй механически все недели. Не переоценивай скорость прогресса; работа на равных с опытными специалистами требует повторения и реальных задач.
+
+## Углублённые практикумы
+
+- [Инференс и квантизация](QUANTIZATION.md): от FP32 и INT4 до FP8, FP4, NVFP4/MXFP4, оценка точности, KV-cache.
+- [Обучение и оптимизаторы](TRAINING.md): математика, подготовка данных, mixed precision, SFT, LoRA, QLoRA, preference tuning.

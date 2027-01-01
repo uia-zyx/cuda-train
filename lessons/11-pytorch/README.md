@@ -21,3 +21,7 @@ python lessons/11-pytorch/custom_op.py
 
 **Задачи:** реализуй custom RMSNorm с backward или документированным inference-only контрактом; проверить noncontiguous input (явно запретить или обработать). Сравни torch.compile, eager и custom при одинаковом shape. Добавь unit test на разные devices, пустые tensors и stream. 
 **Gate:** можешь рассказать forward/backward, чем autograd отличен от обучения, и почему точные результаты важнее случайного speedup.
+
+## Углубление
+
+[Обучение и оптимизаторы](../../TRAINING.md)

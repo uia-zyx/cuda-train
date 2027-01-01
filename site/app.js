@@ -44,7 +44,7 @@
     document.documentElement.dataset.theme = t;
     $("theme").setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");
     $("theme").innerHTML=light?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.6A8.5 8.5 0 0 1 8.4 4 8.5 8.5 0 1 0 20 15.6z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>';
-    document.querySelector('meta[name="theme-color"]').content=light?"#ffffff":"#141b16";
+    document.querySelector('meta[name="theme-color"]').content=light?"#ffffff":"#111111";
   }
   setTheme(theme);
   $("theme").addEventListener("click",()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";setTheme(state.theme);persist()});
@@ -108,7 +108,7 @@
     const action=countDone()?"Продолжить обучение":"Начать обучение";
     const links=(ids)=>ids.filter(id=>docs[id]).map(id=>'<a class="button reference-shortcut" href="'+docHref(id)+'">'+esc(docs[id].title)+' ↗</a>').join("");
     const extraLinks=links(["CS_FOUNDATIONS.md","CPP_SYNTAX.md","GLOSSARY.md","RESEARCH.md","JOB_TRACK.md"]);
-    const llmLinks=links(["LLM_ENGINEERING.md","METRICS.md","docker/README.md"]);
+    const llmLinks=links(["LLM_ENGINEERING.md","QUANTIZATION.md","TRAINING.md","METRICS.md","docker/README.md"]);
     return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до вычислений на видеокарте, математики, PyTorch, Triton и запуска языковых моделей. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+lessonHref(next.id)+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div></div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>'+(extraLinks?'<section class="study-track"><div class="eyebrow">ФУНДАМЕНТ И ПРОФЕССИЯ</div><h2>Информатика, термины и инженерная практика</h2><div class="section-actions">'+extraLinks+'</div></section>':'')+(llmLinks?'<section class="study-track"><div class="eyebrow">ОТДЕЛЬНЫЙ МАРШРУТ</div><h2>Инженер языковых моделей (LLM)</h2><p class="hint">Архитектура, запуск, производительность, метрики и измерения.</p><div class="section-actions">'+llmLinks+'</div></section>':'');
   }
   const sectionName=(l, key)=>l.sections.find(s=>s.key===key)?.title||({code:"Код",quiz:"Тест"}[key])||"Теория";
@@ -150,7 +150,7 @@
       return;
     }
     const q=qs[i], answered=i<s.answers.length, picked=s.answers[i];
-    root.innerHTML='<section class="quiz-box"><div class="quiz-status"><span>Вопрос '+(i+1)+' из '+qs.length+'</span><strong>'+score+' верно</strong></div><progress value="'+i+'" max="'+qs.length+'" aria-label="Прогресс теста"></progress><span class="level">'+esc(q.level)+'</span><h2 tabindex="-1" id="quiz-question">'+esc(q.question)+'</h2><div class="quiz-options" aria-label="Варианты ответа">'+q.options.map((o,j)=>'<button data-answer="'+j+'" class="quiz-option'+(answered&&j===q.correct?' correct':answered&&j===picked?' wrong':'')+'"'+(answered?' disabled':'')+'><span class="option-letter">'+String.fromCharCode(65+j)+'</span>'+esc(o)+'</button>').join("")+'</div>'+(answered?'<div class="quiz-feedback'+(picked!==q.correct?' bad':'')+'" role="status"><strong>'+(picked===q.correct?"Верно!":"Разберём ошибку")+'</strong>'+esc(q.explanation)+'</div><button id="quiz-next" class="primary">'+(i+1===qs.length?"Посмотреть результат":"Следующий вопрос →")+'</button>':'<p class="hint">Выберите один вариант. После ответа появится объяснение.</p>')+'</section>';
+    root.innerHTML='<section class="quiz-box"><div class="quiz-status"><span>Вопрос '+(i+1)+' из '+qs.length+'</span><strong>'+score+' верно</strong></div><progress value="'+i+'" max="'+qs.length+'" aria-label="Прогресс теста"></progress><span class="level">'+esc(q.level)+'</span><h2 tabindex="-1" id="quiz-question">'+esc(q.question)+'</h2><div class="quiz-options" aria-label="Варианты ответа">'+q.options.map((o,j)=>'<button data-answer="'+j+'" class="quiz-option'+(answered&&j===q.correct?' correct':answered&&j===picked?' wrong':'')+'"'+(answered?' disabled':'')+'><span class="option-letter">'+String.fromCharCode(65+j)+'</span>'+'<span class="option-text">'+esc(o)+'</span>'+(answered&&j===q.correct?'<span class="answer-state">✓ '+(picked===j?'Ваш верный ответ':'Верный ответ')+'</span>':answered&&j===picked?'<span class="answer-state">× Ваш ответ</span>':'')+'</button>').join("")+'</div>'+(answered?'<div class="quiz-feedback'+(picked!==q.correct?' bad':'')+'" role="status"><strong>'+(picked===q.correct?"Верно!":"Разберём ошибку")+'</strong>'+esc(q.explanation)+'</div><button id="quiz-next" class="primary">'+(i+1===qs.length?"Посмотреть результат":"Следующий вопрос →")+'</button>':'<p class="hint">Выберите один вариант. После ответа появится объяснение.</p>')+'</section>';
     root.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(s.answers.length!==i)return;s.answers.push(Number(b.dataset.answer));quiz(l);$("quiz-next")?.focus()});
     $("quiz-next")?.addEventListener("click",()=>{s.idx++;quiz(l);($("quiz-question")||$("quiz-restart"))?.focus()});
   }
@@ -191,6 +191,26 @@
       button.onclick=()=>copy(block.querySelector("code").textContent);label.appendChild(button);
     });
   }
+  function enhanceDiagrams(content) {
+    content.querySelectorAll(".diagram").forEach(diagram=>{
+      const caption=diagram.querySelector(".diagram-caption");
+      const image=diagram.querySelector("img");
+      if(!caption||!image||caption.querySelector("button"))return;
+      const title=document.createElement("span");
+      title.className="diagram-caption-text";
+      title.textContent=image.alt+" · нажмите для оригинала ↗";
+      const button=document.createElement("button");
+      button.type="button";button.className="diagram-colour-toggle";button.textContent="Показать цвета";button.setAttribute("aria-pressed","false");
+      button.setAttribute("aria-label","Показать оригинальные цвета схемы");
+      caption.replaceChildren(title,button);
+      button.addEventListener("click",()=>{
+        const colour=diagram.classList.toggle("diagram-colour");
+        button.setAttribute("aria-pressed",String(colour));
+        button.textContent=colour?"Чёрно-белый режим":"Показать цвета";
+        button.setAttribute("aria-label",colour?"Вернуть чёрно-белое изображение схемы":"Показать оригинальные цвета схемы");
+      });
+    });
+  }
   function render(focus=false) {
     const r=route(), content=$("content");
     if(r.page==="lesson"){content.innerHTML=lesson(r);const l=r.lesson;
@@ -202,7 +222,7 @@
     }else if(r.page==="review"){
       content.innerHTML=review();$("flash-lesson")?.addEventListener("change",e=>{flashLesson=e.target.value;flashIndex=0;flashShown=false;flash()});$("flash-unknown")?.addEventListener("change",e=>{onlyUnknown=e.target.checked;flashIndex=0;flashShown=false;flash()});flash();document.title="Карточки · CUDA Train";
     }else{content.innerHTML=home();document.title="CUDA Train · практический курс"}
-    sidebar();addCopy();setMenu(false);
+    sidebar();addCopy();enhanceDiagrams(content);setMenu(false);
     if(focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
     if(r.lesson){const active=content.querySelector(".tab.active");if(active){const bar=active.parentElement;bar.scrollLeft=Math.max(0,active.offsetLeft-bar.offsetLeft-30)}}
   }
