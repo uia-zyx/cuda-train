@@ -8,7 +8,7 @@
 |---|---|---|
 | `cuda-dev` | Ubuntu 22.04, Python 3.10, C++/GCC, NVCC CUDA 12.8, cuBLAS, CUDA Compute Sanitizer, Nsight Systems/Compute, CMake, Ninja, Git | Уроки 1–9, CUDA kernels (вычислительные ядра), профилирование |
 | `llm-dev` | CUDA 12.8 NVCC/инструменты, PyTorch 2.10.0+cu128, совместимый Triton 3.6.0, Transformers, Accelerate, Datasets, NumPy, SafeTensors | Уроки 10–15, обучение, собственные операторы PyTorch, Triton, распределённые вычисления |
-| `llm-server` | Отдельный официальный vLLM OpenAI-compatible server (CUDA 12.8) | Практика инференса и нагрузочного тестирования, только по отдельной команде |
+| `llm-server` | Отдельный официальный vLLM OpenAI-compatible server (CUDA 12.9.1) | Практика инференса и нагрузочного тестирования, только по отдельной команде |
 
 Первые два образа включают снимок исходников курса. Compose монтирует вашу рабочую копию поверх него, поэтому изменения в Git доступны немедленно без пересборки. Веса LLM в собственных образах **не включены**, они слишком большие и имеют отдельные лицензии. Инфраструктурные контейнеры не требуются для чтения курса.
 
@@ -119,7 +119,7 @@ docker run --rm ghcr.io/uia-zyx/cuda-train-llm-dev:torch2.10-cu128-v1 python les
 
 ## 5. Отдельный vLLM-сервер: только для лабораторной об инференсе
 
-`llm-server` — официальный образ [vLLM v0.11.2 (CUDA 12.8)](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu.html), а не новая установка в llm-dev. Его пакет очень большой (проверенный manifest amd64 — примерно 14 GB сжатых слоёв). Перед запуском проверьте свободное место, VRAM, карточку и лицензию модели. По умолчанию выбрана небольшая публичная [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) с учебным контекстом 2048, не большой checkpoint. Команда загружает модель явно по вашему запросу; до её запуска ничего не скачивается.
+`llm-server` — официальный образ [vLLM v0.11.2 (CUDA 12.9.1)](https://docs.vllm.ai/en/v0.11.2/getting_started/installation/gpu.html), а не новая установка в llm-dev. Два учебных dev-образа используют CUDA 12.8.1; отдельный сервер vLLM — CUDA 12.9.1 ([исходный Dockerfile](https://github.com/vllm-project/vllm/blob/v0.11.2/docker/Dockerfile)). Для сервера проверьте совместимость отдельно: `docker compose -f compose.dev.yml run --rm --entrypoint nvidia-smi llm-server` (скачает образ, но не веса модели). Его пакет очень большой (проверенный manifest amd64 — примерно 14 GB сжатых слоёв). Перед запуском проверьте свободное место, VRAM, карточку и лицензию модели. По умолчанию выбрана небольшая публичная [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) с учебным контекстом 2048, не большой checkpoint. Команда загружает модель явно по вашему запросу; до её запуска ничего не скачивается.
 
 ```bash
 docker compose -f compose.dev.yml --profile serving up -d llm-server
