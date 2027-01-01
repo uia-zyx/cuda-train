@@ -13,7 +13,7 @@ __global__ void tiled(const float*x,float*y,int rows,int cols){
  int rc=blockIdx.x*T+threadIdx.y,rr=blockIdx.y*T+threadIdx.x;
  if(rc<cols&&rr<rows)y[rc*rows+rr]=s[threadIdx.x][threadIdx.y];
 }
-int main(){for(auto dims:{std::pair<int,int>{37,65},{1021,513}}){
+int main(){for(auto dims:{std::pair<int,int>{37,65},std::pair<int,int>{1021,513}}){
  int r=dims.first,c=dims.second,n=r*c;std::vector<float>x(n),ref(n);
  for(int i=0;i<r;++i)for(int j=0;j<c;++j){x[i*c+j]=float((i*c+j)%137);ref[j*r+i]=x[i*c+j];}
  Device<float>a(n),b(n);a.from(x);dim3 threads(T,T),blocks(divup(c,T),divup(r,T));
