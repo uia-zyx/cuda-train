@@ -2460,6 +2460,286 @@
     "moduleTitle": "Python, NumPy и PyTorch: память и отладка"
   },
   {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "01. Что создаём и почему это не ChatGPT в миниатюре",
+    "title": "Что создаём и почему это не ChatGPT в миниатюре",
+    "check": "почему модель, обученная на 18 перестановках цвета и фигуры, не является общей LLM?",
+    "answer": "обучается узкой синтетической закономерности, имеет маленький словарь, нет естественного корпуса и независимого доказательства широких возможностей.",
+    "id": "tinytransformer-cbd5ff643930",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "02. Корпус: раздельные комбинации, а не случайные строки",
+    "title": "Корпус: раздельные комбинации, а не случайные строки",
+    "check": "при шести цветах, четырёх фигурах и одном удержанном сочетании на цвет сколько train/test последовательностей?",
+    "answer": "train=18, test=6.",
+    "id": "tinytransformer-73eb85247854",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "03. Токенизация: фиксированный словарь и корректные цели",
+    "title": "Токенизация: фиксированный словарь и корректные цели",
+    "check": "full=[0,4,10,2,10,4,1], какая последняя пара x,y?",
+    "answer": "последний вход 4, последняя цель 1 (EOS).",
+    "id": "tinytransformer-4c00b6169593",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "04. Embedding и обучаемые позиции",
+    "title": "Embedding и обучаемые позиции",
+    "check": "B=8,T=6,D=32. Какова форма x после token+pos?",
+    "answer": "[8,6,32], 1536 чисел.",
+    "id": "tinytransformer-8dd260a0fa63",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "05. Q, K, V: один Linear для трёх проекций",
+    "title": "Q, K, V: один Linear для трёх проекций",
+    "check": "D=64,H=8, B=2,T=5. Форма каждой Q после heads и размер dh?",
+    "answer": "[2,8,5,8], dh=64/8=8.",
+    "id": "tinytransformer-56a78eeb56b9",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "06. От QKᵀ к causal mask и softmax",
+    "title": "От QKᵀ к causal mask и softmax",
+    "check": "в causal mask T=4 какие ключи разрешены для query с нумерацией 1?",
+    "answer": "только 0 и 1; ключи 2,3 запрещены.",
+    "id": "tinytransformer-55bb98c230a9",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "07. Взвешенная сумма V и сборка голов",
+    "title": "Взвешенная сумма V и сборка голов",
+    "check": "B=2,H=4,T=5,dh=8. Форма p@v до transpose и values после view?",
+    "answer": "[2,4,5,8] и [2,5,32].",
+    "id": "tinytransformer-34178c593480",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "08. Нормализация: RMSNorm вместо LayerNorm",
+    "title": "Нормализация: RMSNorm вместо LayerNorm",
+    "check": "RMSNorm без bias вычитает из x его среднее?",
+    "answer": "нет, делит на RMS и умножает на scale.",
+    "id": "tinytransformer-ba07be9fe443",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "09. Residual block и MLP: расширение признаков",
+    "title": "Residual block и MLP: расширение признаков",
+    "check": "D=16,F=32, две линейные матрицы FFN с bias. Сколько параметров?",
+    "answer": "16×32+32+32×16+16=1072.",
+    "id": "tinytransformer-866a2c867247",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "10. LM head, полный forward и подсчёт параметров",
+    "title": "LM head, полный forward и подсчёт параметров",
+    "check": "V=20,D=16, LM head без bias. Сколько параметров?",
+    "answer": "20×16=320.",
+    "id": "tinytransformer-d05e3d271e70",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "11. Loss: один скаляр из 48 многоклассовых задач",
+    "title": "Loss: один скаляр из 48 многоклассовых задач",
+    "check": "при logits формы [3,4,10] и targets [3,4] какие формы передадим в CE после reshape?",
+    "answer": "[12,10] и [12], 12 позиций с 10 классами каждая.",
+    "id": "tinytransformer-3d570a6d77be",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "12. Реальный цикл обучения и счётчик выданных токенов",
+    "title": "Реальный цикл обучения и счётчик выданных токенов",
+    "check": "100 шагов, B=8,T=6, все цели участвуют. Сколько предъявленных целевых токенов?",
+    "answer": "100×8×6=4800, не обязательно 4800 уникальных токенов.",
+    "id": "tinytransformer-31c7c370afd5",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "13. Evaluation: teacher forcing и свободная генерация — две проверки",
+    "title": "Evaluation: teacher forcing и свободная генерация — две проверки",
+    "check": "model.predict правильно выбирает каждый следующий токен, когда в контекст подставляется правильный прежний ответ. Это автоматическое доказательство free-run качества?",
+    "answer": "нет, это teacher forcing; отдельно запусти генерацию с собственными предыдущими токенами модели.",
+    "id": "tinytransformer-9617d84812ea",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "TINY_TRANSFORMER_DEPTH.md",
+    "heading": "14. Детерминированная генерация, проверки и дальнейшая практика",
+    "title": "Детерминированная генерация, проверки и дальнейшая практика",
+    "check": "последних logits V=13, max_new_tokens=3. Что делает один шаг greedy и когда цикл может остановиться раньше?",
+    "answer": "выбирает один ID с максимальной оценкой и добавляет его; раньше — при EOS или достижении context.",
+    "id": "tinytransformer-c6a35d73d1a3",
+    "module": "tinytransformer",
+    "moduleTitle": "Создаём свою маленькую LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "01. От задачи к маленькому SFT-набору: данные, паспорт и контракт ответа",
+    "title": "От задачи к маленькому SFT-набору: данные, паспорт и контракт ответа",
+    "check": "почему нельзя случайно делить строки по id, если записи созданы из одного шаблона?",
+    "answer": "почти одинаковые задания могут оказаться в train и test, создавая утечку; делить нужно связанные источники/семейства и проверять пересечения.",
+    "id": "alignmentdepth-6f68f1d35c05",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "02. Masked SFT: какие токены на самом деле должны влиять на loss",
+    "title": "Masked SFT: какие токены на самом деле должны влиять на loss",
+    "check": "почему нельзя ставить attention mask=0 на все user tokens только потому, что их labels=-100?",
+    "answer": "ответ должен видеть prompt; -100 исключает пользовательский текст из loss, а attention mask управляет доступом к контексту.",
+    "id": "alignmentdepth-b4192ea1296e",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "03. Накопление градиента по токенам: loss weighting и правильная метрика SFT",
+    "title": "Накопление градиента по токенам: loss weighting и правильная метрика SFT",
+    "check": "две группы дали суммы 2 и 3 с 1 и 3 target tokens; какой средний loss соответствует равному весу токенов?",
+    "answer": "1,25, потому что сумма ошибок 5 делится на общее число 4; средняя batch means 1,5 соответствует другой схеме веса.",
+    "id": "alignmentdepth-8a03b472634b",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "04. LoRA с нуля: умножение матриц, ранг и бюджет обучаемых параметров",
+    "title": "LoRA с нуля: умножение матриц, ранг и бюджет обучаемых параметров",
+    "check": "сколько обучаемых параметров у LoRA rank=8 на матрице 4096×4096 и что остаётся замороженным?",
+    "answer": "65 536 параметров A и B; исходные 16 777 216 параметров W сохраняются замороженными, но всё равно нужны для forward.",
+    "id": "alignmentdepth-903144227c4a",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "05. Freeze, autograd и начальная нулевая поправка: реальное обучение adapter на CPU",
+    "title": "Freeze, autograd и начальная нулевая поправка: реальное обучение adapter на CPU",
+    "check": "почему при обычной инициализации LoRA A случайно, B=0 допустим нулевой gradient A на первом backward?",
+    "answer": "производная по A содержит B, равную нулю; gradient B может быть ненулевым благодаря A, после его обновления A начинает получать сигнал.",
+    "id": "alignmentdepth-64defd0d69a2",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "06. QLoRA: экономим frozen weights, но не выдумываем GPU 4-bit обучение",
+    "title": "QLoRA: экономим frozen weights, но не выдумываем GPU 4-bit обучение",
+    "check": "означает ли код int8 в CPU-примере, что мы обучили настоящую NF4 4-битную LLM?",
+    "answer": "нет, это условное равномерное округление, даже не 4-bit packing; проверен только градиент adapter на frozen деквантованном весе.",
+    "id": "alignmentdepth-8cf29b49389b",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "07. Merge adapter и проверка паритета: что можно объединить, а что меняет модель",
+    "title": "Merge adapter и проверка паритета: что можно объединить, а что меняет модель",
+    "check": "почему merge + повторное 4-bit квантование не обязано давать тот же результат, что frozen quantized base + отдельный adapter?",
+    "answer": "повторное квантование округляет сумму и способно потерять малую LoRA поправку; parity нужно проверять отдельно для нового артефакта.",
+    "id": "alignmentdepth-46ff84af9b53",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "08. Eval после SFT: learning curve, утечка и отбор checkpoint на validation",
+    "title": "Eval после SFT: learning curve, утечка и отбор checkpoint на validation",
+    "check": "если train loss продолжает падать, а validation после второй эпохи растёт, какой checkpoint выбрать и почему?",
+    "answer": "по заранее заданной validation метрике вторую эпоху (если она лучшая); последняя подогнана под train, независимое качество ухудшается.",
+    "id": "alignmentdepth-0ffe745a1efc",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "09. Preferences и reward model: как обучать на парах человеческих предпочтений",
+    "title": "Preferences и reward model: как обучать на парах человеческих предпочтений",
+    "check": "если к r_chosen=2 и r_rejected=1 прибавить одинаковые 100, изменится ли pairwise reward loss?",
+    "answer": "нет, она зависит только от diff=1, а не абсолютного значения score.",
+    "id": "alignmentdepth-ff2c0cb60d5d",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "10. DPO: от log-softmax токенов до loss и реального обновления двухдействийной политики",
+    "title": "DPO: от log-softmax токенов до loss и реального обновления двухдействийной политики",
+    "check": "при одинаковой policy и reference почему DPO loss для валидной пары равна ln2, даже если chosen исходно вероятнее rejected?",
+    "answer": "policy margin и reference margin совпадают, разность равна 0; σ(0)=0,5 и -ln(0,5)=ln2.",
+    "id": "alignmentdepth-c3d06d2bb0a5",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "11. RLHF и PPO: старые вероятности, advantage, clipping и миниатюрный CPU bandit",
+    "title": "RLHF и PPO: старые вероятности, advantage, clipping и миниатюрный CPU bandit",
+    "check": "PPO ratio должно делить новую вероятность на reference или на old policy, собравшую trajectories?",
+    "answer": "на old policy; reference используется для отдельного KL ограничения исходного поведения.",
+    "id": "alignmentdepth-cccc67b5ad02",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "12. GRPO: групповое преимущество, нулевая дисперсия и честный CPU эксперимент",
+    "title": "GRPO: групповое преимущество, нулевая дисперсия и честный CPU эксперимент",
+    "check": "что делает исходная групповая нормализация, когда все четыре ответа получили reward=1?",
+    "answer": "среднее равно 1, разность и advantage равны нулю; ε предотвращает деление на ноль, но не создаёт обучающий сигнал.",
+    "id": "alignmentdepth-6a2e412e94f7",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "13. Reward hacking и распределение метрик: как не получить отличную награду и плохого ассистента",
+    "title": "Reward hacking и распределение метрик: как не получить отличную награду и плохого ассистента",
+    "check": "почему rising reward не доказательство улучшения пользовательского качества, даже если PPO или GRPO оптимизирует его корректно?",
+    "answer": "reward лишь proxy, и модель может находить лазейки; нужны независимые проверки фактической задачи, формата, регрессий и распределения ответов.",
+    "id": "alignmentdepth-e7fea649d8bc",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
+    "source": "FINETUNING_ALIGNMENT_DEPTH.md",
+    "heading": "14. Checkpoint, воспроизводимость и выпуск: восстановить следующий шаг, а не просто веса",
+    "title": "Checkpoint, воспроизводимость и выпуск: восстановить следующий шаг, а не просто веса",
+    "check": "достаточно ли для точного продолжения обучения сохранить adapter weights и seed?",
+    "answer": "нет; нужны optimizer moments/step, scheduler, sampler/cursor, текущий RNG state, конфигурация и соответствующие базовые/опорные веса, а не только начало генератора.",
+    "id": "alignmentdepth-5a072d51f3d0",
+    "module": "alignmentdepth",
+    "moduleTitle": "Дообучение и выравнивание LLM"
+  },
+  {
     "source": "lessons/12-triton/START_HERE.md",
     "heading": "Маленький пример индексов",
     "title": "Triton program_id, arange и mask",
@@ -4058,5 +4338,145 @@
     "id": "capstone-a538a467d7b2",
     "module": "capstone",
     "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "01. Находим bottleneck: GPU kernel быстрый, приложение медленное",
+    "title": "Находим bottleneck: GPU kernel быстрый, приложение медленное",
+    "check": "По fixture CPU 18 ms, GPU H2D 8 + kernel 2 + D2H 8 + overhead 1. Какова общая GPU latency и первый bottleneck?",
+    "answer": "19 ms, медленнее CPU (speedup 18/19≈0.947). Передача 16/19≈84%; сначала residency/batching/copy, а не только kernel.",
+    "id": "interviewlabs-87246c8395a3",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "02. Coalescing: какие байты читает один warp",
+    "title": "Coalescing: какие байты читает один warp",
+    "check": "32 lane читают float с index=lane*8, base=0. Сколько 32-byte sectors и эффективность?",
+    "answer": "32 сектора, 1024 байта затронуто, полезно 128 байт, 12.5% в упрощённой модели; не фактический DRAM traffic.",
+    "id": "interviewlabs-5d52af8530ae",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "03. Численная нестабильность: NaN при здоровых входах",
+    "title": "Численная нестабильность: NaN при здоровых входах",
+    "check": "Softmax logits [1000,1001,1002] переполняет exp. Как исправить, сохранив распределение?",
+    "answer": "Вычесть max=1002, exp от [-2,-1,0], затем нормировать. Полностью закрытую маску обрабатывать отдельно; проверить finite и сумму=1.",
+    "id": "interviewlabs-2f9822d77616",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "04. CUDA illegal memory access: диагностируем на безопасном CPU fixture",
+    "title": "CUDA illegal memory access: диагностируем на безопасном CPU fixture",
+    "check": "N=1000, block256, grid4, нет bounds check. Сколько неверных потоков и первый block/thread?",
+    "answer": "24. Первый индекс1000: block3, thread232. Условие i<n и проверка выделения/stride/lifetime; CPU fixture не заменяет memcheck.",
+    "id": "interviewlabs-ad99a47902b6",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "05. Latency distribution и warmup: среднее скрывает проблему",
+    "title": "Latency distribution и warmup: среднее скрывает проблему",
+    "check": "Steady A=19×100+900 ms; B=18×110+2×500. Какой p95 nearest-rank и почему max не достаточен?",
+    "answer": "A p95=100 ms, B=500 ms, A max=900, B max=500. B лучше max, хуже p95; мало 20 наблюдений, cold и warm измерять отдельно.",
+    "id": "interviewlabs-e8fdfd61d333",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "06. Concurrency sweep: найдите точку насыщения и рост очереди",
+    "title": "Concurrency sweep: найдите точку насыщения и рост очереди",
+    "check": "При concurrency 8 goodput=9.6 req/s,p95=250; при 16 goodput=6,p95=600. Цель p95≤300. Что выбрать?",
+    "answer": "8 на данном fixture, не обещать это для реальной модели; насыщение после 8 и рост очереди ухудшают goodput.",
+    "id": "interviewlabs-56748d743a77",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "07. Load balancing skew: почему один worker тормозит",
+    "title": "Load balancing skew: почему один worker тормозит",
+    "check": "Cost [8,1,7,1,6,1], 2 worker. Round-robin и greedy least-work дают какие нагрузки?",
+    "answer": "RR [21,3], greedy [10,14]. Makespan 21 против 14 в fixture; реальный cost нужно прогнозировать и учитывать arrivals/кэш/fairness.",
+    "id": "interviewlabs-40c26cf6bfef",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "08. OOM diagnosis: веса поместились, контекст нет",
+    "title": "OOM diagnosis: веса поместились, контекст нет",
+    "check": "Бюджет KV 3GiB. BF16 24 layers,8 KV heads, head64,8 запросов по8192. Поместятся ли?",
+    "answer": "Идеальный расчёт ровно 3 GiB; нет запаса под дополнительные расходы, поэтому не гарантировать 8. Сократить context/concurrency и измерить peak.",
+    "id": "interviewlabs-39f860b72451",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "09. Quantization accuracy против скорости: выберите по ограничениям",
+    "title": "Quantization accuracy против скорости: выберите по ограничениям",
+    "check": "Baseline 920/1000, допуск -1 п.п., p95≤400, peak≤24GiB. Q8 916/340/22; Q4-A 900/250/17; Q4-B 912/450/16. Выбор?",
+    "answer": "Только Q8 проходит все gates. Q4-A не проходит точность, Q4-B latency; статистическая надёжность требует парной оценки.",
+    "id": "interviewlabs-305249826a80",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "10. Выбор архитектуры модели: GQA, MHA и MoE без магических обещаний",
+    "title": "Выбор архитектуры модели: GQA, MHA и MoE без магических обещаний",
+    "check": "MHA32 KV-heads против GQA8, прочее одинаково. KV при 4096 токенов: 768 против192MiB. Можно ли просто изменить config?",
+    "answer": "Нет, checkpoint weights и attention архитектура должны поддерживать GQA; уменьшение KV в 4 раза не гарантирует 4× скорость/качество.",
+    "id": "interviewlabs-cff55df9503c",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "11. Reproducing regression: сделайте диагноз, а не переписывайте всё",
+    "title": "Reproducing regression: сделайте диагноз, а не переписывайте всё",
+    "check": "Median вырос 100→130ms, только new batching 125, only new scheduler 101. Что доказано и следующий шаг?",
+    "answer": "Batching — сильнейший однофакторный кандидат, не доказано что объясняет всё. Replay сочетаний, full new с rollback batching, pinned workload и correctness.",
+    "id": "interviewlabs-cb65f780b3f0",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "12. Capacity planning: сколько worker нужно и где предел",
+    "title": "Capacity planning: сколько worker нужно и где предел",
+    "check": "18 req/s, worker SLO capacity5, target utilization0.8, пережить 1 worker. Сколько replicas и переживут ли 3+3 отказ node?",
+    "answer": "ceil(18/4)+1=6. После отказа узла три worker дают 12req/s, недостаточно; отдельно проектируем fault domains.",
+    "id": "interviewlabs-b5d2ee93eb1d",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "13. Canary rollback: решение по заранее указанному gate",
+    "title": "Canary rollback: решение по заранее указанному gate",
+    "check": "Canary 100 ошибок на500, baseline19/9500, gate >1% после≥200. Действие?",
+    "answer": "Rollback: 20% canary, общая1.19% маскирует дефект. Stop rollout, route stable, drain, подтвердить восстановление.",
+    "id": "interviewlabs-8b8d58ac91b4",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "PERFORMANCE_INTERVIEW_LABS.md",
+    "heading": "14. System design interview: спроектируйте LLM сервис и защитите решение",
+    "title": "System design interview: спроектируйте LLM сервис и защитите решение",
+    "check": "Peak8req/s, worker safe3, три узла по2GPU. Сколько replicas переживут потерю любого одного node?",
+    "answer": "5 реплик 2+2+1, останутся минимум3 worker (9req/s). 4 реплики 2+1+1 оставят2 (6req/s) при отказе узла с двумя. Шестой GPU может быть surge при отсутствии других отказов.",
+    "id": "interviewlabs-e621efcdecce",
+    "module": "interviewlabs",
+    "moduleTitle": "Инженерный практикум и собеседования"
   }
 ]

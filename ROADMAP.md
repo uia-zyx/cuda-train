@@ -66,6 +66,12 @@
 | 51 | Interview drills / portfolio review | 3 timed kernels without AI first, explain errors, 2 design exercises, review 2 real reproductions |
 | 52 | Final defence | one independent capstone from scratch, correctness+profiling+system design, mock interview and gap list |
 
+## Три лабораторные контрольные точки
+
+После основ нейросетей, токенизации и PyTorch пройди [собственный маленький decoder-only Transformer](TINY_TRANSFORMER_DEPTH.md): обучи модель без чужих весов, проверь причинную маску, остановку генерации и повторяемость. Затем [дообучение и выравнивание](FINETUNING_ALIGNMENT_DEPTH.md): от масок SFT до LoRA и предпочтений на маленьких CPU-экспериментах. После профилирования, распределённых систем и GPU-кластера вернись к [инженерному практикуму для работы и собеседования](PERFORMANCE_INTERVIEW_LABS.md), реши задания сначала без ключа, затем проверь расчёт кодом.
+
+Это контрольные точки к неделям 37–41, 45–51, а не повод перескакивать вводные уроки. 52 недели — ориентир, а не ограничение времени: при 100% прочитанных страниц, но неспособности повторить лабораторную без подсказки, возвращайся к ней.
+
 ## Матрица компетенций
 
 | Профиль | Зачем | Как доказать |

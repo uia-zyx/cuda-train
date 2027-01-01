@@ -29,6 +29,12 @@ class MathLabsTests(unittest.TestCase):
         subprocess.run([sys.executable,str(ROOT/"lessons/10-transformers/multimodal_depth_lab.py")],check=True)
     def test_gpu_kernels_depth_lab(self):
         subprocess.run([sys.executable,str(ROOT/"lessons/06-primitives/gpu_kernels_depth_lab.py")],check=True)
+    def test_tiny_transformer_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/10-transformers/tiny_transformer_depth_lab.py")],check=True)
+    def test_finetuning_alignment_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/11-pytorch/finetuning_alignment_depth_lab.py")],check=True)
+    def test_performance_interview_labs(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/15-capstone/performance_interview_labs.py")],check=True)
     def test_quizzes(self):
         for d in LESSONS:
             with self.subTest(lesson=d.name):

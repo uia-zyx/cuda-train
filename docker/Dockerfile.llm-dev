@@ -33,6 +33,8 @@ RUN set -eu; \
     make clean; make cpu-test python-test; make clean; \
     OMP_NUM_THREADS=2 python lessons/11-pytorch/tiny_train.py --device cpu --steps 2; \
     OMP_NUM_THREADS=2 python lessons/11-pytorch/attention.py --device cpu --tokens 16; \
+    OMP_NUM_THREADS=1 python lessons/10-transformers/tiny_transformer_depth_lab.py --require-torch; \
+    OMP_NUM_THREADS=1 python lessons/11-pytorch/finetuning_alignment_depth_lab.py --require-torch; \
     OMP_NUM_THREADS=1 torchrun --standalone --nproc-per-node=2 lessons/13-distributed/collectives.py --backend gloo
 RUN chown 1000:1000 /course
 ENV HOME=/tmp
