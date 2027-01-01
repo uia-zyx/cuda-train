@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img">
+<title>Редукция по сегментам разной длины</title>
+<desc>Вход 1, 2, 3, 4, 5, 6, 7 и offsets 0, 3, 5, 7. Сегменты имеют суммы 6, 9 и 13.</desc>
+<rect x="1" y="1" width="638" height="348" rx="18" fill="#fafafa" stroke="#111" stroke-width="2"/>
+<g font-family="sans-serif" fill="#111">
+<text x="30" y="39" font-size="24" font-weight="700">Три сегмента в одном буфере</text>
+<text x="30" y="77" font-size="17">Offsets: [0, 3, 5, 7] — границы сегментов</text>
+<g stroke="#111" stroke-width="1.5">
+<g fill="#d8d8d8"><rect x="30" y="95" width="84" height="52"/><rect x="114" y="95" width="84" height="52"/><rect x="198" y="95" width="84" height="52"/></g>
+<g fill="#fff"><rect x="282" y="95" width="84" height="52"/><rect x="366" y="95" width="84" height="52"/></g>
+<g fill="#d8d8d8"><rect x="450" y="95" width="84" height="52"/><rect x="534" y="95" width="84" height="52"/></g></g>
+<g text-anchor="middle" font-size="21"><text x="72" y="128">1</text><text x="156" y="128">2</text><text x="240" y="128">3</text><text x="324" y="128">4</text><text x="408" y="128">5</text><text x="492" y="128">6</text><text x="576" y="128">7</text></g>
+<g stroke="#111" stroke-width="2" fill="none"><path d="M30 147V175H282V147M156 175V208"/><path d="M282 147V175H450V147M366 175V208"/><path d="M450 147V175H618V147M534 175V208"/></g>
+<g fill="#111"><path d="M149 201L156 213L163 201Z"/><path d="M359 201L366 213L373 201Z"/><path d="M527 201L534 213L541 201Z"/></g>
+<g fill="#111"><rect x="111" y="215" width="90" height="50" rx="6"/><rect x="321" y="215" width="90" height="50" rx="6"/><rect x="489" y="215" width="90" height="50" rx="6"/></g>
+<g fill="#fff" text-anchor="middle" font-size="22" font-weight="700"><text x="156" y="247">6</text><text x="366" y="247">9</text><text x="534" y="247">13</text></g>
+<text x="30" y="302" font-size="18">Выход: [6, 9, 13] — сумма каждого сегмента.</text><text x="30" y="328" font-size="16">Нельзя пересекать границы даже при общей памяти.</text>
+</g></svg>

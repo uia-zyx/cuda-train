@@ -23,6 +23,12 @@ class MathLabsTests(unittest.TestCase):
         subprocess.run([sys.executable,str(ROOT/"lessons/13-distributed/distributed_training_depth_lab.py")],check=True)
     def test_cluster_serving_lab(self):
         subprocess.run([sys.executable,str(ROOT/"lessons/14-serving/cluster_serving_lab.py")],check=True)
+    def test_vision_networks_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/15-capstone/vision_networks_depth_lab.py")],check=True)
+    def test_multimodal_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/10-transformers/multimodal_depth_lab.py")],check=True)
+    def test_gpu_kernels_depth_lab(self):
+        subprocess.run([sys.executable,str(ROOT/"lessons/06-primitives/gpu_kernels_depth_lab.py")],check=True)
     def test_quizzes(self):
         for d in LESSONS:
             with self.subTest(lesson=d.name):

@@ -1500,6 +1500,146 @@
     "moduleTitle": "Создание нейросети с нуля"
   },
   {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "01. Изображение как тензор и три вида задач зрения",
+    "title": "Изображение как тензор и три вида задач зрения",
+    "check": "N=2,C=3,H=4,W=5, dtype float32. Объём полезных данных?",
+    "answer": "2×3×4×5×4=480 байт.",
+    "id": "visiondepth-02d28b55a49b",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "02. Свёртка: один маленький фильтр скользит по картинке",
+    "title": "Свёртка: один маленький фильтр скользит по картинке",
+    "check": "X=[[2,3],[4,5]], K=[[1,0],[0,−1]], без padding. Единственный результат?",
+    "answer": "2−5=−3.",
+    "id": "visiondepth-d74c0d1bc28b",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "03. Padding, stride, dilation: считаем размеры, а не угадываем",
+    "title": "Padding, stride, dilation: считаем размеры, а не угадываем",
+    "check": "N=8,K=3,P=1,S=2,D=1. Размер выхода?",
+    "answer": "floor((8+2−2−1)/2)+1=floor(7/2)+1=4.",
+    "id": "visiondepth-b046c989cc9f",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "04. Каналы, обучаемые фильтры и вычислительный бюджет",
+    "title": "Каналы, обучаемые фильтры и вычислительный бюджет",
+    "check": "Cin=4,Cout=8, ядро 3×3, groups=2, bias=False. Сколько весов?",
+    "answer": "8×(4/2)×9=144.",
+    "id": "visiondepth-601f470efde2",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "05. Pooling, spatial stride и receptive field",
+    "title": "Pooling, spatial stride и receptive field",
+    "check": "Conv3 stride2, затем Conv3 stride1, обе без dilation. r и j?",
+    "answer": "после первого (3,2), после второго (7,2).",
+    "id": "visiondepth-45909a5cc422",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "06. Residual-связи и нормализация в свёрточных сетях",
+    "title": "Residual-связи и нормализация в свёрточных сетях",
+    "check": "при x=[2,4] и F(x)=[−1,3] чему равен остаточный результат?",
+    "answer": "[1,7].",
+    "id": "visiondepth-0b29f031b662",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "07. U-Net: восстанавливаем карту классов с помощью высокодетальных признаков",
+    "title": "U-Net: восстанавливаем карту классов с помощью высокодетальных признаков",
+    "check": "после merge decoder 24 канала и skip 16, одинаковые H,W. Сколько каналов после concat?",
+    "answer": "40.",
+    "id": "visiondepth-512f123e0310",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "08. ViT: как изображение становится последовательностью patch-токенов",
+    "title": "ViT: как изображение становится последовательностью patch-токенов",
+    "check": "H=W=128,P=16, без class token. Сколько patch-токенов?",
+    "answer": "(128/16)²=64.",
+    "id": "visiondepth-8e35d3339cd1",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "09. Автоэнкодер: восстановить вход через ограниченное представление",
+    "title": "Автоэнкодер: восстановить вход через ограниченное представление",
+    "check": "x=[1,5], encoder average, decoder повторяет среднее. Каковы z, x_hat, MSE?",
+    "answer": "z=3, x_hat=[3,3], MSE=4.",
+    "id": "visiondepth-698838e89d4b",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "10. VAE: вместо одного скрытого числа — распределение",
+    "title": "VAE: вместо одного скрытого числа — распределение",
+    "check": "μ=0,logvar=0, ε=−1. Что получится z и KL к стандартному нормальному prior?",
+    "answer": "z=−1, KL=0.",
+    "id": "visiondepth-cb528e9a1674",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "11. Diffusion: прямой процесс добавления шума",
+    "title": "Diffusion: прямой процесс добавления шума",
+    "check": "x₀=4, αbar=.25, ε=0. Что будет x_t?",
+    "answer": "sqrt(.25)×4=2.",
+    "id": "visiondepth-5df2649bdef7",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "12. Обратная diffusion, предсказание шума и latent diffusion",
+    "title": "Обратная diffusion, предсказание шума и latent diffusion",
+    "check": "если x_t=1.9, αbar=.64, ε_pred=.5, чему равен x0_hat?",
+    "answer": "(1.9−.6×.5)/.8=2.",
+    "id": "visiondepth-04c498ad42ff",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "13. GAN: генератор против дискриминатора",
+    "title": "GAN: генератор против дискриминатора",
+    "check": "при шаге обучения D нужно ли обновлять G только потому, что fake=G(z)?",
+    "answer": "нет, при D-step генератор фиксируют/отсоединяют его граф от оптимизации D.",
+    "id": "visiondepth-4ae2ad03ffdb",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
+    "source": "VISION_NETWORKS_DEPTH.md",
+    "heading": "14. GNN: другие формы данных, соседи и message passing",
+    "title": "GNN: другие формы данных, соседи и message passing",
+    "check": "вершина с признаком 8 имеет двух соседей с признаками 2 и 5. Среднее с self-loop?",
+    "answer": "(8+2+5)/3=5.",
+    "id": "visiondepth-b153f88c5093",
+    "module": "visiondepth",
+    "moduleTitle": "Нейросети: изображения, диффузия и графы"
+  },
+  {
     "source": "DATA_TOKENIZATION.md",
     "heading": "01. Unicode: русская буква не обязательно одна кодовая точка",
     "title": "Unicode: русская буква не обязательно одна кодовая точка",
@@ -1798,6 +1938,146 @@
     "id": "architectures-bd8c18700466",
     "module": "architectures",
     "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "01. Модальность, энкодер и LLM: один запрос — разные данные",
+    "title": "Модальность, энкодер и LLM: один запрос — разные данные",
+    "check": "Языковая модель принимает 30 текстовых, 128 визуальных и 2 служебных позиции как общую последовательность. Сколько входных позиций и почему это не универсальный расчёт VLM?",
+    "answer": "160. В другой архитектуре visual features могут быть отдельной памятью cross-attention или сжиматься connector, поэтому модельный layout нужно выяснить.",
+    "id": "multidepth-9881067071b2",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "02. Image preprocessing: цвет, layout и нормализация",
+    "title": "Image preprocessing: цвет, layout и нормализация",
+    "check": "Красный пиксель представлен BGR=(0,0,255). Что нужно передать RGB-only processor и почему HWC→CHW не меняет цвет?",
+    "answer": "RGB=(255,0,0), то есть переставить каналы. HWC→CHW переставляет оси тензора, но не значения самих цветовых каналов.",
+    "id": "multidepth-a613f0ef7b58",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "03. Resize без искажений: crop, padding, letterbox и координаты",
+    "title": "Resize без искажений: crop, padding, letterbox и координаты",
+    "check": "800×400 вписали в 400×400 с letterbox. Где окажется исходная точка (200,80)?",
+    "answer": "Scale=0.5, padding сверху 100. Точка (100,140); для обратного преобразования убираем padding и делим на scale.",
+    "id": "multidepth-faeb6cd70779",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "04. Vision tokens: сколько контекста стоит картинка",
+    "title": "Vision tokens: сколько контекста стоит картинка",
+    "check": "Сколько патчей размера 16×16 в 448×448? Сколько токенов после учебного 2×2 spatial merge?",
+    "answer": "28×28=784 патча. При 2×2 merge 14×14=196 токенов, но точный visual sequence зависит от модели.",
+    "id": "multidepth-f6536f22696c",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "05. Projector и cross-attention: как визуальный вектор попадает в текст",
+    "title": "Projector и cross-attention: как визуальный вектор попадает в текст",
+    "check": "Вектор x=[2,3] и W=[[1,0,1],[0,2,1]]. Какой результат projector? Является ли reshape обученным отображением?",
+    "answer": "xW=[2,6,5]. Нет, reshape только изменяет форму уже существующих значений; projector содержит обученные веса.",
+    "id": "multidepth-aaf8bff2344f",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "06. CLIP и dual encoder: поиск изображения по описанию",
+    "title": "CLIP и dual encoder: поиск изображения по описанию",
+    "check": "Для a=[3,4], b=[0,2], c=[4,0] чему равен cosine(a,b) и cosine(a,c)? Является ли 0.8 вероятностью корректного ответа?",
+    "answer": "0.8 и 0.6. Это скалярная мера близости направлений, не калиброванная вероятность.",
+    "id": "multidepth-8b1d2b4ebaeb",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "07. Processor и Chat Template: связываем изображения с правильным сообщением",
+    "title": "Processor и Chat Template: связываем изображения с правильным сообщением",
+    "check": "Почему не достаточно вручную добавить один специальный <image> токен к тексту и вызвать обычный tokenizer?",
+    "answer": "Processor и chat template конкретной модели готовят пиксели, grid/позиции, привязку к сообщениям и нужные placeholder tokens. Один произвольный токен не описывает реальные media features.",
+    "id": "multidepth-a953130d3466",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "08. Dynamic resolution и tiling: чтение мелких деталей",
+    "title": "Dynamic resolution и tiling: чтение мелких деталей",
+    "check": "Тайл 300 с шагом 250 покрывает 800×400 с привязкой к последнему краю. Сколько тайлов и сколько визуальных позиций при 64 на тайл плюс один overview?",
+    "answer": "По X 3, по Y 2, всего 6 тайлов. (6+1)*64=448 позиций; нужно учитывать overlap и context budget.",
+    "id": "multidepth-57b30e4712b3",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "09. OCR, DocVQA и grounding: отличаем верный ответ от случайной догадки",
+    "title": "OCR, DocVQA и grounding: отличаем верный ответ от случайной догадки",
+    "check": "OCR: эталон 1234, ответ 1235. Чему равен CER? Если модель нашла правильное число, но bbox не соответствует источнику, это полноценный успех grounding?",
+    "answer": "CER=1/4=0.25. Нет, grounding проверяют отдельно по локализации в общей системе координат.",
+    "id": "multidepth-6e6353f49aaa",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "10. Audio: samples, частота дискретизации, спектр и log-mel",
+    "title": "Audio: samples, частота дискретизации, спектр и log-mel",
+    "check": "Сколько байт занимают 3 сек mono PCM int16 с частотой 16 kHz? Зачем перед log-mel защищаться от нуля?",
+    "answer": "3×16000×2=96000 байт без заголовков. log(0) не определён; используем положительный floor epsilon и модельную нормализацию.",
+    "id": "multidepth-e7b313d9d08a",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "11. Video: временная выборка кадров и потеря событий",
+    "title": "Video: временная выборка кадров и потеря событий",
+    "check": "Видео 10 сек, sampler 2 FPS. Сколько планируем кадров? Гарантирует ли это обнаружение короткого события между кадрами?",
+    "answer": "20 кадров в учебном случае. Нет, событие может попасть между timestamps; выбирайте sampling по задаче, отдельно учитывайте дорожку аудио.",
+    "id": "multidepth-adc7c11f33af",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "12. Batching смешанных запросов: не все токены одинакового размера",
+    "title": "Batching смешанных запросов: не все токены одинакового размера",
+    "check": "Padded batch длин [64,128,512]. Сколько слотов реально и сколько padding?",
+    "answer": "Всего 1536, полезных 704, padding 832. Mask не обязательно исключает всю стоимость padded вычислений.",
+    "id": "multidepth-64773acb1f66",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "13. Память и кэш: media tensor, embedding и KV — три разных вида",
+    "title": "Память и кэш: media tensor, embedding и KV — три разных вида",
+    "check": "BF16 KV для 24 слоёв, 8 KV-heads и head_dim64. Сколько байтов на 196 дополнительных visual positions, если они входят в обычный self-attention?",
+    "answer": "2×24×8×64×2×196=9 633 792 байта. Это оценка KV без encoder memory, аллокатора/шардинга; не универсально для cross-attention.",
+    "id": "multidepth-d631710fcd22",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
+  },
+  {
+    "source": "MULTIMODAL_DEPTH.md",
+    "heading": "14. Operational correctness: безопасный вход и воспроизводимый эксперимент",
+    "title": "Operational correctness: безопасный вход и воспроизводимый эксперимент",
+    "check": "Ограничение до двух изображений, каждое ≤1 млн pixels, суммарно ≤1.5 млн. Пройдут ли два 1000×1000?",
+    "answer": "Нет, индивидуальные ограничения соблюдены, но суммарно 2 млн. Проверять нужно aggregate decoded budget и реальные декодированные размеры, а не только метаданные.",
+    "id": "multidepth-448132047f6a",
+    "module": "multidepth",
+    "moduleTitle": "Мультимодальные модели и практический инференс"
   },
   {
     "source": "lessons/10-transformers/DEEP_DIVE.md",
@@ -3478,6 +3758,146 @@
     "id": "hardwaredepth-b7e523042654",
     "module": "hardwaredepth",
     "moduleTitle": "GPU: продвинутая инженерия ядер"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "01. Ошибка параллельной суммы: порядок вычисления, FMA и детерминизм",
+    "title": "Ошибка параллельной суммы: порядок вычисления, FMA и детерминизм",
+    "check": "почему сумма [2²⁴,1,-2²⁴] в FP32 даёт 0 или 1, даже если ни один поток не потерян?",
+    "answer": "IEEE округление теряет единицу в первой паре, а изменение порядка оставляет её отдельным слагаемым; это численная неассоциативность, не доказательство гонки.",
+    "id": "kernelsdepth-00b9e4a91a96",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "02. Сегментная редукция: массивы разной длины без дополнения нулями",
+    "title": "Сегментная редукция: массивы разной длины без дополнения нулями",
+    "check": "какие результаты должны получиться для values=[2,4,9], offsets=[0,2,2,3], и можно ли проигнорировать пустой сегмент?",
+    "answer": "[6,0,9]. Игнорирование пустого отрезка сдвинет соответствие сегментов и результатов.",
+    "id": "kernelsdepth-aba9ef723dd9",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "03. Sparse CSR и COO: цена индексов, SpMV и дисбаланс строк",
+    "title": "Sparse CSR и COO: цена индексов, SpMV и дисбаланс строк",
+    "check": "почему CSR вмещается в меньший буфер, но может проиграть обычной плотной матрице?",
+    "answer": "он экономит нулевые значения, но требует индексов, нерегулярных чтений и балансировки строк; dense может эффективнее использовать вычислительные и кэш-ресурсы.",
+    "id": "kernelsdepth-25c302c4bc2d",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "04. Стабильное уплотнение: prefix scan против атомарного счётчика",
+    "title": "Стабильное уплотнение: prefix scan против атомарного счётчика",
+    "check": "почему atomicAdd не заменяет exclusive scan при обязательном сохранении глобального порядка?",
+    "answer": "атомарные прибавления выдают разные уникальные позиции в порядке исполнения потоков, а scan выдаёт позицию по исходной последовательности.",
+    "id": "kernelsdepth-51652ff1aed6",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "05. Гистограмма и горячие ключи: приватизация счётчиков и стоимость второго этапа",
+    "title": "Гистограмма и горячие ключи: приватизация счётчиков и стоимость второго этапа",
+    "check": "при 32 блоках, 32 bins и одном горячем ключе сколько ненулевых глобальных прибавлений делает приватизация?",
+    "answer": "32, по одному от каждого блока; shared atomic, барьеры и обнуление остаются, поэтому число операций не равно ускорению.",
+    "id": "kernelsdepth-9e9b358b6d67",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "06. Устойчивая дисперсия и LayerNorm: объединяем статистики по Welford",
+    "title": "Устойчивая дисперсия и LayerNorm: объединяем статистики по Welford",
+    "check": "две группы [1,1] и [3,3] имеют дисперсию ноль. Почему объединённая дисперсия не ноль?",
+    "answer": "различаются их средние; при объединении Welford добавляет межгрупповой член d²*na*nb/n к M2, и итоговая population variance равна 1.",
+    "id": "kernelsdepth-444c8e22ceab",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "07. Kernel fusion без подмены математики: residual, bias и activation",
+    "title": "Kernel fusion без подмены математики: residual, bias и activation",
+    "check": "при FP32 для простого примера (a+b)+bias+ReLU сколько логических байт на элемент устраняет fusion? Почему это не измерение ускорения?",
+    "answer": "8 байт (24→16), но tmp может обслуживаться кэшем, могут измениться регистры, время запуска и фактический трафик.",
+    "id": "kernelsdepth-774ade85a90c",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "08. GEMM epilogue и Split-K: дополнительный параллелизм с ценой workspace",
+    "title": "GEMM epilogue и Split-K: дополнительный параллелизм с ценой workspace",
+    "check": "можно ли применить ReLU к каждой частичной матрице Split-K и затем сложить?",
+    "answer": "нет, ReLU нелинейна; например ReLU(-2+3)=1, а ReLU(-2)+ReLU(3)=3.",
+    "id": "kernelsdepth-4da687a9d84b",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "09. Ragged workload: разные длины запросов, grouped GEMM и разумное padding",
+    "title": "Ragged workload: разные длины запросов, grouped GEMM и разумное padding",
+    "check": "для длин [1,3,100] и округления до 16 каковы три числа: полезно, единая padded форма, индивидуально padded?",
+    "answer": "104, 336 и 144; экономию реального времени нужно оценивать с упаковкой, запуском и восстановлением порядка.",
+    "id": "kernelsdepth-58ed387b7b71",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "10. Хвостовые волны блоков: tile quantization и ложная победа occupancy",
+    "title": "Хвостовые волны блоков: tile quantization и ложная победа occupancy",
+    "check": "почему при 129 блоках и 128 оценочных slots wave utilization заметно ниже, даже когда theoretical occupancy внутри SM не изменилась?",
+    "answer": "нужна дополнительная почти пустая волна работ; theoretical occupancy и grid tail — разные явления.",
+    "id": "kernelsdepth-dc611c686163",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "11. Strides, выравнивание и векторные загрузки: корректность view перед ускорением",
+    "title": "Strides, выравнивание и векторные загрузки: корректность view перед ускорением",
+    "check": "cudaMalloc вернул 16-byte aligned base. Можно ли читать float4 из base+4 байта без дополнительных проверок?",
+    "answer": "нет; адрес уже не 16-byte aligned, и должны выполняться границы, шаг строки и договор хранения. Нужен безопасный scalar/fallback.",
+    "id": "kernelsdepth-d4ecd1c67c86",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "12. Online softmax: корректное объединение частичных максимумов без переполнения",
+    "title": "Online softmax: корректное объединение частичных максимумов без переполнения",
+    "check": "почему нельзя конкатенировать softmax, вычисленный отдельно по каждому tile, и получить общий softmax?",
+    "answer": "знаменатели у tile различаются; нужно объединить local maxima и суммы, пересчитав обе в общий масштаб, и нормализовать один раз.",
+    "id": "kernelsdepth-7a6d7a555e2f",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "13. Correctness gate: допуски, особые значения и sanitizer до benchmark",
+    "title": "Correctness gate: допуски, особые значения и sanitizer до benchmark",
+    "check": "почему сравнение только среднего error и выражение abs(candidate-ref)>tol могут пропустить повреждённый результат?",
+    "answer": "одна ошибка теряется в среднем на миллионах элементов, а NaN не удовлетворяет обычному сравнению >; нужны explicit finite/mask и поэлементный критерий.",
+    "id": "kernelsdepth-77679bd218a4",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
+  },
+  {
+    "source": "GPU_KERNELS_DEPTH.md",
+    "heading": "14. Реальный A/B benchmark, replay профайлера и правило допуска оптимизации",
+    "title": "Реальный A/B benchmark, replay профайлера и правило допуска оптимизации",
+    "check": "baseline=11 ms, candidate=9 ms, но один элемент расходится с эталоном. Что принимать?",
+    "answer": "не принимать кандидат; ускорение 1,222× и latency -18,18% не компенсируют нарушение корректности. Сначала исправить и повторить A/B.",
+    "id": "kernelsdepth-46661b1f1a06",
+    "module": "kernelsdepth",
+    "moduleTitle": "Практикум GPU-ядер: точность и производительность"
   },
   {
     "source": "CUDA_13_5.md",

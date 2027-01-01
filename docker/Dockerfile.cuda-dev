@@ -23,7 +23,7 @@ RUN set -eu; \
     make clean; \
     for arch in ${CUDA_VALIDATE_ARCHES}; do \
       case "$arch" in *[!0-9]*|'') exit 1;; esac; \
-      make -j2 cuda-build ARCH="$arch"; \
+      make -j2 cuda-build cuda-kernel-depth-build ARCH="$arch"; \
       make clean; \
     done
 RUN chown 1000:1000 /course

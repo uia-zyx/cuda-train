@@ -53,3 +53,11 @@ build/cuda/hardware_depth_cuda: lessons/05-memory/hardware_depth_cuda.cu
 	$(NVCC) $(NVFLAGS) $< -o $@
 cuda-depth-build: build/cuda/hardware_depth_cuda
 cuda-build: cuda-depth-build
+
+# Optional advanced CUB lab. The CUDA Dev image (12.8 by default) compiles
+# this target too. Keep the introductory cuda-build independent of this lab.
+.PHONY: cuda-kernel-depth-build
+build/cuda/gpu_kernels_depth: lessons/06-primitives/gpu_kernels_depth_cuda.cu
+	@mkdir -p build/cuda
+	$(NVCC) $(NVFLAGS) $< -o $@
+cuda-kernel-depth-build: build/cuda/gpu_kernels_depth
