@@ -1,0 +1,2382 @@
+[
+  {
+    "source": "lessons/01-environment/START_HERE.md",
+    "heading": "1. Как компьютер выполняет программу",
+    "title": "Как компьютер выполняет программу",
+    "check": "Что обрабатывает CPU и что GPU?",
+    "answer": "CPU управляет программой и очередями; GPU выполняет много параллельных операций.",
+    "id": "foundation-c71adc108cd0",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "lessons/01-environment/START_HERE.md",
+    "heading": "2. Математика размеров и времени",
+    "title": "Измеряем размер и время",
+    "check": "Сколько байт занимают 1000 FP32 чисел?",
+    "answer": "4000 байт без накладных расходов.",
+    "id": "foundation-29d10ebc6ae4",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "lessons/01-environment/START_HERE.md",
+    "heading": "3. Словарь рабочего места",
+    "title": "Компилятор, терминал, драйвер",
+    "check": "Драйвер и компилятор — одно и то же?",
+    "answer": "Нет: драйвер обеспечивает доступ к устройству, компилятор переводит исходник.",
+    "id": "foundation-2edb9e589e9b",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "lessons/01-environment/START_HERE.md",
+    "heading": "4. Четыре проверки среды",
+    "title": "Проверяем среду разработки",
+    "check": "Что проверяет nvcc --version, а что nvidia-smi?",
+    "answer": "Первое показывает компилятор, второе GPU и возможности драйвера.",
+    "id": "foundation-a2f1448369d6",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "lessons/01-environment/START_HERE.md",
+    "heading": "5. Первый C++ код",
+    "title": "Первая программа C++",
+    "check": "Откуда начинается выполнение обычной C++ программы?",
+    "answer": "Из функции main.",
+    "id": "foundation-2436d8fcff4f",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "1. Как число превращается в биты",
+    "title": "Биты, байты и двоичные числа",
+    "check": "Как записать 13 в двоичной системе?",
+    "answer": "1101 = 8+4+1.",
+    "id": "foundation-b4231227d14e",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "2. Алгоритмы, инварианты, математическая логика",
+    "title": "Алгоритм, условие и инвариант",
+    "check": "Что такое инвариант цикла?",
+    "answer": "Утверждение, которое остаётся верным на каждом шаге.",
+    "id": "foundation-5e44a233f8d3",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "3. Структуры данных: зачем их выбирать",
+    "title": "Структуры данных: массив, очередь, словарь",
+    "check": "Что даёт очередь FIFO?",
+    "answer": "Первый вошедший элемент обслуживается первым.",
+    "id": "foundation-69ed89caa2c8",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "4. Python как инженерный инструмент",
+    "title": "Python как инженерный инструмент",
+    "check": "Почему полезен CPU-эталон на Python?",
+    "answer": "Он проще для проверки правильности алгоритма до ускорения.",
+    "id": "foundation-aedfda36beb3",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "5. Как исполняется программа",
+    "title": "От исходника до исполнения",
+    "check": "Чем интерпретация отличается от компиляции?",
+    "answer": "Интерпретатор исполняет команды через runtime, компилятор заранее создаёт код; возможны смешанные схемы.",
+    "id": "foundation-08d9028f294a",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "6. Операционная система, память и параллельность",
+    "title": "Процесс, потоки и память ОС",
+    "check": "Почему несколько потоков процесса могут конфликтовать?",
+    "answer": "Они разделяют адресное пространство и могут писать в общие данные.",
+    "id": "foundation-5db56af7d916",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "7. Сети и система обслуживания",
+    "title": "Сеть, клиент и сервер",
+    "check": "Чем время ответа отличается от пропускной способности?",
+    "answer": "Время одного запроса против числа завершённых работ за время.",
+    "id": "foundation-4277718a8161",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "CS_FOUNDATIONS.md",
+    "heading": "8. Надёжность и контроль версий",
+    "title": "Надёжность и Git",
+    "check": "Зачем фиксировать commit при измерении?",
+    "answer": "Чтобы воспроизвести тот же код и сравнение.",
+    "id": "foundation-adeec04f8f89",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "lessons/03-math/CODE_GUIDE.md",
+    "heading": "[cs_lab.py](cs_lab.py) — двоичные числа, алгоритмы и очередь",
+    "title": "Практика: очередь, биты, проверка алгоритмов",
+    "check": "Зачем сохранять исходные входы при тесте алгоритма?",
+    "answer": "Для повторяемой проверки результата и граничных случаев.",
+    "id": "foundation-1a147cf294e1",
+    "module": "foundation",
+    "moduleTitle": "Компьютер и информатика"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "1. Арифметика, имена и индексы",
+    "title": "Индексы, деление и остаток",
+    "check": "Почему при длине 10 индекс 10 недопустим?",
+    "answer": "Нумерация с 0, действительные индексы 0..9.",
+    "id": "math-51f900bf5a7c",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "2. Степени, корни, логарифмы и экспонента",
+    "title": "Степени, корни и логарифмы",
+    "check": "Чему равны log₂(16), √25 и 2⁻³?",
+    "answer": "4, 5 и 1/8.",
+    "id": "math-2c98c9cc5215",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "3. Сумма, среднее, произведение",
+    "title": "Сумма, среднее, произведение",
+    "check": "Среднее списка [3,6,9]?",
+    "answer": "6, потому что (3+6+9)/3=6.",
+    "id": "math-6f44fc5f6fa8",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "4. Векторы, матрицы, размерности",
+    "title": "Размеры, матрицы и скалярное произведение",
+    "check": "Какова форма (3×4)×(4×2)?",
+    "answer": "3×2; общая размерность 4.",
+    "id": "math-75277c5e9ad5",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "5. Вероятность, softmax, cross entropy",
+    "title": "Вероятность, softmax и cross entropy",
+    "check": "Если logits [0, ln(3)], вероятности?",
+    "answer": "[0.25, 0.75].",
+    "id": "math-0e69865cc930",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "6. Производная и градиент",
+    "title": "Производная и градиент",
+    "check": "При L=(w−3)²/2 и w=5 градиент?",
+    "answer": "2, шаг уменьшения веса идёт к 3.",
+    "id": "math-e3865c964cfd",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "7. Нормы, дисперсия, ошибки",
+    "title": "Нормы, дисперсия и ошибки",
+    "check": "L2-норма [3,4]?",
+    "answer": "5.",
+    "id": "math-9a8c63e829b9",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "MATH_FROM_ZERO.md",
+    "heading": "8. Производительность, память и единицы",
+    "title": "Единицы скорости и Roofline",
+    "check": "12 MB за 0.1 ms: какая полезная скорость?",
+    "answer": "120 GB/s в десятичных единицах.",
+    "id": "math-2d80ab6731d7",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "lessons/03-math/DEEP_DIVE.md",
+    "heading": "4. Численная точность",
+    "title": "Численная точность и устойчивость",
+    "check": "Почему сложение float не всегда ассоциативно?",
+    "answer": "Округление промежуточного результата зависит от порядка операций.",
+    "id": "math-2f64eb9645f1",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "lessons/03-math/CODE_GUIDE.md",
+    "heading": "[reference.py](reference.py) — математический эталон",
+    "title": "Эталонные Python-функции математики",
+    "check": "Зачем stable softmax вычитает max?",
+    "answer": "Чтобы предотвратить переполнение exp без изменения распределения.",
+    "id": "math-60d6a076fd11",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "lessons/03-math/START_HERE.md",
+    "heading": "5. Алгоритмы информатики",
+    "title": "Сложность алгоритмов и логика",
+    "check": "Как растёт работа линейного прохода при удвоении N?",
+    "answer": "Примерно вдвое.",
+    "id": "math-1ae30f672584",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "lessons/03-math/START_HERE.md",
+    "heading": "6. Практика Python",
+    "title": "Практика Python: от формулы к проверке",
+    "check": "Зачем проверить расчёт на маленьких вручную известных данных?",
+    "answer": "Чтобы поймать ошибку логики до сложных входов.",
+    "id": "math-afa30ea45742",
+    "module": "math",
+    "moduleTitle": "Математика с полного нуля"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "1. Как из текста получается программа",
+    "title": "Сборка C++: от .cpp к бинарнику",
+    "check": "Что делает linker?",
+    "answer": "Связывает объектные файлы и библиотеки, разрешая символы.",
+    "id": "cpp-598decd087d7",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "2. Объявление, присваивание, область видимости",
+    "title": "Переменная, тип и область видимости",
+    "check": "Когда исчезает обычная локальная переменная блока?",
+    "answer": "При завершении её времени жизни, обычно при выходе из блока.",
+    "id": "cpp-eeaa2d46b615",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "3. Операторы и управление",
+    "title": "Операторы и управление потоком",
+    "check": "Чем = отличается от ==?",
+    "answer": "Присваивание против сравнения.",
+    "id": "cpp-9ba266c542c0",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "4. Функции: аргументы и результат",
+    "title": "Функция, аргументы и результат",
+    "check": "Что означает return?",
+    "answer": "Возврат результата и выход из функции.",
+    "id": "cpp-6af09d73cc5f",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "5. Указатель, ссылка, адрес, индекс",
+    "title": "Указатель, ссылка, адрес, индекс",
+    "check": "Что хранит указатель?",
+    "answer": "Адрес объекта или специальное значение вроде nullptr.",
+    "id": "cpp-fc48f38b8df3",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "6. Массив, вектор, владение и RAII",
+    "title": "Массив, vector, владение и RAII",
+    "check": "Что освобождает ресурс у RAII-объекта?",
+    "answer": "Его деструктор при завершении времени жизни.",
+    "id": "cpp-7cb5d51ac97e",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "7. Шаблоны, преобразования, лямбды и библиотека",
+    "title": "Шаблоны, преобразования и лямбды",
+    "check": "Что делает template?",
+    "answer": "Позволяет описать код для разных типов или compile-time значений.",
+    "id": "cpp-1055bf989e53",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "11. Вывод и ошибки",
+    "title": "Вывод, ошибки и отладка",
+    "check": "Почему нужно проверять коды ошибок?",
+    "answer": "Иначе продолжишь работу с невалидным состоянием.",
+    "id": "cpp-13950599eac4",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/START_HERE.md",
+    "heading": "3. Функции и область жизни",
+    "title": "Lifetime: время жизни переменной и ссылки",
+    "check": "Можно ли хранить ссылку на уничтоженный локальный объект?",
+    "answer": "Нет, она становится висячей.",
+    "id": "cpp-8135692a263d",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/START_HERE.md",
+    "heading": "4. Как множество исполнителей делит задачу",
+    "title": "Работа нескольких исполнителей",
+    "check": "Почему требуется разделить диапазоны индексов?",
+    "answer": "Чтобы избежать пропусков и конфликта одновременных записей.",
+    "id": "cpp-c3f7f45c860a",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/START_HERE.md",
+    "heading": "5. Математика матрицы в памяти",
+    "title": "Матрица в линейной памяти",
+    "check": "Индекс строки 2, столбца 1 при 4 столбцах?",
+    "answer": "2×4+1=9.",
+    "id": "cpp-37076bc98e6c",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/CODE_GUIDE.md",
+    "heading": "[01_raii.cpp](01_raii.cpp)",
+    "title": "Практика RAII: C++ объект-владелец",
+    "check": "Зачем запретить копирование уникального владельца?",
+    "answer": "Две копии могли бы освободить один ресурс дважды.",
+    "id": "cpp-ca84a4cc42c0",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/CODE_GUIDE.md",
+    "heading": "[02_parallel.cpp](02_parallel.cpp)",
+    "title": "Практика параллельных CPU-потоков",
+    "check": "Для чего join?",
+    "answer": "Подождать завершения потока.",
+    "id": "cpp-65def2661d68",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/02-cpp/CODE_GUIDE.md",
+    "heading": "[03_layout.cpp](03_layout.cpp)",
+    "title": "Практика layout: AoS и SoA",
+    "check": "Когда SoA может быть удобнее?",
+    "answer": "Когда одинаковое поле многих объектов читается подряд.",
+    "id": "cpp-db1a1947940b",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "1. Два устройства — два разных места хранения",
+    "title": "Host и Device: где на самом деле память",
+    "check": "Почему нельзя разыменовать обычный CUDA-указатель на CPU?",
+    "answer": "Он указывает на память устройства; нужен поддерживаемый способ доступа или копирования.",
+    "id": "cuda-b6798df27ca4",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "2. Считаем объём памяти",
+    "title": "Размер GPU-буфера и cudaMalloc",
+    "check": "Сколько байт выделить под 10 int по 4 байта?",
+    "answer": "40.",
+    "id": "cuda-6cc1c0410ec2",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "3. Как выбрать исполнителя для каждого числа",
+    "title": "Блок, поток и глобальный индекс",
+    "check": "При B=4, blockIdx.x=2, threadIdx.x=1 какой i?",
+    "answer": "9.",
+    "id": "cuda-5cb3b6ea8761",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "4. Что означают тройные угловые скобки",
+    "title": "Синтаксис CUDA launch: четыре аргумента",
+    "check": "Что означает третий аргумент <<<grid,block,shared,stream>>>?",
+    "answer": "Размер динамической shared memory на блок в байтах.",
+    "id": "cuda-389efb3037a8",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "5. Почему CPU может продолжить работу, пока GPU ещё считает",
+    "title": "Асинхронность и проверка ошибок",
+    "check": "cudaGetLastError доказывает, что kernel завершился?",
+    "answer": "Нет; он проверяет ошибку запуска, ошибки выполнения требуют синхронизации.",
+    "id": "cuda-39566d9d0cbb",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "6. Полный пример для самостоятельного запуска",
+    "title": "Первый полный CUDA kernel: разбор каждой строки",
+    "check": "Когда можно читать результат D2H?",
+    "answer": "После успешного завершения копирования и зависимого kernel.",
+    "id": "cuda-4507a9f9a4e6",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/START_HERE.md",
+    "heading": "8. Практика с кодом",
+    "title": "Практика: изменяем размер первого ядра",
+    "check": "N=17, B=8. Сколько блоков?",
+    "answer": "3; лишние потоки защищает i<N.",
+    "id": "cuda-4d5df11ce1b0",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "8. CUDA: где исполняется код",
+    "title": "Квалификаторы CUDA и встроенные переменные",
+    "check": "Где выполняется функция __global__?",
+    "answer": "На GPU, запуск с host обычно задаёт конфигурацию сетки.",
+    "id": "cuda-3531217a76e5",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "9. CUDA Runtime, копирование и синхронизация",
+    "title": "Runtime API и синхронизация",
+    "check": "Чем cudaMalloc отличается от cudaMemcpy?",
+    "answer": "Выделяет память против передачи байтов.",
+    "id": "cuda-b27d877b1904",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "CPP_SYNTAX.md",
+    "heading": "10. Разбор общего include/lab.cuh",
+    "title": "Общая библиотека lab.cuh",
+    "check": "Зачем обобщённый Device<T>?",
+    "answer": "Сохранить размер типа и связать память с владельцем ресурса.",
+    "id": "cuda-f1d000d4f680",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/CODE_GUIDE.md",
+    "heading": "[01_index.cu](01_index.cu)",
+    "title": "Индексация одномерной сетки: 01_index.cu",
+    "check": "Когда нужны проверки границ?",
+    "answer": "Когда N не кратно размеру блока или вход не покрывает все потоки.",
+    "id": "cuda-0d9a78dabcb2",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/CODE_GUIDE.md",
+    "heading": "[02_vector.cu](02_vector.cu)",
+    "title": "Пишем векторное сложение 02_vector.cu",
+    "check": "Сколько результатов создаёт один поток простой реализации?",
+    "answer": "Один результат по своему индексу.",
+    "id": "cuda-d6fc8481bd14",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/CODE_GUIDE.md",
+    "heading": "[03_fusion.cu](03_fusion.cu)",
+    "title": "Fusion: две операции в одном kernel",
+    "check": "Почему fusion может ускорять?",
+    "answer": "Уменьшает промежуточный трафик и расходы запусков при сохранении зависимости.",
+    "id": "cuda-d7b81535e1af",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/04-cuda-runtime/DEEP_DIVE.md",
+    "heading": "4. Runtime, ошибки и отладка",
+    "title": "CUDA Runtime: ошибки и Compute Sanitizer",
+    "check": "Зачем проверять ошибки после синхронизации?",
+    "answer": "Ошибка выполнения могла проявиться асинхронно.",
+    "id": "cuda-d7dd9e82eb1f",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "1. Где GPU хранит значения",
+    "title": "Регистры, shared, L1, L2 и global memory",
+    "check": "Какая память общая для потоков блока?",
+    "answer": "Shared memory.",
+    "id": "memory-fd04c4a3943d",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "2. Задержка и пропускная способность",
+    "title": "Latency и bandwidth",
+    "check": "Можно ли выводить latency по одному значению GB/s?",
+    "answer": "Нет, нужна модель размера сообщений и отдельные измерения.",
+    "id": "memory-eb501cb3c337",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "3. Почему соседям лучше читать соседние ячейки",
+    "title": "Coalescing: соседние адреса",
+    "check": "Почему соседним потокам полезно читать соседние элементы?",
+    "answer": "Доступы могут объединиться в меньшее число транзакций.",
+    "id": "memory-41346a9375cb",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "4. Транспонирование и адреса",
+    "title": "Транспонирование и адреса",
+    "check": "Размер транспонированной матрицы 3×5?",
+    "answer": "5×3.",
+    "id": "memory-772f7500054a",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "5. Почему нужен барьер",
+    "title": "Барьер __syncthreads",
+    "check": "Могут ли только некоторые потоки блока дойти до барьера?",
+    "answer": "Нельзя, если другие участвующие потоки его обходят; возможны зависания или неопределённое поведение.",
+    "id": "memory-9554b2b13e24",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/START_HERE.md",
+    "heading": "6. Загрузка GPU",
+    "title": "Warp, SM и occupancy",
+    "check": "Высокая occupancy гарантирует максимальную скорость?",
+    "answer": "Нет; возможны другие узкие места.",
+    "id": "memory-ad70bd3ea4fa",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/DEEP_DIVE.md",
+    "heading": "2. Shared banks и transpose",
+    "title": "Shared banks и конфликты",
+    "check": "Почему padding иногда ускоряет transpose?",
+    "answer": "Меняет отображение адресов на банки и уменьшает конфликты.",
+    "id": "memory-5cb5ec5e382f",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/DEEP_DIVE.md",
+    "heading": "3. Occupancy и ресурсы",
+    "title": "Ограничения регистров и shared memory",
+    "check": "Что может уменьшить число активных блоков на SM?",
+    "answer": "Большое число регистров, shared memory и другие аппаратные лимиты.",
+    "id": "memory-e0e9620da66b",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/DEEP_DIVE.md",
+    "heading": "4. Диагностика",
+    "title": "Диагностика локальности",
+    "check": "Какие измерения нужны для памяти?",
+    "answer": "Время, полезный трафик и аппаратные счётчики DRAM/L2 при наличии.",
+    "id": "memory-a12fe27ef9d0",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/CODE_GUIDE.md",
+    "heading": "[04_transpose.cu](04_transpose.cu)",
+    "title": "Практика: tiled transpose",
+    "check": "К чему сравнивать транспонированную матрицу?",
+    "answer": "К независимому CPU-эталону для всех координат.",
+    "id": "memory-9a529bab0272",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/05-memory/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Расчёт адресов и банков",
+    "check": "Что изменяется при stride 33 вместо 32?",
+    "answer": "Шаг адреса между рядами, распределение по банкам.",
+    "id": "memory-d5e47b046b1b",
+    "module": "memory",
+    "moduleTitle": "Память и устройство GPU"
+  },
+  {
+    "source": "lessons/06-primitives/START_HERE.md",
+    "heading": "1. Reduction — свёртка",
+    "title": "Reduction: сумма массива",
+    "check": "Сколько парных раундов для 8 чисел?",
+    "answer": "3.",
+    "id": "primitives-990cb1107aec",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/START_HERE.md",
+    "heading": "2. Как это записывается для GPU",
+    "title": "Дерево редукции на GPU",
+    "check": "Для чего барьер между раундами?",
+    "answer": "Следующий раунд должен читать готовые частичные суммы.",
+    "id": "primitives-399525711d86",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/START_HERE.md",
+    "heading": "3. Зачем атомарные операции",
+    "title": "Atomic и race condition",
+    "check": "Что произойдёт при неатомарном read-modify-write двух потоков?",
+    "answer": "Обновление может потеряться; результат недетерминирован.",
+    "id": "primitives-58e156b217d4",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/START_HERE.md",
+    "heading": "4. Histogram — гистограмма",
+    "title": "Histogram: считаем категории",
+    "check": "Гистограмма [1,1,3] по bin 0..3?",
+    "answer": "[0,2,0,1].",
+    "id": "primitives-e2097b6e3c83",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/START_HERE.md",
+    "heading": "5. Scan — префиксная сумма",
+    "title": "Scan: префиксные суммы",
+    "check": "Inclusive scan [2,3,5]?",
+    "answer": "[2,5,10].",
+    "id": "primitives-58b7951f2869",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/DEEP_DIVE.md",
+    "heading": "3. Scan и compaction вручную",
+    "title": "Compaction: удаление неактивных элементов",
+    "check": "Как scan помогает compaction?",
+    "answer": "Префикс выбранных элементов задаёт их компактные позиции.",
+    "id": "primitives-275a3dcbd362",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/CODE_GUIDE.md",
+    "heading": "[05_reduce.cu](05_reduce.cu)",
+    "title": "Практика CUDA reduction",
+    "check": "Почему добавляют ноль на хвосте массива?",
+    "answer": "Ноль нейтрален для суммы и защищает от чтения за границей.",
+    "id": "primitives-19ade23e04c7",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/CODE_GUIDE.md",
+    "heading": "[06_histogram.cu](06_histogram.cu)",
+    "title": "Практика CUDA histogram",
+    "check": "Как локальная гистограмма может уменьшить атомики?",
+    "answer": "Собрать частоты в блоке, затем объединить их глобально.",
+    "id": "primitives-cce6be91cfae",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/CODE_GUIDE.md",
+    "heading": "[07_scan.cu](07_scan.cu)",
+    "title": "Практика CUDA scan",
+    "check": "Чем inclusive отличается от exclusive?",
+    "answer": "Inclusive включает текущий элемент, exclusive — только предыдущие.",
+    "id": "primitives-f2cfb96b36f1",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/06-primitives/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Математическая проверка scan и reduction",
+    "check": "Какой результат exclusive scan [1,2,3]?",
+    "answer": "[0,1,3].",
+    "id": "primitives-c48520919c4c",
+    "module": "primitives",
+    "moduleTitle": "Параллельные алгоритмы"
+  },
+  {
+    "source": "lessons/07-async/START_HERE.md",
+    "heading": "Разберём на бумаге",
+    "title": "Конвейер копий и вычислений",
+    "check": "Почему две очереди не гарантируют overlap?",
+    "answer": "Зависимости и аппаратные ресурсы могут мешать перекрытию.",
+    "id": "async-caaa9c08640d",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/START_HERE.md",
+    "heading": "Что такое lifetime",
+    "title": "Lifetime асинхронных буферов",
+    "check": "Когда можно освобождать буфер после launch?",
+    "answer": "После завершения всех GPU-команд, использующих его.",
+    "id": "async-f1e50f42890a",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/START_HERE.md",
+    "heading": "Как читать код",
+    "title": "Читаем stream и graph из кода",
+    "check": "Чем stream отличается от thread?",
+    "answer": "Stream — очередь операций, thread — исполнитель внутри kernel.",
+    "id": "async-827353d6fe81",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/DEEP_DIVE.md",
+    "heading": "2. Математика конвейера",
+    "title": "Математика конвейера",
+    "check": "2+5+2 ms для трёх последовательных партий?",
+    "answer": "27 ms без перекрытия.",
+    "id": "async-964640b04282",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/DEEP_DIVE.md",
+    "heading": "3. CUDA Graphs и lifetime",
+    "title": "CUDA Graph capture и replay",
+    "check": "Что уменьшает CUDA Graph?",
+    "answer": "Накладные расходы повторного запуска известной структуры операций.",
+    "id": "async-e0ad346dccc3",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/DEEP_DIVE.md",
+    "heading": "5. Production-диагностика",
+    "title": "Отладка зависимостей между очередями",
+    "check": "Как выразить зависимость разных stream?",
+    "answer": "Записать event в одной очереди и дождаться его в другой.",
+    "id": "async-1cae3b5cec69",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/CODE_GUIDE.md",
+    "heading": "[08_streams.cu](08_streams.cu)",
+    "title": "Практика streams и pinned memory",
+    "check": "Почему нельзя рано переиспользовать pinned host input?",
+    "answer": "Асинхронная копия может ещё читать старые байты.",
+    "id": "async-8d07df84a28c",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/CODE_GUIDE.md",
+    "heading": "[09_graph.cu](09_graph.cu)",
+    "title": "Практика CUDA Graph",
+    "check": "Можно ли произвольно уничтожить указатель зафиксированного graph?",
+    "answer": "Нет, память должна оставаться корректной для запуска.",
+    "id": "async-e952e46c1737",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/07-async/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Сравниваем идеальный и реальный конвейер",
+    "check": "Почему CPU wall-clock может больше CUDA event time?",
+    "answer": "Включает отправку команд, ожидания и синхронизацию.",
+    "id": "async-a4f25c0b8c32",
+    "module": "async",
+    "moduleTitle": "Асинхронная работа GPU"
+  },
+  {
+    "source": "lessons/08-profiling/START_HERE.md",
+    "heading": "Математика на простых числах",
+    "title": "Время, speedup и полезный bandwidth",
+    "check": "10→8 ms: экономия?",
+    "answer": "20%, ускорение 1.25×.",
+    "id": "profiling-962e7b782ab0",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/START_HERE.md",
+    "heading": "Термины",
+    "title": "Baseline, warmup и профилировщики",
+    "check": "Почему первый запуск измеряют отдельно?",
+    "answer": "Может включать JIT и загрузку ресурсов.",
+    "id": "profiling-5e63d824a083",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/START_HERE.md",
+    "heading": "Первый эксперимент",
+    "title": "Первый контролируемый эксперимент",
+    "check": "Почему изменяем одну переменную?",
+    "answer": "Чтобы связать результат с причиной.",
+    "id": "profiling-d4eaeec3b652",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/DEEP_DIVE.md",
+    "heading": "3. Практика Nsight",
+    "title": "Nsight Systems и Nsight Compute",
+    "check": "Какой инструмент показывает timeline?",
+    "answer": "Nsight Systems.",
+    "id": "profiling-8fef49d3176a",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/DEEP_DIVE.md",
+    "heading": "4. Разбор типичной истории",
+    "title": "От узкого места к гипотезе",
+    "check": "Как доказать memory-bound?",
+    "answer": "Сопоставить roofline, измеренный bandwidth и counters, а не только загрузку GPU.",
+    "id": "profiling-55d7c19d5e61",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/DEEP_DIVE.md",
+    "heading": "5. Отладка в production",
+    "title": "Профилирование production",
+    "check": "Почему не запускают тяжёлый профайлер на всём трафике?",
+    "answer": "Он добавляет overhead; нужна ограниченная воспроизводимая нагрузка.",
+    "id": "profiling-47f90a7ec30e",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/CODE_GUIDE.md",
+    "heading": "[roofline_demo.py](roofline_demo.py)",
+    "title": "Практика: roofline demo",
+    "check": "I=0.5 FLOP/B, BW=100 GB/s, потолок памяти?",
+    "answer": "50 GFLOP/s.",
+    "id": "profiling-9f09d3e4ffc1",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/08-profiling/CODE_GUIDE.md",
+    "heading": "[metrics_lab.py](metrics_lab.py) — качество и полезная пропускная способность",
+    "title": "Практика: latency и метрики качества",
+    "check": "Почему одного среднего latency мало?",
+    "answer": "Оно скрывает медленный хвост распределения.",
+    "id": "profiling-de8f8f68eda8",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "METRICS.md",
+    "heading": "2. Аппаратные CUDA метрики",
+    "title": "Аппаратные CUDA метрики",
+    "check": "Одинаковы ли полезные байты и реальные транзакции DRAM?",
+    "answer": "Нет, кэши, повторное чтение и выравнивание меняют трафик.",
+    "id": "profiling-1093511ecc1d",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "METRICS.md",
+    "heading": "6. Практика с графиками и реальными результатами",
+    "title": "Как построить честный график результатов",
+    "check": "Что нужно фиксировать на графике?",
+    "answer": "Версию, нагрузку, единицы, повторы и разброс.",
+    "id": "profiling-1984a9624cfb",
+    "module": "profiling",
+    "moduleTitle": "Профилирование и производительность"
+  },
+  {
+    "source": "lessons/09-linear-algebra/START_HERE.md",
+    "heading": "От двух списков до GEMM",
+    "title": "Из списков в GEMM",
+    "check": "Сколько выходных элементов в 2×3 на 3×4?",
+    "answer": "8.",
+    "id": "gemm-33f9d16d41b4",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/START_HERE.md",
+    "heading": "Почему простое ядро медленное",
+    "title": "Tiling и повторное использование",
+    "check": "Зачем загружать плитку A/B в shared?",
+    "answer": "Соседние вычислители повторно используют данные.",
+    "id": "gemm-ea4cc508c3fe",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/DEEP_DIVE.md",
+    "heading": "2. Математика reuse",
+    "title": "Математика reuse",
+    "check": "Что повышает арифметическую интенсивность?",
+    "answer": "Больше операций на каждый полученный байт.",
+    "id": "gemm-cf0ac6be83f0",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/DEEP_DIVE.md",
+    "heading": "3. Precision и Tensor Cores",
+    "title": "Tensor Cores и числовые форматы",
+    "check": "Доказывает ли FP16, что kernel использует Tensor Core?",
+    "answer": "Нет, нужен поддерживаемый путь и доказательство инструкции/профиля.",
+    "id": "gemm-47ea68ef5fe0",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/CODE_GUIDE.md",
+    "heading": "1. [10_gemm.cu](10_gemm.cu) — умножение матриц",
+    "title": "Реальный CUDA GEMM: naive, shared, cuBLAS",
+    "check": "Как проверить GEMM при некратных размерах?",
+    "answer": "Сравнить весь выход с эталоном и защитить хвосты.",
+    "id": "gemm-2876215008b8",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/CODE_GUIDE.md",
+    "heading": "2. [11_fp16.cu](11_fp16.cu) — смешанная точность",
+    "title": "FP16 входы и FP32 накопление",
+    "check": "Зачем накапливать в FP32?",
+    "answer": "Уменьшить накопление ошибок и риск переполнения.",
+    "id": "gemm-893ce70db040",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/CODE_GUIDE.md",
+    "heading": "3. [15_int8.cu](15_int8.cu) — квантование",
+    "title": "Практика INT8-квантования CUDA",
+    "check": "Является ли простой INT8 quantizer быстрым INT8 GEMM?",
+    "answer": "Нет, это только преобразование чисел.",
+    "id": "gemm-f59978c237d2",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "lessons/09-linear-algebra/CODE_GUIDE.md",
+    "heading": "4. [math_lab.py](math_lab.py)",
+    "title": "Расчёт FLOPS и памяти GEMM",
+    "check": "Как приблизительно получить FLOP для M=N=K=64?",
+    "answer": "2×64³=524288.",
+    "id": "gemm-e65d39bf26b8",
+    "module": "gemm",
+    "moduleTitle": "Линейная алгебра и Tensor Cores"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "1. Что отличает программу от обучаемой модели?",
+    "title": "Программа против обучаемой модели",
+    "check": "Чем архитектура отличается от весов?",
+    "answer": "Архитектура задаёт операции; веса — обучаемые числа.",
+    "id": "nn-9c782c2b4c22",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "2. Искусственный нейрон: всего несколько чисел",
+    "title": "Один искусственный нейрон",
+    "check": "Как вычислить z при x=[2,3], w=[0.5,-0.2], b=0.1?",
+    "answer": "0.5.",
+    "id": "nn-7666d0ae27df",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "3. Тензор: форма данных не менее важна, чем значение",
+    "title": "Тензоры, shape и оси",
+    "check": "Сколько элементов в [2,3,4]?",
+    "answer": "24.",
+    "id": "nn-3e28b4f61ac1",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "4. Первый прямой проход и ошибка регрессии",
+    "title": "Forward pass и MSE",
+    "check": "Для y=4, цель6, квадрат ошибки?",
+    "answer": "4; MSE для одного элемента равна 4.",
+    "id": "nn-371ba9f68a34",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "5. Классификация, logits, softmax и cross-entropy",
+    "title": "Logits, softmax и ошибка классификации",
+    "check": "Почему logits не вероятности?",
+    "answer": "Они не обязаны быть положительными или суммироваться к 1.",
+    "id": "nn-f7761689b59c",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "6. Производная: куда изменять вес",
+    "title": "Производная и направление шага",
+    "check": "Что значит отрицательная производная?",
+    "answer": "При малом увеличении параметра функция уменьшается.",
+    "id": "nn-abad35aa4def",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "7. Gradient descent, batch, SGD: как параметры обучаются",
+    "title": "SGD, mini-batch и градиентный спуск",
+    "check": "Что меняет learning rate?",
+    "answer": "Размер шага обновления параметра.",
+    "id": "nn-b01538833f3e",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "8. Слои и MLP: почему один нейрон не решает XOR",
+    "title": "MLP и проблема XOR",
+    "check": "Почему одного линейного нейрона недостаточно для XOR?",
+    "answer": "Два класса не разделяются одной прямой.",
+    "id": "nn-132faa4ecc32",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "9. Backpropagation: обратный проход по цепочке",
+    "title": "Backpropagation руками",
+    "check": "Как применяется цепное правило?",
+    "answer": "Производные вдоль цепочки перемножаются и суммируются по путям.",
+    "id": "nn-bb93db98ade2",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "10. Реальная маленькая тренировка и как не обмануть себя",
+    "title": "Первая тренировка и проверка результата",
+    "check": "Почему нельзя оценивать только train loss?",
+    "answer": "Модель может запомнить тренировочные данные.",
+    "id": "nn-6e043e940d01",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "11. Последовательности: токены, словарь и токенизатор",
+    "title": "Токены и BPE",
+    "check": "Всегда ли токен совпадает со словом?",
+    "answer": "Нет; токен может быть частью слова или знаком.",
+    "id": "nn-e383f6ec3c13",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "12. Embedding: как номер становится вектором",
+    "title": "Embedding: номер превращается в вектор",
+    "check": "Что возвращает lookup по ID?",
+    "answer": "Строку обучаемой таблицы векторов.",
+    "id": "nn-6106ae84188c",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "13. RNN и LSTM: как модели обрабатывали последовательность до Transformer",
+    "title": "RNN и LSTM",
+    "check": "Зачем LSTM использует gates?",
+    "answer": "Регулировать запись, забывание и выдачу состояния.",
+    "id": "nn-b929372164f5",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "14. Attention: как токен смотрит на связанные токены",
+    "title": "Attention на маленьких числах",
+    "check": "Зачем softmax по оценкам QK?",
+    "answer": "Преобразовать оценки в нормированные веса.",
+    "id": "nn-0ff025a0e549",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "15. Из чего собран Transformer decoder",
+    "title": "Собираем Transformer decoder",
+    "check": "Зачем causal mask?",
+    "answer": "Не позволять позиции видеть будущие токены.",
+    "id": "nn-55ca96d50163",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "16. Языковая модель обучается на следующем токене",
+    "title": "Обучение следующему токену",
+    "check": "Каков target для входа [a,b,c]?",
+    "answer": "Следующий сдвинутый ряд [b,c,d] если d доступен.",
+    "id": "nn-a4ae67e9203b",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "17. Генерация, prefill/decode, KV cache и выбор токена",
+    "title": "Генерация и KV-cache",
+    "check": "Что кеширует KV-cache?",
+    "answer": "Ключи и значения прежних токенов для слоёв attention.",
+    "id": "nn-3875f5f3063e",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "18. Другие методы обучения и архитектуры: что не следует смешивать",
+    "title": "Различные задачи обучения",
+    "check": "Чем supervised обучение отличается от distillation?",
+    "answer": "В supervised цели из разметки, в distillation часть целей задаёт учитель.",
+    "id": "nn-151229b478a0",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "19. От понятных формул к высокопроизводительной GPU системе",
+    "title": "Переход от формул к высокопроизводительной системе",
+    "check": "Зачем сначала нужен простой CPU reference?",
+    "answer": "Сравнивать корректность ускоренного варианта.",
+    "id": "nn-304adc1f3a7d",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "NEURAL_NETWORKS_FROM_ZERO.md",
+    "heading": "20. Контрольная работа — от простого к сложному",
+    "title": "Контрольная без PyTorch",
+    "check": "Какие части необходимо объяснить до GPU-оптимизации?",
+    "answer": "Веса, forward, loss, gradient, update, оценку и правильность.",
+    "id": "nn-1633aa5acb3a",
+    "module": "nn",
+    "moduleTitle": "Создание нейросети с нуля"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "01. Три семейства Transformer",
+    "title": "Три семейства Transformer",
+    "check": "при входе 6 и выходе 2 сколько cross-пар?",
+    "answer": "2×6=12.",
+    "id": "architectures-46d4fa05ec28",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "02. Cross-attention: откуда приходят Q, K и V",
+    "title": "Cross-attention: откуда приходят Q, K и V",
+    "check": "Q [2,8], K [5,8], V [5,6]. Каковы формы оценок и результата?",
+    "answer": "[2,5] и [2,6].",
+    "id": "architectures-ce9f21b7aa18",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "03. MHA: обычное многоголовое внимание и точный KV-бюджет",
+    "title": "MHA: обычное многоголовое внимание и точный KV-бюджет",
+    "check": "при B=2, прочих равных, сколько KV?",
+    "answer": "4 GiB. Функция kv_bytes позволяет отдельно задать dk,dv.",
+    "id": "architectures-f3047263916d",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "04. MQA и GQA: все ли query-головы требуют уникальные K/V?",
+    "title": "MQA и GQA: все ли query-головы требуют уникальные K/V?",
+    "check": "Hq=24,Hkv=6. Какую KV-голову использует h=13?",
+    "answer": "g=4, floor(13/4)=3.",
+    "id": "architectures-1cd4309765c8",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "05. MLA: совместная латентная компрессия K/V",
+    "title": "MLA: совместная латентная компрессия K/V",
+    "check": "удвоим T до 8192 при таком же L,dc,dr.",
+    "answer": "288 MiB, без прочей памяти.",
+    "id": "architectures-0e0af2b9657a",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "06. RoPE: поворот делает важной разницу позиций",
+    "title": "RoPE: поворот делает важной разницу позиций",
+    "check": "R(π/2)(2,0)=?",
+    "answer": "(0,2), норма 2.",
+    "id": "architectures-7de31494a24b",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "07. ALiBi и длинный контекст",
+    "title": "ALiBi и длинный контекст",
+    "check": "i=5,j=1,m=.25, raw score=2. Каков score'?",
+    "answer": "2−.25×4=1.",
+    "id": "architectures-7c8003b4dc5e",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "08. Gated MLP и SwiGLU",
+    "title": "Gated MLP и SwiGLU",
+    "check": "D=1024,F=4096, три матрицы без bias, сколько параметров?",
+    "answer": "3×1024×4096=12,582,912.",
+    "id": "architectures-22abcc4bf925",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "09. MoE: количество экспертов не равно вычислениям на токен",
+    "title": "MoE: количество экспертов не равно вычислениям на токен",
+    "check": "E=16, k=2, 50 млн на эксперта, общих 100 млн. Total и nominal active?",
+    "answer": "900 млн и 200 млн.",
+    "id": "architectures-12eebb69a413",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "10. Router top-k: как выбрать и объединить выходы",
+    "title": "Router top-k: как выбрать и объединить выходы",
+    "check": "z=[1,1,0], k=1, при нашей сортировке кого выбираем?",
+    "answer": "0 (при равных score — меньший индекс).",
+    "id": "architectures-b1eb520a99d2",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "11. Баланс экспертов и обмен между GPU",
+    "title": "Баланс экспертов и обмен между GPU",
+    "check": "при E=4, f_i=P_i=.25 для каждого, чему равен unweighted L_balance?",
+    "answer": "4×4×.25²=1.",
+    "id": "architectures-9d7a4e85a7ae",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "12. SSM: память в конечном состоянии",
+    "title": "SSM: память в конечном состоянии",
+    "check": "hprev=3,A=.25,B=2,x=4. h=?",
+    "answer": ".25×3+2×4=8.75.",
+    "id": "architectures-f36afe75a2bf",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "13. Mamba и Mamba-2: выборочное запоминание и параллельный scan",
+    "title": "Mamba и Mamba-2: выборочное запоминание и параллельный scan",
+    "check": "компонуем сначала (.5,2), затем (.2,3). Какова новая пара?",
+    "answer": "(.1,3.4).",
+    "id": "architectures-c8424c338a3a",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "14. Hybrid: почему SSM и attention могут жить в одном LLM",
+    "title": "Hybrid: почему SSM и attention могут жить в одном LLM",
+    "check": "T вырос в 2 раза. Какая из двух частей нашего cache удвоилась?",
+    "answer": "attention KV, но не фиксированная SSM state.",
+    "id": "architectures-1eeaf1524923",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "15. MTP: обучение нескольким будущим токенам",
+    "title": "MTP: обучение нескольким будущим токенам",
+    "check": "ids=[1,4,0], K=2: цели позиции t=1?",
+    "answer": "[0,None]. Токен через один отсутствует.",
+    "id": "architectures-6aea5ba11f8a",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "LLM_ARCHITECTURES.md",
+    "heading": "16. FlashAttention, скрытые затраты и правильный выбор",
+    "title": "FlashAttention, скрытые затраты и правильный выбор",
+    "check": "FlashAttention уменьшает число K/V голов?",
+    "answer": "нет, это отдельное архитектурное решение; FlashAttention оптимизирует способ вычислять внимание и память промежуточных результатов.",
+    "id": "architectures-bd8c18700466",
+    "module": "architectures",
+    "moduleTitle": "Архитектуры языковых моделей нового поколения"
+  },
+  {
+    "source": "lessons/10-transformers/DEEP_DIVE.md",
+    "heading": "2. Числа руками",
+    "title": "Численный пример attention и softmax",
+    "check": "Почему делим QK на sqrt(d)?",
+    "answer": "Масштабируем оценки, чтобы они не росли с размерностью.",
+    "id": "llmcode-cf2f98b40d58",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/DEEP_DIVE.md",
+    "heading": "3. Prefill, decode и KV память",
+    "title": "Расчёт KV памяти",
+    "check": "Что увеличивает KV-cache?",
+    "answer": "Слои, число KV-голов, длина контекста, активные последовательности, размер типа.",
+    "id": "llmcode-621df7ec76bd",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/CODE_GUIDE.md",
+    "heading": "1. [12_softmax.cu](12_softmax.cu)",
+    "title": "CUDA stable softmax",
+    "check": "Что вычитают из каждого логита перед exp?",
+    "answer": "Максимум строки.",
+    "id": "llmcode-38322316c3c2",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/CODE_GUIDE.md",
+    "heading": "2. [13_rmsnorm.cu](13_rmsnorm.cu)",
+    "title": "CUDA RMSNorm",
+    "check": "RMSNorm вычитает среднее как LayerNorm?",
+    "answer": "Нет, делит с учётом RMS и использует обучаемое масштабирование.",
+    "id": "llmcode-190d8ca3c9d6",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/CODE_GUIDE.md",
+    "heading": "3. [14_online_attention.cu](14_online_attention.cu)",
+    "title": "CUDA online attention",
+    "check": "Почему online softmax поддерживает running max и sum?",
+    "answer": "Чтобы обновлять нормализацию блоками без хранения полной матрицы оценок.",
+    "id": "llmcode-0a7f8d82131c",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/CODE_GUIDE.md",
+    "heading": "4. [paged_cache.py](paged_cache.py)",
+    "title": "Paged cache: Python allocator",
+    "check": "Зачем деление KV на страницы?",
+    "answer": "Уменьшить потери памяти при разной длине последовательностей.",
+    "id": "llmcode-d187e9724ad2",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/10-transformers/CODE_GUIDE.md",
+    "heading": "[llm_algorithms.py](llm_algorithms.py) — токенизация и выбор следующего токена",
+    "title": "LLM алгоритмы: токенизация и sampling",
+    "check": "Чем greedy sampling отличается от temperature?",
+    "answer": "Greedy берёт argmax, температура меняет распределение для вероятностного выбора.",
+    "id": "llmcode-921b5e622f2b",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "LLM_ENGINEERING.md",
+    "heading": "5. Генерация, декодирование и качество",
+    "title": "Sampling и оценка генерации",
+    "check": "Что делает top-p?",
+    "answer": "Ограничивает выбор множеством токенов до заданной суммарной вероятности.",
+    "id": "llmcode-a9a45f0415b0",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "LLM_ENGINEERING.md",
+    "heading": "7. Retrieval, RAG, embedding и инструменты (дополнительный прикладной трек)",
+    "title": "RAG, retrieval и embedding-кэш",
+    "check": "Почему RAG не обучает веса модели сам по себе?",
+    "answer": "Он извлекает контекст и передаёт его в запрос.",
+    "id": "llmcode-4272b85b0e4d",
+    "module": "llmcode",
+    "moduleTitle": "Transformer: реальные CUDA и Python операции"
+  },
+  {
+    "source": "lessons/11-pytorch/START_HERE.md",
+    "heading": "Что изменяет веса при обучении",
+    "title": "От ошибки к обновлению веса",
+    "check": "Что выполняет backward?",
+    "answer": "Вычисляет градиенты; не обновляет сами веса.",
+    "id": "training-8988aec3c639",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/START_HERE.md",
+    "heading": "Не путай слова",
+    "title": "Batch, epoch, step, checkpoint",
+    "check": "Что такое optimizer step?",
+    "answer": "Одно обновление параметров, иногда после нескольких микробатчей.",
+    "id": "training-e23195f5a4e8",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "2. Математика полного цикла",
+    "title": "Loss и производная cross entropy",
+    "check": "Какова производная CE по логиту i?",
+    "answer": "p_i минус индикатор правильного класса.",
+    "id": "training-a5189d1323e9",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "3. Оптимизаторы, подробно",
+    "title": "SGD, Momentum, Adam и AdamW",
+    "check": "Чем AdamW отличается от Adam с L2?",
+    "answer": "Weight decay отделён от адаптивного градиентного обновления.",
+    "id": "training-816cf785df5d",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "4. Learning rate, batch и устойчивость",
+    "title": "Learning rate и gradient accumulation",
+    "check": "Если 4×8×16 последовательностей на шаг, какой global batch?",
+    "answer": "512.",
+    "id": "training-0506eeb272e1",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "5. От данных до результата",
+    "title": "Подготовка данных и воспроизводимость",
+    "check": "Почему разделяют train/val/test до обучения?",
+    "answer": "Чтобы измерять обобщение и предотвращать утечки.",
+    "id": "training-5745091b1509",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "6. Память и mixed precision",
+    "title": "Mixed precision и память оптимизатора",
+    "check": "Что обычно хранит AdamW кроме весов?",
+    "answer": "Первый и второй моменты, градиенты и возможная master copy.",
+    "id": "training-ec2b0f8c304c",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "7. Что именно обучают в современных LLM",
+    "title": "Pretraining, SFT, LoRA, QLoRA и DPO",
+    "check": "Что учится в QLoRA?",
+    "answer": "Адаптеры поверх замороженной квантованной базы.",
+    "id": "training-5b996d6f2306",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "TRAINING.md",
+    "heading": "8. Реальный учебный запуск",
+    "title": "Настраиваем и запускаем тренировку",
+    "check": "Почему сравнение требует одинакового validation набора?",
+    "answer": "Иначе различие loss может зависеть от данных, а не настройки.",
+    "id": "training-9bef1f7aae00",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "1. [operator.cpp](operator.cpp) — регистрация CPU-оператора",
+    "title": "PyTorch custom operator: регистрация CPU",
+    "check": "Зачем schema операции?",
+    "answer": "Описывает интерфейс и типы для диспетчера.",
+    "id": "training-ca4f128a082f",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "2. [operator_cuda.cu](operator_cuda.cu) — реализация GPU",
+    "title": "PyTorch custom operator: CUDA реализация",
+    "check": "Почему важно device и текущий stream?",
+    "answer": "Работа должна идти на правильной карте и в правильной очереди.",
+    "id": "training-9d44e354ef2b",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "3. [custom_op.py](custom_op.py) — сборка, fake, autograd",
+    "title": "Компиляция custom op и autograd",
+    "check": "Достаточно ли forward для обучения?",
+    "answer": "Нет, нужна корректная производная или поддерживаемая обёртка autograd.",
+    "id": "training-2fea90dd93e7",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "4. [attention.py](attention.py) — штатный SDPA",
+    "title": "PyTorch SDPA",
+    "check": "Что означает scaled dot-product attention?",
+    "answer": "Скалярные оценки, масштабирование, softmax и взвешенная сумма.",
+    "id": "training-6eb7dd4d5bf1",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "5. [tiny_train.py](tiny_train.py) — минимальное обучение Transformer",
+    "title": "Запускаем tiny Transformer training",
+    "check": "Это готовая полезная LLM?",
+    "answer": "Нет, компактная синтетическая модель для обучения.",
+    "id": "training-10ecf853c9fa",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/11-pytorch/CODE_GUIDE.md",
+    "heading": "Дополнительные практикумы: optimizer_lab.py и training_lab.py",
+    "title": "Практика различных оптимизаторов",
+    "check": "Каким должен быть SGD на простом квадрате ошибки при стабильном LR?",
+    "answer": "Двигаться к известному минимуму; сравни со значением эталона.",
+    "id": "training-0179ce428a85",
+    "module": "training",
+    "moduleTitle": "PyTorch, обучение и оптимизаторы"
+  },
+  {
+    "source": "lessons/12-triton/START_HERE.md",
+    "heading": "Маленький пример индексов",
+    "title": "Triton program_id, arange и mask",
+    "check": "N=10, BLOCK=4, какие активные индексы последней программы?",
+    "answer": "8 и 9, индексы 10/11 маскированы.",
+    "id": "triton-2e4889ff034d",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/START_HERE.md",
+    "heading": "Термины перед кодом",
+    "title": "JIT, constexpr, autotune",
+    "check": "Почему первый запуск JIT измеряют отдельно?",
+    "answer": "Компиляция добавляет время, не равное прогретому kernel runtime.",
+    "id": "triton-e93fdd5cceae",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/DEEP_DIVE.md",
+    "heading": "3. GEMM tiling в Triton",
+    "title": "Triton GEMM tiling",
+    "check": "Какая внутренняя ось перебирается при матричном умножении?",
+    "answer": "K.",
+    "id": "triton-6f6e57f79bf3",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/DEEP_DIVE.md",
+    "heading": "5. Когда не следует писать свой kernel",
+    "title": "Когда библиотечный kernel лучше самописного",
+    "check": "Что нужно доказать перед заменой cuBLAS?",
+    "answer": "Точность, ускорение на целевых формах и ресурсах без регрессий.",
+    "id": "triton-ed5a6d28ad60",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/CODE_GUIDE.md",
+    "heading": "[kernels.py](kernels.py)",
+    "title": "Triton vector и fused kernels",
+    "check": "Зачем параметр other при masked load?",
+    "answer": "Задаёт значение для неактивных индексов.",
+    "id": "triton-6f0da9086bdf",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/CODE_GUIDE.md",
+    "heading": "[matmul.py](matmul.py)",
+    "title": "Triton matmul",
+    "check": "Как избежать неверного чтения последнего K-тайла?",
+    "answer": "Маской входных элементов.",
+    "id": "triton-677b8d03363f",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "lessons/12-triton/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Практика Triton: проверка хвостов",
+    "check": "Какие размеры тестировать кроме кратных блока?",
+    "answer": "N меньше блока, некратный N, граничные формы.",
+    "id": "triton-b511ca00a3da",
+    "module": "triton",
+    "moduleTitle": "Triton и компиляторы GPU"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "1. Как число хранится в компьютере",
+    "title": "FP32, TF32, BF16, FP16, FP8",
+    "check": "Одинаковы ли диапазон и точность FP16/BF16?",
+    "answer": "Нет, число бит экспоненты и мантиссы отличается.",
+    "id": "quant-35bb194ba2cd",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "2. Целочисленное квантование — вычисли руками",
+    "title": "INT8/INT4, scale и zero point",
+    "check": "Зачем нужен scale?",
+    "answer": "Восстановить приблизительный числовой масштаб кода.",
+    "id": "quant-b8b98cffad2f",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "3. FP4, MXFP4 и NVFP4 — в чём настоящая разница",
+    "title": "FP4, NVFP4, MXFP4 и блоки масштабов",
+    "check": "Одинаковы ли NVFP4 и MXFP4?",
+    "answer": "Нет, локальные масштабы и размеры блоков различаются.",
+    "id": "quant-a9f8a9ac3164",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "4. Алгоритмы квантования: что именно делает каждый",
+    "title": "PTQ, GPTQ, AWQ, QAT и NF4",
+    "check": "Когда применяется PTQ?",
+    "answer": "После обучения базовой модели.",
+    "id": "quant-a0e06c251ad8",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "5. Практика с нуля на компьютере",
+    "title": "Практика quantization reference",
+    "check": "Чем сравниваем восстановленные числа с исходными?",
+    "answer": "RMSE и абсолютной ошибкой, затем качество модели отдельно.",
+    "id": "quant-a1491fbe0a9f",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "QUANTIZATION.md",
+    "heading": "6. Современный инференс шире квантования",
+    "title": "Инференс: не только веса в 4-bit",
+    "check": "Почему меньше весов не гарантирует меньше latency?",
+    "answer": "Путь ядра, KV, память, batch и overhead определяют скорость.",
+    "id": "quant-ea4118a1b045",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "lessons/09-linear-algebra/CODE_GUIDE.md",
+    "heading": "Дополнительная лабораторная: quantization_lab.py",
+    "title": "Python FP4: упаковка двух полубайтов",
+    "check": "Сколько байт нужно для 5 FP4 кодов без шкал?",
+    "answer": "3, последний байт частично заполнен.",
+    "id": "quant-9a4de9e98bb9",
+    "module": "quant",
+    "moduleTitle": "Квантизация и числовые форматы"
+  },
+  {
+    "source": "lessons/13-distributed/START_HERE.md",
+    "heading": "Пример на двух GPU",
+    "title": "Rank, world size и collectives",
+    "check": "All-reduce SUM [1,2] и [3,4] на обеих GPU?",
+    "answer": "[4,6].",
+    "id": "dist-5573568feca9",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/13-distributed/START_HERE.md",
+    "heading": "Математика",
+    "title": "Глобальный batch и скорость обмена",
+    "check": "4×2×8 последовательностей на update?",
+    "answer": "64.",
+    "id": "dist-5631635f86af",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/13-distributed/DEEP_DIVE.md",
+    "heading": "3. Parallelism",
+    "title": "Data, tensor и pipeline parallelism",
+    "check": "Чем TP отличается от DP?",
+    "answer": "TP делит операции/тензоры, DP реплицирует модель на разные входы.",
+    "id": "dist-0cc76204cb69",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/13-distributed/DEEP_DIVE.md",
+    "heading": "4. Память и обучение",
+    "title": "ZeRO, FSDP и память обучения",
+    "check": "Почему шардирование уменьшает потребление памяти на rank?",
+    "answer": "Часть состояния хранится у других участников.",
+    "id": "dist-49f40be8cb50",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/13-distributed/CODE_GUIDE.md",
+    "heading": "[collectives.py](collectives.py)",
+    "title": "Практика collectives",
+    "check": "Почему ranks должны выполнять collectives в согласованном порядке?",
+    "answer": "Иначе участники могут ждать несовместимой операции.",
+    "id": "dist-6bec2101a6da",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/13-distributed/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Распределённая математика и scaling",
+    "check": "Две GPU дают 1.5× ускорения. Efficiency?",
+    "answer": "75%.",
+    "id": "dist-f086de0cdd18",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "4. Несколько GPU: разбиение и обмен",
+    "title": "PCIe, NVLink и реальная топология",
+    "check": "Можно ли обещать P2P по названию видеокарты?",
+    "answer": "Нет, нужны topology, runtime проверка и benchmark.",
+    "id": "dist-0d9450ed3435",
+    "module": "dist",
+    "moduleTitle": "Несколько GPU и распределённые вычисления"
+  },
+  {
+    "source": "lessons/14-serving/START_HERE.md",
+    "heading": "Цифры на примере",
+    "title": "TTFT, TPOT, latency и очередь",
+    "check": "От t=0 до первого токена t=0.5s, TTFT?",
+    "answer": "0.5s включая ожидание.",
+    "id": "serving-951bf99b499a",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/DEEP_DIVE.md",
+    "heading": "1. Сервис, а не только kernel",
+    "title": "Сервис, а не kernel",
+    "check": "Почему быстрый kernel не гарантирует низкий p95?",
+    "answer": "Очереди, планировщик, сеть и другие операции могут доминировать.",
+    "id": "serving-317b783b591f",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/DEEP_DIVE.md",
+    "heading": "3. Memory budget и scheduling",
+    "title": "Memory budget и admission control",
+    "check": "Почему нельзя активировать неограниченное число запросов?",
+    "answer": "KV-cache и временные буферы занимают ограниченную VRAM.",
+    "id": "serving-03613a2f96ee",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/DEEP_DIVE.md",
+    "heading": "5. Production architecture и интервью",
+    "title": "Production architecture: балансировка и мониторинг",
+    "check": "Что такое readiness?",
+    "answer": "Сигнал, что экземпляр готов обслуживать запросы.",
+    "id": "serving-05728c49e46b",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/CODE_GUIDE.md",
+    "heading": "[scheduler.py](scheduler.py) — учебный планировщик",
+    "title": "Практика: scheduler и модель очереди",
+    "check": "Чем очередной запрос отличается от active?",
+    "answer": "Первый ожидает, второй уже потребляет ресурсы вычисления.",
+    "id": "serving-fad69628da03",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/CODE_GUIDE.md",
+    "heading": "[benchmark.py](benchmark.py) — реальные HTTP-метрики",
+    "title": "Реальная HTTP нагрузка и SSE benchmark",
+    "check": "Почему символы ответа не считаются токенами?",
+    "answer": "Токенизация переменная; нужны реальные token counts.",
+    "id": "serving-fc6956d75007",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/CODE_GUIDE.md",
+    "heading": "[math_lab.py](math_lab.py)",
+    "title": "Расчёт throughput, p95 и очереди",
+    "check": "100 запросов за 8 секунд, req/s?",
+    "answer": "12.5.",
+    "id": "serving-038d17ea70f9",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "lessons/14-serving/CODE_GUIDE.md",
+    "heading": "[cluster_lab.py](cluster_lab.py) — балансировка неоднородных исполнителей",
+    "title": "Балансировка неодинаковых GPU",
+    "check": "Почему least requests не всегда лучший выбор?",
+    "answer": "Длина и стоимость запросов различаются.",
+    "id": "serving-bcb5cf17fcb0",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "METRICS.md",
+    "heading": "4. Инференс и кластеры",
+    "title": "Метрики инференса и кластера",
+    "check": "Что сравнивают при одинаковом throughput?",
+    "answer": "Tail latency, ошибки, VRAM, качество, число активных запросов.",
+    "id": "serving-e5ed53bce805",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "METRICS.md",
+    "heading": "5. RAG и инструменты",
+    "title": "RAG и метрики retrieval",
+    "check": "Почему retrieval quality важна для конечного ответа?",
+    "answer": "Модель может получить нерелевантный или неполный контекст.",
+    "id": "serving-e3982236a31c",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "LLM_ENGINEERING.md",
+    "heading": "8. Кластер и эксплуатация новой модели",
+    "title": "Эксплуатация новой модели",
+    "check": "Как проходит canary rollout?",
+    "answer": "Небольшая доля нагрузки на новую версию с измерением и возможностью отката.",
+    "id": "serving-63db0a7d2120",
+    "module": "serving",
+    "moduleTitle": "Серверный инференс, очереди и кластеры"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "01. PagedAttention: как выдать модели память без огромных пустых буферов",
+    "title": "PagedAttention: как выдать модели память без огромных пустых буферов",
+    "check": "При размере блока 16 и последовательности из 35 токенов сколько блоков выделяется и сколько слотов остаётся незаполненными?",
+    "answer": "3 блока, 48 слотов, из них 13 незаполненных.",
+    "id": "frontier-6bd16b135e4e",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "02. FlashAttention 1–4: зачем объединять матричные операции и softmax",
+    "title": "FlashAttention 1–4: зачем объединять матричные операции и softmax",
+    "check": "FlashAttention уменьшает число FLOP полного attention с O(T²) до O(T)?",
+    "answer": "Нет. Точный полный attention остаётся квадратичным по длине; tiling и online softmax уменьшают промежуточную память и лишние переносы.",
+    "id": "frontier-772612c7b3db",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "03. Continuous batching: не заставлять короткие запросы ждать длинных",
+    "title": "Continuous batching: не заставлять короткие запросы ждать длинных",
+    "check": "Почему непрерывное пакетирование не означает, что все запросы в очереди одновременно занимают GPU?",
+    "answer": "Планировщик выбирает активные последовательности по слотам, токенному бюджету и памяти; оставшиеся ждут допуска.",
+    "id": "frontier-57bdc58536ca",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "04. Chunked prefill: разделяем длинный вход на части",
+    "title": "Chunked prefill: разделяем длинный вход на части",
+    "check": "Как меняется принципиальная работа scheduler при снижении токенного бюджета, если decode остаются приоритетными?",
+    "answer": "На длинный prefill остаются меньшие порции; возрастает шанс хорошо продолжать decode, но может ухудшиться TTFT длинного запроса и добавиться overhead.",
+    "id": "frontier-2e8e8b2be7e3",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "05. Speculative decoding: быстрые гипотезы и строгая проверка вероятностей",
+    "title": "Speculative decoding: быстрые гипотезы и строгая проверка вероятностей",
+    "check": "Является ли высокий acceptance rate достаточным доказательством ускорения и сохранения качества?",
+    "answer": "Нет. Нужны стоимость draft/verification, скорость реального сервиса и отдельная проверка sampler/распределения или greedy-эквивалентности.",
+    "id": "frontier-e859c31b8d3c",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "06. EAGLE, EAGLE-2, EAGLE-3: черновик использует признаки главной модели",
+    "title": "EAGLE, EAGLE-2, EAGLE-3: черновик использует признаки главной модели",
+    "check": "Почему чужой EAGLE-3 draft нельзя автоматически подключить к любому похожему target?",
+    "answer": "Он зависит от представления скрытых признаков, архитектуры, словаря и обучения под конкретную модель; совместимость должна быть подтверждена автором и тестами.",
+    "id": "frontier-61c2672b6210",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "07. DFlash (2026): черновик предлагает блок токенов параллельно",
+    "title": "DFlash (2026): черновик предлагает блок токенов параллельно",
+    "check": "Если DFlash быстро предложил восемь токенов, почему нельзя немедленно отправить их пользователю?",
+    "answer": "Это ещё гипотезы; проверка target должна подтвердить допустимый префикс и при необходимости исправить первый отказ.",
+    "id": "frontier-d9304088635b",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "08. MTP: Multi-Token Prediction и встроенные предсказатели",
+    "title": "MTP: Multi-Token Prediction и встроенные предсказатели",
+    "check": "Обязана ли модель, которая обучалась с MTP, ускоряться в вашем inference backend?",
+    "answer": "Нет. Движок должен поддерживать соответствующий модуль, а checkpoint включать веса; ускорение и точность проверяются на целевых запросах.",
+    "id": "frontier-6f087e1f0327",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "09. Prefix cache и RadixAttention: повторно используем одинаковое начало",
+    "title": "Prefix cache и RadixAttention: повторно используем одинаковое начало",
+    "check": "Почему нельзя повторно использовать KV только по идентичному тексту, если LoRA adapter изменился?",
+    "answer": "Скрытые состояния зависят от весов/adapter и прочей конфигурации модели; одинаковые token ids при разных вычислениях не дают тот же KV.",
+    "id": "frontier-6a2eca7aebea",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "10. Eviction, recomputation и offload KV: когда памяти не хватает",
+    "title": "Eviction, recomputation и offload KV: когда памяти не хватает",
+    "check": "Что правильнее — всегда переносить вытесненный KV в RAM или всегда пересчитывать его?",
+    "answer": "Универсального ответа нет. Сравнивают стоимость пересчёта с переносом, ожиданиями и вероятностью повторного использования, учитывая корректность владения блоком.",
+    "id": "frontier-74be024a5360",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "11. Квантование KV: уменьшаем контекстный кэш отдельно от весов",
+    "title": "Квантование KV: уменьшаем контекстный кэш отдельно от весов",
+    "check": "Если веса модели уже Q4, означает ли это, что KV хранится в четырёх битах?",
+    "answer": "Нет. Хранение весов и KV — независимые форматы. Нужно явно проверить dtype KV-cache и выбранный backend attention.",
+    "id": "frontier-1567c12b0497",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "12. Disaggregated prefill/decode: отдельные группы GPU для разных этапов",
+    "title": "Disaggregated prefill/decode: отдельные группы GPU для разных этапов",
+    "check": "Если разделение prefill и decode улучшило p99 задержки между токенами, обязано ли число запросов в секунду вырасти?",
+    "answer": "Нет. Передача KV и неравномерная загрузка могут стоить дороже; оцениваем goodput при заданном SLO и затратах GPU.",
+    "id": "frontier-7c34f50213fe",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "13. torch.compile и CUDA Graphs: уменьшаем Python overhead и запуски ядер",
+    "title": "torch.compile и CUDA Graphs: уменьшаем Python overhead и запуски ядер",
+    "check": "Почему CUDA Graphs иногда замедляют короткий тест или увеличивают VRAM?",
+    "answer": "Capture/warm-up имеют начальную стоимость, могут требовать устойчивых буферов и padding; нужное число повторов и память измеряются отдельно.",
+    "id": "frontier-4bd188cc752e",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "14. Expert parallelism: распределяем экспертов MoE, а не целые копии модели",
+    "title": "Expert parallelism: распределяем экспертов MoE, а не целые копии модели",
+    "check": "Почему суммарные 200 назначений токенов могут создать узкое место даже при четырёх одинаковых GPU?",
+    "answer": "Распределение по экспертам не обязательно равномерно, перегруженный expert и обмены между GPU могут задерживать весь шаг.",
+    "id": "frontier-33343a90cdb5",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "15. FP8 и NVFP4: когда формат действительно ускоряется на железе",
+    "title": "FP8 и NVFP4: когда формат действительно ускоряется на железе",
+    "check": "Почему надпись FP8 на файле модели A40 не подтверждает использование нативных FP8 матричных вычислений?",
+    "answer": "Хранение весов и арифметика ядра различаются; на Ampere возможен другой mixed-precision путь, но native FP8 W8A8 данной карты не подтверждается форматом файла.",
+    "id": "frontier-f421c6bb1d4e",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "INFERENCE_FRONTIER.md",
+    "heading": "16. Acceptance gate: проверяем точность, скорость и стабильность одной процедурой",
+    "title": "Acceptance gate: проверяем точность, скорость и стабильность одной процедурой",
+    "check": "Сервис B обработал больше запросов, но меньше уложившихся в SLO за одно время. Какой вывод по goodput?",
+    "answer": "Goodput B ниже; при той же цели задержки и качестве такую оптимизацию нельзя принять только по throughput.",
+    "id": "frontier-4d5512313134",
+    "module": "frontier",
+    "moduleTitle": "Передовые технологии LLM-инференса"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "1. Как устроена наша задача",
+    "title": "План инженерного эксперимента на llama.cpp",
+    "check": "Почему фиксируем версию движка и модель?",
+    "answer": "Чтобы сравнение можно было повторить.",
+    "id": "gpu-c2231b9f1e65",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "2. Что именно ограничивает скорость: считаем руками",
+    "title": "Ограничения скорости: матричный слой, веса и KV",
+    "check": "Почему decode часто memory-bound?",
+    "answer": "Много весов/состояния читается на небольшое число операций per token.",
+    "id": "gpu-6bc051469eba",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "3. Поколения видеокарт: тип данных и подход, а не один «лучший флаг»",
+    "title": "Ampere, Ada, Hopper, Blackwell: разные возможности",
+    "check": "Доступны ли native NVFP4 Tensor Cores на A40?",
+    "answer": "Нет, нужны поддерживаемые аппаратные и программные пути.",
+    "id": "gpu-72c7d24c8fc1",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "5. Читаем реальный движок `llama.cpp`, а не придумываем устройство проекта",
+    "title": "Карта исходников llama.cpp",
+    "check": "Где начинать исследование изменения параметра?",
+    "answer": "От аргумента CLI через конфигурацию, backend и выбранный kernel.",
+    "id": "gpu-5d91c7b4a224",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "6. Собираем и проводим контролируемый эксперимент (с реальным движком)",
+    "title": "Контролируемая сборка и эксперимент peer threshold",
+    "check": "Почему измерять до/после на одном устройстве?",
+    "answer": "Чтобы исключить разницу оборудования и окружения.",
+    "id": "gpu-7a0809be3c42",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "7. Собираем доказательства, а не красивые цифры",
+    "title": "Проверяем корректность и сопоставимость JSON",
+    "check": "Можно ли сравнить разные ubatch без оговорки?",
+    "answer": "Нет, это разные конфигурации эксперимента.",
+    "id": "gpu-916120639d8f",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "8. Nsight: ищем причину узкого места",
+    "title": "Nsight: ищем причину bottleneck",
+    "check": "С какой шкалы начинают анализ полной системы?",
+    "answer": "Timeline Nsight Systems, затем конкретные kernel в Nsight Compute.",
+    "id": "gpu-65fe39a41852",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "9. Сервис, реальные пользователи и метрики",
+    "title": "Реальная нагрузка и метрики сервиса",
+    "check": "Что кроме tok/s важно пользователю?",
+    "answer": "TTFT, TPOT, p95, ошибки и качество.",
+    "id": "gpu-b1a32ab9fa4b",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "GPU_TUNING.md",
+    "heading": "11. Воспроизведённая проверка CPU в закреплённом движке",
+    "title": "Воспроизведённый CPU пример движка",
+    "check": "Доказывает ли CPU результат GPU throughput?",
+    "answer": "Нет, он доказывает только проверенный CPU путь.",
+    "id": "gpu-621299c9eaf1",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "HARDWARE_LABS.md",
+    "heading": "Лаборатория 1. Как исправлять GPU-ядро",
+    "title": "Практический проект: оптимизировать CUDA kernel",
+    "check": "Какую первую проверку делаем после изменения?",
+    "answer": "Корректность относительно исходного и независимого эталона.",
+    "id": "gpu-0aa0aca3a3f1",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "HARDWARE_LABS.md",
+    "heading": "Лаборатория 2. Очередь и балансировка на нескольких GPU",
+    "title": "Практический проект: балансировка кластера",
+    "check": "Почему число токенов полезнее числа запросов?",
+    "answer": "Длина последовательности влияет на KV и вычисления.",
+    "id": "gpu-e1d7f81b9ba2",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "HARDWARE_LABS.md",
+    "heading": "Лаборатория 3. Вывести новую архитектуру в продуктив",
+    "title": "Практический проект: вывести модель в продуктив",
+    "check": "Что должно быть в rollout плане?",
+    "answer": "Версионирование, тесты, метрики, canary, rollback и drain.",
+    "id": "gpu-52e5c041d92a",
+    "module": "gpu",
+    "moduleTitle": "Тюнинг реального движка под GPU"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "1. Выбираем Toolkit и драйвер под реальную видеокарту",
+    "title": "Toolkit 13.5, драйвер и совместимость",
+    "check": "Достаточно ли R580 для всех новых возможностей 13.5?",
+    "answer": "Нет, 13.5 новые функции и платформы требуют поддерживающего R620 или позже.",
+    "id": "cuda135-0d834a6b2ffb",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "2. Практика Docker 13.5 без изменения основного окружения",
+    "title": "Отдельная Docker-среда CUDA 13.5",
+    "check": "Почему не заменяем сразу старый PyTorch/cu128 образ?",
+    "answer": "Могут отличаться драйвер, wheel/ABI и backend; сохраняем воспроизводимое окружение.",
+    "id": "cuda135-0dddd441d79c",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "3. Compute Capability, SASS, PTX и fatbin",
+    "title": "Compute Capability, PTX, SASS и fatbin",
+    "check": "Что означает sm_89 при компиляции?",
+    "answer": "Целевая GPU машинная архитектура CC 8.9, например RTX 4060.",
+    "id": "cuda135-9f9940380c11",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "4. CUDA Tile: программируем плитками, а не отдельными потоками",
+    "title": "CUDA Tile и cuTile Python",
+    "check": "Что происходит с последней плиткой из 4 при N=10?",
+    "answer": "Два корректных элемента, остальные обрабатываются по заданной маске/padding.",
+    "id": "cuda135-1704d4f50c11",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "5. TMA, WGMMA, Tensor Memory и инструкции нового поколения",
+    "title": "TMA, WGMMA и Tensor Memory",
+    "check": "Стоит ли начинать оптимизацию с ручного PTX?",
+    "answer": "Нет, сначала библиотечный baseline и доказанная проблема.",
+    "id": "cuda135-563581bd76dc",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "6. Thread block clusters и разделение ресурсов",
+    "title": "Thread block clusters и launch control",
+    "check": "Может ли обычный block читать shared другого блока напрямую?",
+    "answer": "Нет, специальные механизмы требуют поддерживаемого cluster и синхронизации.",
+    "id": "cuda135-2abbb1381027",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "7. Programmatic Dependent Launch: перекрываем зависимые CUDA kernels",
+    "title": "Programmatic Dependent Launch",
+    "check": "Гарантирует ли trigger видимость записанных данных?",
+    "answer": "Нет; потребителю нужна корректная зависимая синхронизация.",
+    "id": "cuda135-3b3360f07168",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "8. Green contexts и locality domains в Rubin",
+    "title": "Green contexts и locality domains",
+    "check": "Гарантирует ли 50% SM половину скорости?",
+    "answer": "Нет, ограничение может быть в памяти, частоте или других ресурсах.",
+    "id": "cuda135-14bf5774bae7",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "9. CUDA Tile multi-GPU: NVLink, NVSwitch, unicast и multicast",
+    "title": "CUDA Tile multi-GPU и NVSwitch",
+    "check": "Две PCIe A40 автоматически поддерживают NVLink SHARP?",
+    "answer": "Нет, нужна соответствующая аппаратная fabric.",
+    "id": "cuda135-8fc05a45624a",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "CUDA_13_5.md",
+    "heading": "10. CUDA Tile + SIMT interop: экспериментальный трек 13.5",
+    "title": "CUDA Tile SIMT interop preview",
+    "check": "Почему нельзя включить preview во все production сборки?",
+    "answer": "Совместимость и стабильность ограничены, нужны проверенная версия и тесты.",
+    "id": "cuda135-6cf1695b2700",
+    "module": "cuda135",
+    "moduleTitle": "CUDA 13.5, Blackwell и Rubin"
+  },
+  {
+    "source": "lessons/15-capstone/DEEP_DIVE.md",
+    "heading": "2. Full-stack capstone: спецификация",
+    "title": "Full-stack capstone: критерии готовности",
+    "check": "Достаточно ли успешного запуска модели?",
+    "answer": "Нет, нужны корректность, измерения, эксплуатация и воспроизводимость.",
+    "id": "capstone-b68d08426c20",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "lessons/15-capstone/DEEP_DIVE.md",
+    "heading": "3. Математические задачи на интервью",
+    "title": "Математический блок собеседования",
+    "check": "Почему отдельно проверяют формулы и реализацию?",
+    "answer": "Можно верно рассчитать теорию, но ошибиться в коде или размере данных.",
+    "id": "capstone-62f655d05858",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "lessons/15-capstone/DEEP_DIVE.md",
+    "heading": "4. Как проводить собеседование",
+    "title": "Как рассказать об эксперименте",
+    "check": "Что отвечать при отсутствии GPU?",
+    "answer": "Честно отметить CPU/reference проверку и предложить аппаратный тест.",
+    "id": "capstone-9ba0a9ac1221",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "lessons/15-capstone/DEEP_DIVE.md",
+    "heading": "5. Rubric и самостоятельность",
+    "title": "Самооценка навыков инженера",
+    "check": "Цель оценки — количество прочитанных страниц?",
+    "answer": "Нет, самостоятельное выполнение и защита решения.",
+    "id": "capstone-df493f8e2182",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "lessons/15-capstone/CODE_GUIDE.md",
+    "heading": "[scorecard.py](scorecard.py)",
+    "title": "Практика: scorecard и принятие решения",
+    "check": "Зачем оценивать качественные критерии отдельно от скорости?",
+    "answer": "Быстрый некорректный результат неприемлем.",
+    "id": "capstone-13c65378c615",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  },
+  {
+    "source": "lessons/15-capstone/CODE_GUIDE.md",
+    "heading": "[model_adapter_lab.py](model_adapter_lab.py) — проверка GQA и адаптер",
+    "title": "Adapter lab: проверка GQA и контракта",
+    "check": "Что важно при новой архитектуре?",
+    "answer": "Размерности, отображение голов, эталонная корректность и сравнение качества.",
+    "id": "capstone-a538a467d7b2",
+    "module": "capstone",
+    "moduleTitle": "Проекты, собеседование и инженерная дисциплина"
+  }
+]

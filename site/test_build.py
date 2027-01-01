@@ -20,6 +20,16 @@ if __name__ == "__main__":
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         assert len(data["lessons"])==15
+        if (ROOT/"site"/"curriculum.json").is_file():
+            curriculum=data["curriculum"]
+            assert len(curriculum)>=200
+            assert len({l["id"] for l in curriculum})==len(curriculum)
+            assert len({l["text"] for l in curriculum})==len(curriculum)
+            assert [l["number"] for l in curriculum]==list(range(1,len(curriculum)+1))
+            assert all(len(l["text"].split())>=45 and l["check"].strip() and l["answer"].strip() and l["html"] for l in curriculum)
+            assert {"architectures","frontier","cuda135"} <= {l["module"] for l in curriculum}
+            assert all("<script>" not in l["html"] and 'href="javascript:' not in l["html"] for l in curriculum)
+
         if (ROOT/"NEURAL_NETWORKS_FROM_ZERO.md").is_file():
             chapters=[d for d in data["docs"] if d.get("track")=="NEURAL_NETWORKS_FROM_ZERO.md"]
             assert [d["chapter"] for d in chapters]==list(range(1,21))

@@ -31,6 +31,9 @@ DOCS = {
     "GLOSSARY.md": "Словарь терминов",
     "RESEARCH.md": "Исследования и реальные проекты",
     "JOB_TRACK.md": "Профессия CUDA-инженера",
+    "LLM_ARCHITECTURES.md": "Продвинутые архитектуры LLM",
+    "INFERENCE_FRONTIER.md": "Передовые технологии инференса",
+    "CUDA_13_5.md": "CUDA 13.5 — новый GPU-трек",
     "NEURAL_NETWORKS_FROM_ZERO.md": "Создание нейросетей с нуля (20 глав)",
     "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
     "QUANTIZATION.md": "Квантование и форматы",
@@ -331,6 +334,59 @@ def lesson_data(root: Path, path: Path) -> dict:
             code.append({"name": p.name, "text": p.read_text(encoding="utf-8"), "source": GITHUB + quote(p.relative_to(root).as_posix(), safe="/")})
     return {"id": path.name, "number": int(path.name.split("-")[0]), "title": title, "sections": sections, "code": code, "quiz": read_quiz(path / "quiz.json")}
 
+def build_curriculum(root: Path) -> list[dict]:
+    """Curated independent phone lessons; stable IDs preserve learning progress."""
+    manifest = root / "site" / "curriculum.json"
+    if not manifest.is_file():
+        return []
+    raw = json.loads(manifest.read_text(encoding="utf-8"))
+    seen_ids, seen_sections = set(), set()
+    modules = {}
+    finished_modules = set()
+    previous_module = None
+    content = {}
+    output = []
+    for number, item in enumerate(raw, 1):
+        for key in ("id", "module", "moduleTitle", "title", "source", "heading", "check", "answer"):
+            if not isinstance(item.get(key), str) or not item[key].strip():
+                raise ValueError(f"Invalid curriculum lesson {number}: missing {key}")
+        if not re.fullmatch(r"[a-z0-9-]+", item["id"]) or item["id"] in seen_ids:
+            raise ValueError(f"Duplicate or invalid lesson id: {item['id']}")
+        seen_ids.add(item["id"])
+        module = item["module"]
+        if module != previous_module:
+            if module in finished_modules:
+                raise ValueError("Curriculum modules must be contiguous")
+            if previous_module is not None:
+                finished_modules.add(previous_module)
+            previous_module = module
+        if module in modules and modules[module] != item["moduleTitle"]:
+            raise ValueError("Module title mismatch")
+        modules[module] = item["moduleTitle"]
+        source = (root / item["source"]).resolve()
+        if not source.is_relative_to(root.resolve()) or source.suffix != ".md" or not source.is_file():
+            raise ValueError("Invalid curriculum source")
+        section_key = (str(source), item["heading"])
+        if section_key in seen_sections:
+            raise ValueError(f"Duplicate curriculum source section: {section_key}")
+        seen_sections.add(section_key)
+        if source not in content:
+            parts = re.split(r"(?m)^## ([^\n]+)\n", source.read_text(encoding="utf-8"))
+            content[source] = dict(zip(parts[1::2], parts[2::2]))
+        body = content[source].get(item["heading"])
+        if body is None or len(body.split()) < 45:
+            raise ValueError(f"Absent or excessively short lesson: {item['title']}")
+        # Link to the long-form reference; code links inside the source body
+        # are resolved by the existing safe, repository-relative Markdown renderer.
+        reference = f"\n\n[Полный материал и соседние примеры]({source.name})\n"
+        output.append({
+            "id": item["id"], "module": module, "moduleTitle": item["moduleTitle"],
+            "title": item["title"], "number": number, "html": md_html(body + reference, root, source),
+            "text": body, "check": item["check"], "answer": item["answer"],
+            "source": item["source"],
+        })
+    return output
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -364,10 +420,10 @@ def main():
     for name in ("index.html", "style.css", "app.js", "editor.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
-    data = {"lessons": lessons, "docs": docs}
+    data = {"lessons": lessons, "docs": docs, "curriculum": build_curriculum(root)}
     # External JavaScript data, not interpolated into an HTML script tag.
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(lessons)} lessons · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions · {diagram_count} diagrams → {out}")
+    print(f"Built {len(data['curriculum'])} independent lessons · {len(lessons)} reference modules · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions · {diagram_count} diagrams → {out}")
 if __name__ == "__main__":
     main()

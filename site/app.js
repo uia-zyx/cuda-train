@@ -11,12 +11,13 @@
   const lessonHref = (id, tab = "", file = "") => "#lesson/" + encodeURIComponent(id) + "/" + encodeURIComponent(tab || entryKey(byId[id])) + (file ? "/" + encodeURIComponent(file) : "");
   const docHref = id => "#doc/" + id.split("/").map(encodeURIComponent).join("/");
   const num = n => String(n).padStart(2, "0");
+  const studyHref = id => "#study/" + encodeURIComponent(id);
   const KEY = "cuda-train:v1";
   function load() {
     try {
       const o = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return {done: o.done && typeof o.done === "object" ? o.done : {}, scores: o.scores && typeof o.scores === "object" ? o.scores : {}, known: o.known && typeof o.known === "object" ? o.known : {}, theme: ["light","dark"].includes(o.theme) ? o.theme : null, last: typeof o.last === "string" ? o.last : "", positions: o.positions && typeof o.positions === "object" && !Array.isArray(o.positions) ? o.positions : {}};
-    } catch { return {done:{},scores:{},known:{},theme:null,last:"",positions:{}}; }
+      return {done: o.done && typeof o.done === "object" ? o.done : {}, scores: o.scores && typeof o.scores === "object" ? o.scores : {}, known: o.known && typeof o.known === "object" ? o.known : {}, theme: ["light","dark"].includes(o.theme) ? o.theme : null, last: typeof o.last === "string" ? o.last : "", studyDone: o.studyDone && typeof o.studyDone==="object" && !Array.isArray(o.studyDone)?o.studyDone:{}, studyLast: typeof o.studyLast==="string"?o.studyLast:"", positions: o.positions && typeof o.positions === "object" && !Array.isArray(o.positions) ? o.positions : {}};
+    } catch { return {done:{},scores:{},known:{},theme:null,last:"",positions:{},studyDone:{},studyLast:""}; }
   }
   const state = load();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -24,6 +25,22 @@
   const lessons = course.lessons;
   const byId = Object.fromEntries(lessons.map(l => [l.id,l]));
   const docs = Object.fromEntries(course.docs.map(d => [d.id,d]));
+  const curriculum = Array.isArray(course.curriculum) ? course.curriculum.filter(item=>item&&typeof item.id==="string") : [];
+  const studyById = Object.fromEntries(curriculum.map(item=>[item.id,item]));
+  const studyIndices = Object.fromEntries(curriculum.map((item,i)=>[item.id,i]));
+  const modules = [];
+  const moduleById = new Map();
+  for(const item of curriculum){
+    const id=String(item.module??"");
+    if(!moduleById.has(id)){const m={id,title:item.moduleTitle||"Учебный модуль",lessons:[]};moduleById.set(id,m);modules.push(m)}
+    moduleById.get(id).lessons.push(item);
+  }
+  const studyDone = item => !!state.studyDone[item.id];
+  const studyCount = () => curriculum.filter(studyDone).length;
+  const studyResume = () => studyById[state.studyLast]&&!studyDone(studyById[state.studyLast])?studyById[state.studyLast]:curriculum.find(item=>!studyDone(item))||curriculum[0];
+  const studyNumber = item => studyIndices[item.id]+1;
+  const openModules = new Set();
+  const openSidebarModules = new Set();
   // One stable study route. Existing URLs continue to address their original section.
   const SPEC = [
     ["start","Теория простым языком","Начните с объяснения без специальной подготовки."],
@@ -64,6 +81,8 @@
   const route = () => {
     try {
       const parts = location.hash.slice(1).split("/").map(decodeURIComponent);
+      if (parts[0] === "study" && studyById[parts[1]]) return {page:"study",item:studyById[parts[1]]};
+      if (parts[0] === "reference") return {page:"reference"};
       if (parts[0] === "lesson" && byId[parts[1]]) return {page:"lesson",lesson:byId[parts[1]],section:parts[2]||entryKey(byId[parts[1]]),file:parts[3]||""};
       if (parts[0] === "doc" && docs[parts.slice(1).join("/")]) return {page:"doc",doc:docs[parts.slice(1).join("/")]};
       if (parts[0] === "review") return {page:"review"};
@@ -95,25 +114,33 @@
   function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2200)}
   function sidebar() {
     const r=route();
-    $("lesson-nav").innerHTML = phases.map(([label,a,b])=>{
+    if(curriculum.length){
+      const active=r.item||studyResume();
+      if(active)openSidebarModules.add(String(active.module??""));
+      $("lesson-nav").innerHTML='<div class="nav-label">Короткие уроки</div>'+modules.map((m,i)=>{
+        const done=m.lessons.filter(studyDone).length;
+        return '<details class="micro-nav-group" data-module="'+esc(m.id)+'"'+(openSidebarModules.has(m.id)?' open':'')+'><summary><span>'+num(i+1)+' · '+esc(m.title)+'</span><small>'+done+'/'+m.lessons.length+'</small></summary>'+m.lessons.map(item=>'<a class="nav-lesson'+(r.item?.id===item.id?' active':'')+'" href="'+studyHref(item.id)+'"'+(r.item?.id===item.id?' aria-current="page"':'')+'><span class="nav-index">'+num(studyNumber(item))+'</span><span>'+esc(item.title)+'</span><span class="nav-done" aria-label="'+(studyDone(item)?"Пройдено":"")+'">'+(studyDone(item)?"✓":"")+'</span></a>').join("")+'</details>';
+      }).join("")+'<a class="resource-link'+(r.page==="reference"||r.page==="lesson"?' active':'')+'" href="#reference">Справочник: полные главы <span>↗</span></a>';
+      $("lesson-nav").querySelectorAll(".micro-nav-group").forEach(d=>d.addEventListener("toggle",()=>d.open?openSidebarModules.add(d.dataset.module):openSidebarModules.delete(d.dataset.module)));
+    }else $("lesson-nav").innerHTML = phases.map(([label,a,b])=>{
       const list=lessons.filter(l=>a<=l.number&&l.number<=b);
       if(!list.length)return "";
       return '<div class="nav-label">'+esc(label)+'</div>'+list.map(l=>'<a class="nav-lesson'+(r.lesson?.id===l.id?' active':'')+'" href="'+lessonHref(l.id)+'"'+(r.lesson?.id===l.id?' aria-current="page"':'')+'><span class="nav-index">'+num(l.number)+'</span><span>'+esc(l.title)+'</span><span class="nav-done" aria-label="'+(hasDone(l)?"Пройдено":"")+'">'+(hasDone(l)?"✓":"")+'</span></a>').join("");
     }).join("");
     $("doc-nav").innerHTML=course.docs.filter(d=>d.id!=="README.md"&&!d.track).map(d=>'<a class="resource-link'+(r.doc?.id===d.id?' active':'')+'" href="'+docHref(d.id)+'">'+esc(d.title)+' <span>↗</span></a>').join("");
-    const n=countDone();
-    $("progress-count").textContent=n+" / "+lessons.length;
-    $("progress-total").max=lessons.length;
+    const total=curriculum.length||lessons.length,n=curriculum.length?studyCount():countDone();
+    $("progress-count").textContent=n+" / "+total;
+    $("progress-total").max=total;
     $("progress-total").value=n;
-    $("progress-note").textContent=n===lessons.length?"Все уроки отмечены":n?Math.floor(n/lessons.length*100)+"% курса пройдено":"Отметьте пройденные уроки";
+    $("progress-note").textContent=n===total?"Все уроки отмечены":n?Math.floor(n/total*100)+"% курса пройдено":"Отметьте пройденные уроки";
     document.querySelectorAll(".top-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===("#"+(r.page==="doc"?"doc/"+r.doc.id:r.page==="review"?"review":"home"))));
   }
   // Full-text search indexes the actual lesson text, code files, and question data.
-  const searchable=lessons.flatMap(l=>[
+  const searchable=curriculum.map(item=>({title:item.title,meta:"Урок "+num(studyNumber(item))+" · "+item.moduleTitle,text:[item.text,item.check,item.answer].join(" "),href:studyHref(item.id)})).concat(lessons.flatMap(l=>[
     ...l.sections.map(s=>({title:l.title,meta:s.title,text:s.text,href:lessonHref(l.id,s.key)})),
     ...l.code.map(c=>({title:l.title,meta:c.name,text:c.text,href:lessonHref(l.id,"code",c.name)})),
     ...l.quiz.map(q=>({title:l.title,meta:"Тест",text:q.question+" "+q.options.join(" ")+" "+q.explanation,href:lessonHref(l.id,"quiz")}))
-  ]).concat(course.docs.map(d=>({title:d.title,meta:"Материалы",text:d.text,href:docHref(d.id)}))).map(v=>({...v,hay:norm(v.title+" "+v.meta+" "+v.text)}));
+  ])).concat(course.docs.map(d=>({title:d.title,meta:"Материалы",text:d.text,href:docHref(d.id)}))).map(v=>({...v,hay:norm(v.title+" "+v.meta+" "+v.text)}));
   $("search").addEventListener("input",()=>{
     const query=norm($("search").value.trim());
     const container=$("search-results");
@@ -134,7 +161,7 @@
     if(l.quiz.length)metadata.push(l.quiz.length+" вопросов");
     return '<a class="lesson-card" href="'+lessonHref(l.id)+'"><span class="num">'+num(l.number)+'</span><span><strong>'+esc(l.title)+'</strong><small>'+metadata.join(" · ")+'</small></span><span class="arrow" aria-label="'+(hasDone(l)?"Пройдено":"Открыть урок")+'">'+(hasDone(l)?"✓":"→")+'</span></a>';
   }
-  function home() {
+  function reference() {
     const next=byId[state.last]&&!hasDone(byId[state.last])?byId[state.last]:lessons.find(l=>!hasDone(l))||lessons[0];
     const saved=countDone()===lessons.length?null:savedPosition(next);
     const action=countDone()===lessons.length?"Повторить курс":saved||countDone()?"Продолжить обучение":"Начать обучение";
@@ -145,6 +172,25 @@
     const extraLinks=links(["CS_FOUNDATIONS.md","MATH_FROM_ZERO.md","CPP_SYNTAX.md","GLOSSARY.md","RESEARCH.md","JOB_TRACK.md","VIDEO_LESSONS.md"]);
     const llmLinks=links(["NEURAL_NETWORKS_FROM_ZERO.md","LLM_ENGINEERING.md","QUANTIZATION.md","TRAINING.md","METRICS.md","GPU_TUNING.md","HARDWARE_LABS.md","docker/README.md"]);
     return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до вычислений на видеокарте, математики, PyTorch, Triton и запуска языковых моделей. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+resumeHref+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div>'+resumeHint+'</div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>'+(extraLinks?'<section class="study-track"><div class="eyebrow">ФУНДАМЕНТ И ПРОФЕССИЯ</div><h2>Информатика, термины и инженерная практика</h2><div class="section-actions">'+extraLinks+'</div></section>':'')+(llmLinks?'<section class="study-track"><div class="eyebrow">ОТДЕЛЬНЫЙ МАРШРУТ</div><h2>Инженер языковых моделей (LLM)</h2><p class="hint">Архитектура, запуск, производительность, метрики и измерения.</p><div class="section-actions">'+llmLinks+'</div></section>':'');
+  }
+  function home(){
+    if(!curriculum.length)return reference();
+    const next=studyResume(),done=studyCount(),total=curriculum.length,finished=done===total;
+    if(next)openModules.add(String(next.module??""));
+    const action=finished?"Повторить курс":done||state.studyLast?"Продолжить обучение":"Начать обучение";
+    const blocks=modules.map((m,i)=>{
+      const completed=m.lessons.filter(studyDone).length;
+      return '<details class="micro-module" data-module="'+esc(m.id)+'"'+(openModules.has(m.id)?' open':'')+'><summary><span class="micro-module-no">'+num(i+1)+'</span><span class="micro-module-title"><strong>'+esc(m.title)+'</strong><small>'+m.lessons.length+' уроков · '+completed+' пройдено</small></span><span class="micro-module-status" aria-hidden="true">'+(completed===m.lessons.length?"✓":"＋")+'</span></summary><div class="module-lessons">'+m.lessons.map(item=>'<a class="micro-card'+(next?.id===item.id?' is-current':'')+'" href="'+studyHref(item.id)+'"><span class="micro-card-num">'+num(studyNumber(item))+'</span><strong>'+esc(item.title)+'</strong><span class="micro-card-status" aria-label="'+(studyDone(item)?"Пройдено":"Открыть урок")+'">'+(studyDone(item)?"✓":"→")+'</span></a>').join("")+'</div></details>';
+    }).join("");
+    return '<section class="hero micro-hero"><div><div class="eyebrow">УЧЕБНЫЙ МАРШРУТ · '+total+' УРОКОВ</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>Один урок — одна тема. Читайте с телефона, разберите пример, ответьте на вопрос и переходите дальше.</p><div class="hero-actions"><a class="button primary" href="'+studyHref(next.id)+'">'+action+' <span>→</span></a><a class="button quiet" href="#reference">Справочник</a></div><p class="resume-hint">Урок '+num(studyNumber(next))+' · '+esc(next.title)+'</p></div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="micro-stats"><div><strong>'+total+'</strong><span>Коротких уроков</span></div><div><strong>'+modules.length+'</strong><span>Тематических модулей</span></div><div><strong>'+done+' / '+total+'</strong><span>Пройдено</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+Math.floor(done/total*100)+'%</span></div><progress class="micro-home-progress" value="'+done+'" max="'+total+'" aria-label="Прогресс курса"></progress><div class="module-list">'+blocks+'</div><section class="study-track"><h2>Дополнительная библиотека</h2><p class="hint">Полные главы, исходники, графики, лабораторные работы, тесты и подготовка к собеседованию.</p><div class="section-actions"><a class="button" href="#reference">Открыть справочник →</a><a class="button" href="#review">Карточки повторения →</a>'+(docs["VIDEO_LESSONS.md"]?'<a class="button" href="'+docHref("VIDEO_LESSONS.md")+'">Видеотека ↗</a>':'')+'</div></section>';
+  }
+  function microStudy(item){
+    state.studyLast=item.id;persist();
+    const index=studyIndices[item.id],prev=curriculum[index-1],next=curriculum[index+1],done=studyDone(item);
+    const total=curriculum.length, m=moduleById.get(String(item.module??"")), relative=m.lessons.indexOf(item)+1;
+    const nav=(bottom=false)=>'<nav class="micro-study-nav" aria-label="'+(bottom?"Продолжение обучения":"Навигация по урокам")+'"><a class="button" href="'+(prev?studyHref(prev.id):"#home")+'">← '+(prev?"Предыдущий":"Программа")+'</a><a class="button'+(bottom?" primary":"")+'" href="'+(next?studyHref(next.id):"#home")+'"'+(bottom?' data-finish-study="'+esc(item.id)+'"':'')+'>'+(bottom?(next?"Завершить и далее":"Завершить курс"):(next?"Следующий":"Программа"))+' →</a></nav>';
+    const source=typeof item.source==="string"&&item.source?'<p class="micro-source hint">Материал: '+esc(item.source)+'</p>':"";
+    return '<nav class="breadcrumb" aria-label="Хлебные крошки"><a href="#home">Программа</a><span>›</span><span>'+esc(item.moduleTitle)+'</span></nav><section class="micro-heading"><div class="eyebrow">УРОК '+num(index+1)+' / '+total+'</div><h1>'+esc(item.title)+'</h1><div class="micro-position"><span>'+esc(item.moduleTitle)+'</span><span>'+relative+' / '+m.lessons.length+'</span></div><progress value="'+relative+'" max="'+m.lessons.length+'" aria-label="Положение в модуле"></progress>'+nav()+'</section><article class="markdown micro-article">'+(item.html||'<p>Материал пока отсутствует.</p>')+'</article>'+(item.check?'<section class="micro-check"><div class="eyebrow">САМОПРОВЕРКА</div><h2>Закрепите материал</h2><p class="micro-check-text">'+esc(item.check)+'</p>'+(item.answer?'<details class="micro-answer"><summary>Показать ответ</summary><p>'+esc(item.answer)+'</p></details>':'')+'</section>':'')+source+'<section class="stage-footer micro-footer"><h2>'+(done?"Урок пройден":"Готовы продолжить?")+'</h2><button class="complete-btn'+(done?" done":"")+'" id="micro-complete" aria-pressed="'+done+'">'+(done?"✓ Пройден":"□ Отметить пройденным")+'</button>'+nav(true)+'</section>';
   }
   const quizSessions=new Map();
   function navigationTargets(lesson,plan,index){
@@ -283,7 +329,13 @@
   }
   function render(focus=false) {
     const r=route(), content=$("content");
-    if(r.page==="lesson"){content.innerHTML=lesson(r);const l=r.lesson;
+    if(r.page==="study"){
+      content.innerHTML=microStudy(r.item);
+      $("micro-complete").onclick=()=>{state.studyDone[r.item.id]=!studyDone(r.item);persist();sidebar();const button=$("micro-complete");button.setAttribute("aria-pressed",String(studyDone(r.item)));button.classList.toggle("done",studyDone(r.item));button.textContent=studyDone(r.item)?"✓ Пройден":"□ Отметить пройденным";toast(studyDone(r.item)?"Урок отмечен как пройденный":"Отметка снята")};
+      document.title=r.item.title+" · CUDA Train";
+    }else if(r.page==="reference"){
+      content.innerHTML='<div class="breadcrumb"><a href="#home">← К коротким урокам</a></div>'+reference();document.title="Справочник · CUDA Train";
+    }else if(r.page==="lesson"){content.innerHTML=lesson(r);const l=r.lesson;
       $("complete").onclick=()=>{state.done[l.id]=!state.done[l.id];persist();sidebar();const button=$("complete");button.classList.toggle("done",hasDone(l));button.setAttribute("aria-pressed",String(hasDone(l)));button.textContent=hasDone(l)?"✓ Пройден":"□ Отметить пройденным";toast(hasDone(l)?"Урок отмечен как пройденный":"Отметка снята")};
       if(r.section==="quiz")quiz(l);
       document.title=l.title+" · CUDA Train";
@@ -306,11 +358,16 @@
     }else if(r.page==="review"){
       content.innerHTML=review();$("flash-lesson")?.addEventListener("change",e=>{flashLesson=e.target.value;flashIndex=0;flashShown=false;flash()});$("flash-unknown")?.addEventListener("change",e=>{onlyUnknown=e.target.checked;flashIndex=0;flashShown=false;flash()});flash();document.title="Карточки · CUDA Train";
     }else{content.innerHTML=home();document.title="CUDA Train · практический курс"}
+    if(r.page==="home")content.querySelectorAll(".micro-module").forEach(d=>d.addEventListener("toggle",()=>d.open?openModules.add(d.dataset.module):openModules.delete(d.dataset.module)));
     sidebar();addCopy();enhanceDiagrams(content);setMenu(false);
     if(focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
     if(r.lesson&&focus){const panel=content.querySelector(".stage-panel");if(panel)panel.setAttribute("data-focused","true")}
   }
   $("content").addEventListener("click",event=>{
+    const microFinish=event.target.closest("[data-finish-study]");
+    if(microFinish&&studyById[microFinish.dataset.finishStudy]&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&event.button===0){
+      state.studyDone[microFinish.dataset.finishStudy]=true;persist();sidebar();return;
+    }
     const finish=event.target.closest("[data-finish-lesson]");
     if(!finish||!byId[finish.dataset.finishLesson])return;
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
