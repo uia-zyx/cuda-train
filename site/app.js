@@ -78,9 +78,14 @@
   const totalExamples = lessons.reduce((n,l) => n + l.code.filter(c => c.name !== "Makefile").length, 0);
   const totalQuestions = allQuestions.length;
   const theme = state.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light":"dark");
+  const routeBase = () => location.hash.split("?section=")[0] || "#home";
+  const routeSection = () => {
+    try{return decodeURIComponent(location.hash.split("?section=")[1]||"")}catch{return ""}
+  };
+  let renderedBase="";
   const route = () => {
     try {
-      const parts = location.hash.slice(1).split("/").map(decodeURIComponent);
+      const parts = routeBase().slice(1).split("/").map(decodeURIComponent);
       if (parts[0] === "study" && studyById[parts[1]]) return {page:"study",item:studyById[parts[1]]};
       if (parts[0] === "reference") return {page:"reference"};
       if (parts[0] === "lesson" && byId[parts[1]]) return {page:"lesson",lesson:byId[parts[1]],section:parts[2]||entryKey(byId[parts[1]]),file:parts[3]||""};
@@ -217,7 +222,7 @@
     const total=curriculum.length, m=moduleById.get(String(item.module??"")), relative=m.lessons.indexOf(item)+1;
     const nav=(bottom=false)=>'<nav class="micro-study-nav" aria-label="'+(bottom?"Продолжение обучения":"Навигация по урокам")+'"><a class="button" href="'+(prev?studyHref(prev.id):"#home")+'">← '+(prev?"Предыдущий":"Программа")+'</a><a class="button'+(bottom?" primary":"")+'" href="'+(next?studyHref(next.id):"#home")+'"'+(bottom?' data-finish-study="'+esc(item.id)+'"':'')+'>'+(bottom?(next?"Завершить и далее":"Завершить курс"):(next?"Следующий":"Программа"))+' →</a></nav>';
     const source=typeof item.source==="string"&&item.source?'<p class="micro-source hint">Материал: '+esc(item.source)+'</p>':"";
-    return '<nav class="breadcrumb" aria-label="Хлебные крошки"><a href="#home">Программа</a><span>›</span><span>'+esc(item.moduleTitle)+'</span></nav><section class="micro-heading"><div class="eyebrow">УРОК '+num(index+1)+' / '+total+'</div><h1>'+esc(item.title)+'</h1><div class="micro-position"><span>'+esc(item.moduleTitle)+'</span><span>'+relative+' / '+m.lessons.length+'</span></div><progress value="'+relative+'" max="'+m.lessons.length+'" aria-label="Положение в модуле"></progress>'+nav()+'</section>'+microTerms(item)+'<article class="markdown micro-article">'+(item.html||'<p>Материал пока отсутствует.</p>')+'</article>'+(item.check?'<section class="micro-check"><div class="eyebrow">САМОПРОВЕРКА</div><h2>Закрепите материал</h2><p class="micro-check-text">'+esc(item.check)+'</p>'+(item.answer?'<details class="micro-answer"><summary>Показать ответ</summary><p>'+esc(item.answer)+'</p></details>':'')+'</section>':'')+source+'<section class="stage-footer micro-footer"><h2>'+(done?"Урок пройден":"Готовы продолжить?")+'</h2><button class="complete-btn'+(done?" done":"")+'" id="micro-complete" aria-pressed="'+done+'">'+(done?"✓ Пройден":"□ Отметить пройденным")+'</button>'+nav(true)+'</section>';
+    return '<nav class="breadcrumb" aria-label="Хлебные крошки"><a href="#home">Программа</a><span>›</span><span>'+esc(item.moduleTitle)+'</span></nav><section class="micro-heading"><div class="eyebrow">УРОК '+num(index+1)+' / '+total+'</div><h1>'+esc(item.title)+'</h1><div class="micro-position"><span>'+esc(item.moduleTitle)+'</span><span>'+relative+' / '+m.lessons.length+'</span></div><progress value="'+relative+'" max="'+m.lessons.length+'" aria-label="Положение в модуле"></progress>'+nav()+'</section>'+(!window.CudaTerms?microTerms(item):'')+'<article class="markdown micro-article">'+(item.html||'<p>Материал пока отсутствует.</p>')+'</article>'+(item.check?'<section class="micro-check"><div class="eyebrow">САМОПРОВЕРКА</div><h2>Закрепите материал</h2><p class="micro-check-text">'+esc(item.check)+'</p>'+(item.answer?'<details class="micro-answer"><summary>Показать ответ</summary><p>'+esc(item.answer)+'</p></details>':'')+'</section>':'')+source+'<section class="stage-footer micro-footer"><h2>'+(done?"Урок пройден":"Готовы продолжить?")+'</h2><button class="complete-btn'+(done?" done":"")+'" id="micro-complete" aria-pressed="'+done+'">'+(done?"✓ Пройден":"□ Отметить пройденным")+'</button>'+nav(true)+'</section>';
   }
   const quizSessions=new Map();
   function navigationTargets(lesson,plan,index){
@@ -289,11 +294,13 @@
       const old=state.scores[l.id];
       if(!old||old.total!==qs.length||score>old.correct){state.scores[l.id]={correct:score,total:qs.length};persist()}
       root.innerHTML='<section class="quiz-box quiz-end"><div class="eyebrow">Тест завершён</div><strong class="score">'+score+'/'+qs.length+'</strong><p>'+Math.round(score/qs.length*100)+'% верных ответов. Разберите вопросы ниже.</p>'+qs.map((q,j)=>'<details><summary>'+(s.answers[j]===q.correct?"✓":"○")+' '+esc(q.question)+'</summary><p>Ваш ответ: '+esc(q.options[s.answers[j]])+'</p><p><strong>Верный ответ:</strong> '+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p></details>').join("")+'<div class="section-actions"><button class="primary" id="quiz-restart">Пройти заново</button><a class="button" href="#review">Повторить карточки</a></div></section>';
+      window.CudaTerms?.enhance(root);
       $("quiz-restart").onclick=()=>{quizSessions.set(l.id,{idx:0,answers:[]});quiz(l);root.querySelector("h2,button")?.focus()};
       return;
     }
     const q=qs[i], answered=i<s.answers.length, picked=s.answers[i];
     root.innerHTML='<section class="quiz-box"><div class="quiz-status"><span>Вопрос '+(i+1)+' из '+qs.length+'</span><strong>'+score+' верно</strong></div><progress value="'+i+'" max="'+qs.length+'" aria-label="Прогресс теста"></progress><span class="level">'+esc(q.level)+'</span><h2 tabindex="-1" id="quiz-question">'+esc(q.question)+'</h2><div class="quiz-options" aria-label="Варианты ответа">'+q.options.map((o,j)=>'<button data-answer="'+j+'" class="quiz-option'+(answered&&j===q.correct?' correct':answered&&j===picked?' wrong':'')+'"'+(answered?' disabled':'')+'><span class="option-letter">'+String.fromCharCode(65+j)+'</span>'+'<span class="option-text">'+esc(o)+'</span>'+(answered&&j===q.correct?'<span class="answer-state">✓ '+(picked===j?'Ваш верный ответ':'Верный ответ')+'</span>':answered&&j===picked?'<span class="answer-state">× Ваш ответ</span>':'')+'</button>').join("")+'</div>'+(answered?'<div class="quiz-feedback'+(picked!==q.correct?' bad':'')+'" role="status"><strong>'+(picked===q.correct?"Верно!":"Разберём ошибку")+'</strong>'+esc(q.explanation)+'</div><button id="quiz-next" class="primary">'+(i+1===qs.length?"Посмотреть результат":"Следующий вопрос →")+'</button>':'<p class="hint">Выберите один вариант. После ответа появится объяснение.</p>')+'</section>';
+    window.CudaTerms?.enhance(root);
     root.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(s.answers.length!==i)return;s.answers.push(Number(b.dataset.answer));quiz(l);$("quiz-next")?.focus()});
     $("quiz-next")?.addEventListener("click",()=>{s.idx++;quiz(l);($("quiz-question")||$("quiz-restart"))?.focus()});
   }
@@ -310,6 +317,7 @@
     flashIndex=(flashIndex+pool.length)%pool.length;
     const q=pool[flashIndex], known=eligible.filter(x=>state.known[x.id]).length;
     container.innerHTML='<section class="flash-box"><div class="quiz-status"><span>'+(flashIndex+1)+' / '+pool.length+'</span><strong>Выучено '+known+' / '+eligible.length+'</strong></div><progress value="'+known+'" max="'+eligible.length+'" aria-label="Выученные карточки"></progress><div class="eyebrow" style="margin-top:18px">'+num(q.lesson.number)+' / '+esc(q.lesson.title)+'</div><h2>'+esc(q.question)+'</h2>'+(flashShown?'<div class="flash-answer"><strong>'+esc(q.options[q.correct])+'</strong><p>'+esc(q.explanation)+'</p></div>':'<button id="flash-reveal" class="primary">Показать ответ</button>')+'<div class="section-actions" style="margin-top:20px"><button id="flash-prev">← Назад</button><button id="flash-next">Дальше →</button>'+(flashShown?'<button id="flash-know" class="'+(state.known[q.id]?"":"primary")+'">'+(state.known[q.id]?"Снять отметку":"✓ Запомнил")+'</button>':'')+'</div><a class="hint" href="'+lessonHref(q.lesson.id,"theory")+'">Повторить теорию урока ↗</a></section>';
+    window.CudaTerms?.enhance(container);
     $("flash-reveal")?.addEventListener("click",()=>{flashShown=true;flash();$("flash-know")?.focus()});
     $("flash-prev").onclick=()=>{flashIndex--;flashShown=false;flash();$("flash-prev")?.focus()};
     $("flash-next").onclick=()=>{flashIndex++;flashShown=false;flash();$("flash-next")?.focus()};
@@ -354,7 +362,70 @@
       });
     });
   }
+  function enhanceReading(content,r){
+    // Native table remains native and keyboard scrollable. Column count only
+    // controls sizing; no duplicated/hard-coded cell content.
+    for(const wrap of content.querySelectorAll(".table-wrap")){
+      const table=wrap.querySelector("table");
+      const cols=table?.querySelector("thead tr")?.children.length||0;
+      if(cols){
+        wrap.style.setProperty("--table-columns",String(cols));
+        if(cols>=3){
+          const note=document.createElement("small");
+          note.className="table-scroll-note";
+          note.textContent="Таблица · листайте вправо ↔";
+          wrap.before(note);
+          wrap.setAttribute("aria-label","Таблица, прокрутка по горизонтали");
+        }
+      }
+    }
+    const article=content.querySelector("article.markdown");
+    if(!article||r.doc?.id==="GLOSSARY.md"||r.section==="terms")return;
+    const headings=[...article.querySelectorAll("h2[id],h3[id],h4[id],h5[id],h6[id]")];
+    if(!headings.length||(headings.length===1&&headings[0].tagName==="H2"))return;
+    const details=document.createElement("details");details.className="reading-tree";
+    const summary=document.createElement("summary");
+    const text=document.createElement("span");text.textContent="Внутри "+(r.page==="study"?"урока":"раздела");
+    const count=document.createElement("small");count.textContent=String(headings.length);
+    summary.append(text,count);
+    const nav=document.createElement("nav");nav.setAttribute("aria-label","Вложенные подглавы");
+    const list=document.createElement("ol");list.className="reading-tree-list";
+    const stack=[];
+    for(const h of headings){
+      const level=Number(h.tagName.slice(1));
+      while(stack.length&&level<=stack.at(-1).level)stack.pop();
+      const parent=stack.at(-1);
+      let destination=list;
+      if(parent){
+        if(!parent.children){parent.children=document.createElement("ol");parent.item.append(parent.children)}
+        destination=parent.children;
+      }
+      const li=document.createElement("li"),a=document.createElement("a");
+      a.href=routeBase()+"?section="+encodeURIComponent(h.id);
+      // Source heading text is captured before inline buttons are added.
+      a.textContent=h.textContent;
+      li.append(a);destination.append(li);stack.push({level,item:li,children:null});
+    }
+    nav.append(list);details.append(summary,nav);
+    if(routeSection())details.open=true;
+    article.before(details);
+  }
+  function jumpToReadingSection(focus=true){
+    const value=routeSection(),article=$("content").querySelector("article.markdown");
+    if(!value||!article)return false;
+    const heading=[...article.querySelectorAll("h2[id],h3[id],h4[id],h5[id],h6[id]")].find(h=>h.id===value);
+    if(!heading)return false;
+    $("content").querySelectorAll(".reading-tree a").forEach(a=>{
+      if(a.getAttribute("href")===routeBase()+"?section="+encodeURIComponent(value))a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+    heading.setAttribute("tabindex","-1");
+    if(focus)heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"start",behavior:"instant"});
+    return true;
+  }
   function render(focus=false) {
+    window.CudaTerms?.close(false);
     const r=route(), content=$("content");
     if(r.page==="study"){
       content.innerHTML=microStudy(r.item);
@@ -387,11 +458,16 @@
       content.innerHTML=review();$("flash-lesson")?.addEventListener("change",e=>{flashLesson=e.target.value;flashIndex=0;flashShown=false;flash()});$("flash-unknown")?.addEventListener("change",e=>{onlyUnknown=e.target.checked;flashIndex=0;flashShown=false;flash()});flash();document.title="Карточки · CUDA Train";
     }else{content.innerHTML=home();document.title="CUDA Train · практический курс"}
     if(r.page==="home")content.querySelectorAll(".micro-module").forEach(d=>d.addEventListener("toggle",()=>d.open?openModules.add(d.dataset.module):openModules.delete(d.dataset.module)));
-    sidebar();addCopy();enhanceDiagrams(content);setMenu(false);
-    if(focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
+    sidebar();enhanceReading(content,r);addCopy();enhanceDiagrams(content);window.CudaTerms?.enhance(content,{skipGlossary:r.doc?.id==="GLOSSARY.md"||r.section==="terms"});setMenu(false);
+    renderedBase=routeBase();
+    if(!jumpToReadingSection(focus)&&focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
     if(r.lesson&&focus){const panel=content.querySelector(".stage-panel");if(panel)panel.setAttribute("data-focused","true")}
   }
   $("content").addEventListener("click",event=>{
+    const toc=event.target.closest(".reading-tree a");
+    if(toc&&toc.getAttribute("href")===location.hash){
+      event.preventDefault();jumpToReadingSection(true);return;
+    }
     const microFinish=event.target.closest("[data-finish-study]");
     if(microFinish&&studyById[microFinish.dataset.finishStudy]&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&event.button===0){
       state.studyDone[microFinish.dataset.finishStudy]=true;persist();sidebar();return;
@@ -403,7 +479,16 @@
     persist();
     sidebar();
   });
-  window.addEventListener("hashchange",()=>{if(location.hash==="#content"){ $("content").focus();return }render(true)});
+  window.addEventListener("hashchange",()=>{
+    if(location.hash==="#content"){ $("content").focus();return }
+    if(routeBase()===renderedBase&&routeSection()&&jumpToReadingSection(true)){window.CudaTerms?.close(false);return}
+    if(routeBase()===renderedBase&&!routeSection()){
+      window.CudaTerms?.close(false);
+      $("content").querySelectorAll(".reading-tree a[aria-current]").forEach(a=>a.removeAttribute("aria-current"));
+      window.scrollTo({top:0,behavior:"instant"});$("content").focus({preventScroll:true});return
+    }
+    render(true)
+  });
   // Search results and sidebar links close the mobile drawer even if hash is unchanged.
   $("sidebar").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
   document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("content").focus();$("content").scrollIntoView()});

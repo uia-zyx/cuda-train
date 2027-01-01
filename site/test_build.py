@@ -1,6 +1,7 @@
 """Standard-library checks for generated content and Markdown safety."""
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as temp:
         dest=Path(temp)
         subprocess.run([sys.executable,str(HERE/"build.py"),"--root",str(ROOT),"--out",str(dest)],check=True)
-        for f in ("index.html","style.css","app.js","editor.js","data.js","icon.svg",".nojekyll"):
+        for f in ("index.html","style.css","app.js","editor.js","terms.js","data.js","icon.svg",".nojekyll"):
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         assert len(data["lessons"])==15
@@ -53,6 +54,9 @@ if __name__ == "__main__":
         source="## Test\n\n| A | B |\n| --- | --- |\n| a | b |\n\n```cpp\n#include <cstdio>\n```\n\n<script>alert(1)</script> [bad](javascript:alert)"
         rendered=md_html(source,ROOT,src)
         assert "<table>" in rendered and "&lt;cstdio&gt;" in rendered and "<script>" not in rendered and 'href="javascript:' not in rendered
+        headings=md_html("### Глава\n### Глава\n### Глава-1\n#### Подглава",ROOT,src)
+        anchors=re.findall(r'<h[2-6] id="([^"]+)"',headings)
+        assert len(anchors)==len(set(anchors))==4, anchors
         assert url_for(ROOT,src,"reference.py")=="#lesson/03-math/code/reference.py"
         assert url_for(ROOT,ROOT/"CLUSTER_SERVING_DEPTH.md","lessons/14-serving/gpu-worker.yaml")=="#lesson/14-serving/code/gpu-worker.yaml"
         serving=next(x for x in data["lessons"] if x["id"]=="14-serving")

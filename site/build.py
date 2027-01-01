@@ -227,6 +227,7 @@ def md_html(text: str, root: Path, source: Path) -> str:
     out, paragraph = [], []
     list_type = None
     ids: dict[str, int] = {}
+    used_ids: set[str] = set()
     def inl(s): return inline(s, root, source)
     def flush():
         nonlocal list_type
@@ -272,8 +273,13 @@ def md_html(text: str, root: Path, source: Path) -> str:
             heading = m[2].strip().rstrip("#").strip()
             slug = re.sub(r"[^\w-]+", "-", heading.lower()).strip("-") or "section"
             n = ids.get(slug, 0)
+            chosen = slug + (f"-{n}" if n else "")
+            while chosen in used_ids:
+                n += 1
+                chosen = slug + f"-{n}"
             ids[slug] = n+1
-            out.append(f'<h{level} id="{E(slug + (f"-{n}" if n else ""))}">{inl(heading)}</h{level}>')
+            used_ids.add(chosen)
+            out.append(f'<h{level} id="{E(chosen)}">{inl(heading)}</h{level}>')
         elif "|" in line and i+1 < len(lines) and re.match(r"^\s*\|?\s*:?-{3,}", lines[i+1]) and "|" in lines[i+1]:
             flush()
             headers = cells(line)
@@ -490,7 +496,7 @@ def main():
             else:
                 docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "editor.js", "icon.svg"):
+    for name in ("index.html", "style.css", "app.js", "editor.js", "terms.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
     glossary = build_glossary(root)

@@ -61,6 +61,33 @@ class BoundedQueue:
         return False
 
 if __name__ == "__main__":
+    # Numeric walkthroughs used in CS_FOUNDATIONS.md.
+    assert [(flags & 4) != 0 for flags in (0,4,7,8,12)] == [False,True,True,False,True]
+    seq=list(range(2,33,2))
+    assert first_index(seq,30)==14 and first_index(seq,2)==0 and first_index(seq,33)==-1
+    lo,hi=0,len(seq)
+    trace=[]
+    while lo<hi:
+        mid=lo+(hi-lo)//2
+        trace.append((lo,hi,mid,seq[mid]))
+        if seq[mid]<30:lo=mid+1
+        else:hi=mid
+    assert trace==[(0,16,8,18),(9,16,12,26),(13,16,14,30),(13,14,13,28)]
+    assert lo==hi==14
+    assert [1,4,16,16*4,16**2]==[1,4,16,64,256]
+    # Toy string hash collisions: exact equality, not merely the bucket.
+    def toy_hash(text):
+        return sum(ord(ch) for ch in text)
+    buckets=[[],[],[],[]]
+    for key,value in [("ab",10),("ba",20)]:
+        buckets[toy_hash(key)%len(buckets)].append((key,value))
+    assert toy_hash("ab")==toy_hash("ba")==195
+    assert [v for k,v in buckets[3] if k=="ba"]==[20]
+    assert [i*8 for i in range(4)]==[0,8,16,24]
+    assert [i*4 for i in range(4)]==[0,4,8,12]
+    assert divmod(70,32)==(2,6)
+    assert (8*2+2*20)/10==5.6
+    print("Учебные примеры: маска, 16 ячеек, хеш-коллизия, AoS/SoA, lane, cache PASS")
     assert signed8(253) == -3 and signed8(127) == 127
     assert signed8(128) == -128 and signed8(0) == 0
     assert 13 & 6 == 4 and 13 | 6 == 15

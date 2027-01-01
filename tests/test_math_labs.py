@@ -10,7 +10,7 @@ class MathLabsTests(unittest.TestCase):
             with self.subTest(lesson=d.name):
                 runpy.run_path(str(d/"math_lab.py"),run_name="__main__")
     def test_additional_engineering_labs(self):
-        for rel in ("03-math/cs_lab.py","08-profiling/metrics_lab.py","10-transformers/llm_algorithms.py","14-serving/cluster_lab.py","15-capstone/model_adapter_lab.py","09-linear-algebra/quantization_lab.py","11-pytorch/optimizer_lab.py","15-capstone/neural_networks_lab.py","15-capstone/architecture_lab.py","03-math/math_depth_lab.py","05-memory/hardware_depth_lab.py","10-transformers/data_tokenization_lab.py"):
+        for rel in ("03-math/cs_lab.py","03-math/python_basics.py","08-profiling/metrics_lab.py","10-transformers/llm_algorithms.py","14-serving/cluster_lab.py","15-capstone/model_adapter_lab.py","09-linear-algebra/quantization_lab.py","11-pytorch/optimizer_lab.py","15-capstone/neural_networks_lab.py","15-capstone/architecture_lab.py","03-math/math_depth_lab.py","05-memory/hardware_depth_lab.py","10-transformers/data_tokenization_lab.py"):
             with self.subTest(lab=rel):
                 runpy.run_path(str(ROOT/"lessons"/rel),run_name="__main__")
     def test_evaluation_production_lab(self):
