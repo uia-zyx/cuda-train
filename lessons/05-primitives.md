@@ -8,7 +8,7 @@ Reduction сворачивает массив. Одно atomicAdd на кажд�
 ./build/cuda/05_reduce
 ./build/cuda/06_histogram
 ./build/cuda/07_scan
-make sanitize ARCH=86
+make sanitize
 ```
 [05_reduce](../examples/cuda/05_reduce.cu) два kernel launch, сначала partials, потом итог. [06_histogram](../examples/cuda/06_histogram.cu) сравнивает равномерные и вырожденные входы. [07_scan](../examples/cuda/07_scan.cu) только 1 block, тестирует N≤256.
 

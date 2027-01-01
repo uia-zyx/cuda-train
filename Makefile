@@ -1,8 +1,8 @@
 CXX ?= g++
 NVCC ?= nvcc
-ARCH ?= 86
+ARCH ?= native
 CXXFLAGS ?= -O2 -g -std=c++17 -Wall -Wextra -Wpedantic
-NVFLAGS ?= -O3 -std=c++17 -lineinfo -arch=sm_$(ARCH)
+NVFLAGS ?= -O3 -std=c++17 -lineinfo -arch=$(if $(filter native,$(ARCH)),native,sm_$(ARCH))
 CPP := $(wildcard examples/cpp/*.cpp)
 CUDA := $(wildcard examples/cuda/*.cu)
 CPUBIN := $(patsubst examples/cpp/%.cpp,build/cpu/%,$(CPP))

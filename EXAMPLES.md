@@ -35,7 +35,7 @@
 
 ```bash
 make cpu-test python-test
-make cuda-test ARCH=86
+make cuda-test
 # or individually:
 ./build/cuda/02_vector
 ./build/cuda/10_gemm

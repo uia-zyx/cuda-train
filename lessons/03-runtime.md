@@ -7,7 +7,7 @@ GPU состоит из SM. Block исполняется на одном SM, war
 
 ## Практика
 ```bash
-make cuda-build ARCH=86
+make cuda-build
 ./build/cuda/01_index
 ./build/cuda/02_vector
 ./build/cuda/03_fusion

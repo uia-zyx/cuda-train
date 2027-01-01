@@ -4,8 +4,9 @@
 
 | Что читать / изучать | Зачем | Когда |
 |---|---|---|
-| [CUDA C++ Programming Guide 12.5](https://docs.nvidia.com/cuda/archive/12.5.0/cuda-c-programming-guide/index.html) | execution model, memory, synchronization, streams | 3–8 |
-| [CUDA Best Practices 12.5.1](https://docs.nvidia.com/cuda/archive/12.5.1/cuda-c-best-practices-guide/index.html) | APOD, memory, profiling, transfers | 4–8 |
+| [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/) | execution model, memory, synchronization, streams | 3–8 |
+| [CUDA Best Practices](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/) | APOD, memory, profiling, transfers | 4–8 |
+| [CUDA Compiler Driver (nvcc)](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html) | архитектуры, параметры компиляции | 0+ |
 | [CUDA Runtime API](https://docs.nvidia.com/cuda/cuda-runtime-api/index.html) | API and return codes | 3+ |
 | [CUDA Samples](https://github.com/NVIDIA/cuda-samples) | runnable vendor examples; select matching tag/Toolkit | 3–8 |
 | [NVIDIA CCCL](https://github.com/NVIDIA/cccl) | Thrust/CUB, scans and reductions | 5 |

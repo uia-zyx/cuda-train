@@ -4,7 +4,7 @@
 Torch Tensor хранит dtype, device, shape, strides, storage. Dispatcher выбирает backend по device; PyTorch ops выполняются на current stream. Не предполагай default CUDA stream или GPU0. Для custom operator опиши schema, CPU/CUDA реализацию, корректную fake/meta форму и autograd, если нужен gradient. opcheck проверяет интеграцию, но не математическую корректность градиента: сравни с независимым эталоном. Если PyTorch built-ins достаточно, не делай extension ради галочки.
 
 ## Среда
-- Отдельный venv. Найди совместимый CUDA wheel на [PyTorch Get Started](https://pytorch.org/get-started/locally/). Для custom CUDA extension Toolkit должен быть совместим с CUDA версией PyTorch; проверь `torch.version.cuda` и `nvcc --version`. Установи `ninja`. Не смешивай CUDA 12.5 с произвольным wheel на 13.x.
+- Отдельный venv. Найди совместимый CUDA wheel на [PyTorch Get Started](https://pytorch.org/get-started/locally/). Для custom CUDA extension Toolkit должен быть совместим с CUDA версией PyTorch; проверь `torch.version.cuda` и `nvcc --version`. Установи `ninja`. Не смешивай несовместимые версии Toolkit и wheel; для расширений сверяй требования установленного PyTorch и компилятора.
 ```bash
 python examples/torch/tiny_train.py --device cpu --steps 100
 python examples/torch/attention.py --device cuda --tokens 128

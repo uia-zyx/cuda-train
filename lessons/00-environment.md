@@ -7,8 +7,11 @@
 1. Открой терминал. В Windows удобен WSL2 Ubuntu; драйвер NVIDIA устанавливается на Windows-хосте, не ставь Linux kernel driver внутри WSL. Следуй [официальной инструкции WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html). На Linux пользуйся [рекомендациями установки CUDA](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/).
 2. Проверь `nvidia-smi`, `nvcc --version`, `g++ --version`, `python3 --version`. Если GPU нет, выполняй CPU задачи до этапа 3, а GPU практику проходи позже на разрешённой машине. Не считай software/CPU настоящим CUDA.
 3. `make cpu-test python-test`. Создай ветку `student/week01`, меняй учебные файлы в своей копии, сохраняй результаты.
-4. `make cuda-build ARCH=86` (Ampere A40 sm_86; Ada RTX4060 sm_89). Выбирай архитектуру по [списку GPU](https://developer.nvidia.com/cuda-gpus), а не по объёму VRAM. Убедись, что nvcc поддерживает её. `make cuda-test ARCH=86`.
-5. Для Docker: Docker Engine + NVIDIA Container Toolkit, `docker run --rm --gpus all nvidia/cuda:12.5.1-base-ubuntu22.04 nvidia-smi`; затем команды README. Образ devel содержит компилятор. На WSL GPU может быть доступен только в поддерживаемом режиме Docker.
+4. Выбери совместимый Toolkit по [официальной установке](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) и [CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/index.html). Фиксировать версию 12.5 не требуется. `make cuda-build` использует [nvcc -arch=native](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), затем `make cuda-test`. Если компилируешь для другого GPU, выбери SM из [списка GPU](https://developer.nvidia.com/cuda-gpus) и проверь `nvcc --list-gpu-code`; например, `make cuda-build ARCH=80`. При смене SM/Toolkit выполни `make clean` перед сборкой.
+5. Для понимания компиляции без Make запусти из корня: `nvcc -std=c++17 -O3 -arch=native -Iinclude examples/cuda/01_index.cu -lcublas -o first-kernel`, затем `./first-kernel` (Linux/WSL). Make только автоматизирует такие шаги.
+
+## Необязательная контейнерная среда
+Docker и GitHub Actions не входят в обязательные задания. Если удобно изолировать Toolkit, установи Docker Engine и NVIDIA Container Toolkit. Из корня: `docker build -t cuda-train .`, `docker run --rm --gpus all cuda-train make cuda-test`. Образ по умолчанию использует CUDA 12.5.1 как воспроизводимый пример; можно передать `--build-arg CUDA_IMAGE=...` с подходящим официальным devel-образом. Убедись, что его Toolkit, драйвер и GPU совместимы. Не устанавливай контейнерный драйвер вместо драйвера хоста.
 
 ## Что означают ошибки
 - nvcc not found: нет Toolkit или PATH не настроен; GPU может быть виден.
