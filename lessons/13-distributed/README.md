@@ -1,4 +1,7 @@
 # Урок 13 · Multi-GPU: NCCL и параллелизм
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← Triton](../12-triton/README.md) · [Serving →](../14-serving/README.md)
 
 

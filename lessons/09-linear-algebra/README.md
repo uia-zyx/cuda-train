@@ -1,4 +1,7 @@
 # Урок 09 · GEMM, библиотечный baseline, Tensor Cores
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← Profiling](../08-profiling/README.md) · [Transformer →](../10-transformers/README.md)
 
 

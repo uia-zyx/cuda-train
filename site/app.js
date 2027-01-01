@@ -8,15 +8,15 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const norm = s => String(s).toLocaleLowerCase("ru").replace(/ё/g,"е");
-  const lessonHref = (id, tab = "theory", file = "") => "#lesson/" + encodeURIComponent(id) + "/" + encodeURIComponent(tab) + (file ? "/" + encodeURIComponent(file) : "");
+  const lessonHref = (id, tab = "", file = "") => "#lesson/" + encodeURIComponent(id) + "/" + encodeURIComponent(tab || entryKey(byId[id])) + (file ? "/" + encodeURIComponent(file) : "");
   const docHref = id => "#doc/" + id.split("/").map(encodeURIComponent).join("/");
   const num = n => String(n).padStart(2, "0");
   const KEY = "cuda-train:v1";
   function load() {
     try {
       const o = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return {done: o.done && typeof o.done === "object" ? o.done : {}, scores: o.scores && typeof o.scores === "object" ? o.scores : {}, known: o.known && typeof o.known === "object" ? o.known : {}, theme: ["light","dark"].includes(o.theme) ? o.theme : null, last: typeof o.last === "string" ? o.last : ""};
-    } catch { return {done:{},scores:{},known:{},theme:null,last:""}; }
+      return {done: o.done && typeof o.done === "object" ? o.done : {}, scores: o.scores && typeof o.scores === "object" ? o.scores : {}, known: o.known && typeof o.known === "object" ? o.known : {}, theme: ["light","dark"].includes(o.theme) ? o.theme : null, last: typeof o.last === "string" ? o.last : "", positions: o.positions && typeof o.positions === "object" && !Array.isArray(o.positions) ? o.positions : {}};
+    } catch { return {done:{},scores:{},known:{},theme:null,last:"",positions:{}}; }
   }
   const state = load();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -24,6 +24,37 @@
   const lessons = course.lessons;
   const byId = Object.fromEntries(lessons.map(l => [l.id,l]));
   const docs = Object.fromEntries(course.docs.map(d => [d.id,d]));
+  // One stable study route. Existing URLs continue to address their original section.
+  const SPEC = [
+    ["start","Теория простым языком","Начните с объяснения без специальной подготовки."],
+    ["theory","Основная теория","Изучите принципы и ключевые понятия урока."],
+    ["deep","Математика и углубление","Разберите формулы и пройдите вычисления вручную."],
+    ["terms","Термины","Уточните смысл и произношение незнакомых слов."],
+    ["visual","Наглядная схема","Свяжите теорию с изображением."],
+    ["code-guide","Разбор кода","Поймите функции, переменные и синтаксис до запуска."],
+    ["code","Исходники","Откройте, прочитайте и при необходимости скопируйте код."],
+    ["practice","Практика","Выполните задания и проверьте результаты."],
+    ["questions","Самопроверка","Ответьте самостоятельно, не подглядывая."],
+    ["quiz","Интерактивный тест","Проверьте себя и прочитайте пояснения."],
+    ["answers","Разбор ответов","Сверьте решения и подведите итог."],
+  ];
+  function stagePlan(lesson) {
+    const sections=lesson?.sections||[], byKey=new Map(sections.map(s=>[s.key,s]));
+    const out=SPEC.filter(([key])=>byKey.has(key)||key==="code"||key==="quiz").map(([key,title,tip])=>({key,title,tip}));
+    const known=new Set(SPEC.map(s=>s[0]));
+    const extra=sections.filter(s=>!known.has(s.key)).map(s=>({key:s.key,title:s.title,tip:"Дополнительный материал урока."}));
+    // Automatically discovered chapters keep their order and are read before code/practice.
+    const extraAt=out.findIndex(s=>s.key==="code-guide"||s.key==="code");
+    if(extra.length)out.splice(extraAt<0?out.length:extraAt,0,...extra);
+    return out;
+  }
+  const entryKey=lesson=>stagePlan(lesson)[0]?.key||"theory";
+  function savedPosition(lesson){
+    const saved=state.positions[lesson.id];
+    if(!saved||!stagePlan(lesson).some(s=>s.key===saved.section))return null;
+    const file=saved.section==="code"&&typeof saved.file==="string"&&lesson.code.some(c=>c.name===saved.file)?saved.file:"";
+    return {section:saved.section,file};
+  }
   const allQuestions = lessons.flatMap(l => l.quiz.map((q,i) => ({...q,lesson:l,id:l.id+":"+i})));
   const hasDone = l => !!state.done[l.id];
   const countDone = () => lessons.filter(hasDone).length;
@@ -33,7 +64,7 @@
   const route = () => {
     try {
       const parts = location.hash.slice(1).split("/").map(decodeURIComponent);
-      if (parts[0] === "lesson" && byId[parts[1]]) return {page:"lesson",lesson:byId[parts[1]],section:parts[2]||"theory",file:parts[3]||""};
+      if (parts[0] === "lesson" && byId[parts[1]]) return {page:"lesson",lesson:byId[parts[1]],section:parts[2]||entryKey(byId[parts[1]]),file:parts[3]||""};
       if (parts[0] === "doc" && docs[parts.slice(1).join("/")]) return {page:"doc",doc:docs[parts.slice(1).join("/")]};
       if (parts[0] === "review") return {page:"review"};
     } catch {}
@@ -99,31 +130,64 @@
     }
   });
   function card(l) {
-    const metadata=[l.sections.length+" разделов",l.code.filter(c=>c.name!=="Makefile").length+" примеров"];
+    const metadata=[stagePlan(l).length+" этапов",l.code.filter(c=>c.name!=="Makefile").length+" примеров"];
     if(l.quiz.length)metadata.push(l.quiz.length+" вопросов");
     return '<a class="lesson-card" href="'+lessonHref(l.id)+'"><span class="num">'+num(l.number)+'</span><span><strong>'+esc(l.title)+'</strong><small>'+metadata.join(" · ")+'</small></span><span class="arrow" aria-label="'+(hasDone(l)?"Пройдено":"Открыть урок")+'">'+(hasDone(l)?"✓":"→")+'</span></a>';
   }
   function home() {
     const next=byId[state.last]&&!hasDone(byId[state.last])?byId[state.last]:lessons.find(l=>!hasDone(l))||lessons[0];
-    const action=countDone()?"Продолжить обучение":"Начать обучение";
+    const saved=countDone()===lessons.length?null:savedPosition(next);
+    const action=countDone()===lessons.length?"Повторить курс":saved||countDone()?"Продолжить обучение":"Начать обучение";
+    const resumeHref=lessonHref(next.id,saved?.section,saved?.file);
+    const resumeStage=saved?stagePlan(next).find(s=>s.key===saved.section):null;
+    const resumeHint=resumeStage?'<p class="resume-hint">Урок '+num(next.number)+' · '+esc(resumeStage.title)+'</p>':"";
     const links=(ids)=>ids.filter(id=>docs[id]).map(id=>'<a class="button reference-shortcut" href="'+docHref(id)+'">'+esc(docs[id].title)+' ↗</a>').join("");
-    const extraLinks=links(["CS_FOUNDATIONS.md","CPP_SYNTAX.md","GLOSSARY.md","RESEARCH.md","JOB_TRACK.md"]);
-    const llmLinks=links(["LLM_ENGINEERING.md","QUANTIZATION.md","TRAINING.md","METRICS.md","docker/README.md"]);
-    return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до вычислений на видеокарте, математики, PyTorch, Triton и запуска языковых моделей. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+lessonHref(next.id)+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div></div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>'+(extraLinks?'<section class="study-track"><div class="eyebrow">ФУНДАМЕНТ И ПРОФЕССИЯ</div><h2>Информатика, термины и инженерная практика</h2><div class="section-actions">'+extraLinks+'</div></section>':'')+(llmLinks?'<section class="study-track"><div class="eyebrow">ОТДЕЛЬНЫЙ МАРШРУТ</div><h2>Инженер языковых моделей (LLM)</h2><p class="hint">Архитектура, запуск, производительность, метрики и измерения.</p><div class="section-actions">'+llmLinks+'</div></section>':'');
+    const extraLinks=links(["CS_FOUNDATIONS.md","MATH_FROM_ZERO.md","CPP_SYNTAX.md","GLOSSARY.md","RESEARCH.md","JOB_TRACK.md","VIDEO_LESSONS.md"]);
+    const llmLinks=links(["LLM_ENGINEERING.md","QUANTIZATION.md","TRAINING.md","METRICS.md","GPU_TUNING.md","HARDWARE_LABS.md","docker/README.md"]);
+    return '<section class="hero"><div><div class="eyebrow">01—'+num(lessons.length)+' / практический курс</div><h1>Путь к <span>GPU-инженерии.</span></h1><p>От первых строк C++ до вычислений на видеокарте, математики, PyTorch, Triton и запуска языковых моделей. Последовательно читайте, практикуйтесь и проверяйте себя.</p><div class="hero-actions"><a class="button primary" href="'+resumeHref+'">'+action+' <span>→</span></a><a class="button quiet" href="#doc/PLAN.md">Дорожная карта</a></div>'+resumeHint+'</div><div class="hero-graphic" aria-hidden="true">'+Array(16).fill("<span></span>").join("")+'</div></section><div class="stats"><div class="stat"><strong>'+lessons.length+'</strong><span>пошаговых уроков</span></div><div class="stat"><strong>'+totalExamples+'</strong><span>исходников примеров</span></div><div class="stat"><strong>'+totalQuestions+'</strong><span>интерактивных вопросов</span></div></div><div class="section-title"><h2>Учебная программа</h2><span>'+countDone()+' / '+lessons.length+' готово</span></div>'+phases.map(([label,a,b])=>'<section class="phase"><h3>'+esc(label)+'</h3><div class="lesson-grid">'+lessons.filter(l=>a<=l.number&&l.number<=b).map(card).join("")+'</div></section>').join("")+'<div class="section-title" style="margin-top:32px"><h2>Закрепляйте знания</h2></div><div class="hero-actions"><a class="button" href="#review">Карточки повторения →</a><a class="button" href="#doc/INTERVIEW.md">Собеседование →</a><a class="button" href="#doc/projects/README.md">Проекты →</a></div><p class="hint">Теория, задания и примеры доступны на сайте. Для запуска GPU-лабораторных потребуется компьютер с CUDA.</p>'+(extraLinks?'<section class="study-track"><div class="eyebrow">ФУНДАМЕНТ И ПРОФЕССИЯ</div><h2>Информатика, термины и инженерная практика</h2><div class="section-actions">'+extraLinks+'</div></section>':'')+(llmLinks?'<section class="study-track"><div class="eyebrow">ОТДЕЛЬНЫЙ МАРШРУТ</div><h2>Инженер языковых моделей (LLM)</h2><p class="hint">Архитектура, запуск, производительность, метрики и измерения.</p><div class="section-actions">'+llmLinks+'</div></section>':'');
   }
-  const sectionName=(l, key)=>l.sections.find(s=>s.key===key)?.title||({code:"Код",quiz:"Тест"}[key])||"Теория";
   const quizSessions=new Map();
+  function navigationTargets(lesson,plan,index){
+    const previous=plan[index-1],following=plan[index+1],i=lessons.indexOf(lesson),prevLesson=lessons[i-1],nextLesson=lessons[i+1];
+    let back;
+    if(previous)back={href:lessonHref(lesson.id,previous.key),title:previous.title,label:"Предыдущий этап"};
+    else if(prevLesson){
+      const last=stagePlan(prevLesson).at(-1);
+      back={href:lessonHref(prevLesson.id,last.key),title:"Урок "+num(prevLesson.number),label:"Предыдущий урок"};
+    }else back={href:"#home",title:"Учебная программа",label:"Назад"};
+    const next=following?{href:lessonHref(lesson.id,following.key),title:following.title,label:"Следующий этап"}:
+      nextLesson?{href:lessonHref(nextLesson.id),title:"Урок "+num(nextLesson.number)+" · "+nextLesson.title,label:"Завершить и далее",finish:true}:
+        docs["GPU_TUNING.md"]?{href:docHref("GPU_TUNING.md"),title:docs["GPU_TUNING.md"].title,label:"Завершить урок и далее",finish:true}:
+        docs["HARDWARE_LABS.md"]?{href:docHref("HARDWARE_LABS.md"),title:docs["HARDWARE_LABS.md"].title,label:"Завершить урок и далее",finish:true}:
+        {href:"#review",title:"Карточки повторения",label:"Завершить курс",finish:true};
+    return {back,next};
+  }
+  function stageButtons(lesson,targets,location){
+    const {back,next}=targets;
+    const button=(target,direction)=>{
+      const isNext=direction==="next";
+      const attr=target.finish?' data-finish-lesson="'+esc(lesson.id)+'"':"";
+      return '<a class="stage-nav-button '+(isNext?'stage-next primary':'stage-prev')+'" href="'+esc(target.href)+'"'+attr+'><span class="stage-arrow" aria-hidden="true">'+(isNext?"→":"←")+'</span><span class="stage-nav-text"><small>'+esc(target.label)+'</small><strong>'+esc(target.title)+'</strong></span></a>';
+    };
+    return '<nav class="stage-buttons" aria-label="'+(location==="top"?"Переход между этапами":"Продолжение урока")+'">'+button(back,"prev")+button(next,"next")+'</nav>';
+  }
+  function stageOutline(lesson,plan,index){
+    return '<details class="stage-outline"><summary><span>Все этапы урока <span class="stage-count">'+plan.length+'</span></span><span class="stage-expand" aria-hidden="true">⌄</span></summary><ol class="stage-list">'+plan.map((step,i)=>'<li><a class="stage-step'+(i===index?' active':'')+'" href="'+lessonHref(lesson.id,step.key)+'"'+(i===index?' aria-current="step"':'')+'><span class="step-number">'+num(i+1)+'</span><span>'+esc(step.title)+'</span>'+(i===index?'<span class="current-marker">Сейчас</span>':"")+'</a></li>').join("")+'</ol></details>';
+  }
   function lesson(r) {
-    const l=r.lesson, i=lessons.indexOf(l);
-    state.last=l.id; persist();
-    const available=l.sections.map(s=>({key:s.key,title:s.title})).concat([{key:"code",title:"Код"},{key:"quiz",title:"Тест"+(l.quiz.length?" · "+l.quiz.length:"")}]);
-    const key=available.some(s=>s.key===r.section)?r.section:"theory";
-    const top='<nav class="breadcrumb" aria-label="Хлебные крошки"><a href="#home">Курс</a><span>›</span><span>Урок '+num(l.number)+'</span></nav><div class="lesson-top"><div><div class="eyebrow">МОДУЛЬ '+num(l.number)+' / '+num(lessons.length)+'</div><h1>'+esc(l.title)+'</h1></div><button id="complete" class="complete-btn'+(hasDone(l)?" done":"")+'" aria-pressed="'+hasDone(l)+'">'+(hasDone(l)?"✓ Пройден":"□ Отметить пройденным")+'</button></div><p class="lesson-meta">'+l.sections.length+' разделов · '+l.code.length+' файлов'+(state.scores[l.id]?.total?" · лучший тест: "+state.scores[l.id].correct+"/"+state.scores[l.id].total:"")+'</p><nav class="tabs" aria-label="Материалы урока">'+available.map(s=>'<a class="tab'+(key===s.key?" active":"")+'" href="'+lessonHref(l.id,s.key)+'"'+(key===s.key?' aria-current="page"':'')+'>'+esc(s.title)+'</a>').join("")+'</nav>';
+    const l=r.lesson, plan=stagePlan(l);
+    const index=Math.max(0,plan.findIndex(s=>s.key===r.section));
+    const step=plan[index],key=step.key;
+    const file=key==="code"?(l.code.find(c=>c.name===r.file)||l.code[0]):null;
+    state.last=l.id;
+    state.positions[l.id]={section:key,file:file?.name||""};
+    persist();
+    const targets=navigationTargets(l,plan,index);
+    const top='<nav class="breadcrumb" aria-label="Хлебные крошки"><a href="#home">Курс</a><span>›</span><span>Урок '+num(l.number)+'</span><span>›</span><span>'+esc(step.title)+'</span></nav><div class="lesson-top"><div><div class="eyebrow">МОДУЛЬ '+num(l.number)+' / '+num(lessons.length)+'</div><h1>'+esc(l.title)+'</h1></div><button id="complete" class="complete-btn'+(hasDone(l)?" done":"")+'" aria-pressed="'+hasDone(l)+'">'+(hasDone(l)?"✓ Пройден":"□ Отметить пройденным")+'</button></div><p class="lesson-meta">'+plan.length+' этапов · '+l.code.length+' файлов'+(state.scores[l.id]?.total?" · лучший тест: "+state.scores[l.id].correct+"/"+state.scores[l.id].total:"")+'</p><section class="stage-panel" aria-label="Текущий этап урока" data-stage="'+esc(key)+'" data-index="'+(index+1)+'" data-total="'+plan.length+'"><div class="stage-position"><span class="stage-position-label">Этап '+num(index+1)+' из '+num(plan.length)+'</span><span class="stage-position-secondary">Маршрут урока</span></div><progress class="stage-progress" value="'+(index+1)+'" max="'+plan.length+'" aria-label="Положение в маршруте урока"></progress><h2 class="stage-current-title">'+esc(step.title)+'</h2><p class="stage-tip">'+esc(step.tip)+'</p>'+stageButtons(l,targets,"top")+stageOutline(l,plan,index)+'</section>';
     let body="";
     if(key==="code"){
-      const file=l.code.find(c=>c.name===r.file)||l.code[0];
       body='<p class="hint">Исходники для изучения и локального запуска. CUDA-код не выполняется в браузере.</p><div class="file-list" aria-label="Файлы примеров">'+l.code.map(c=>'<a class="'+(c===file?"active":"")+'" href="'+lessonHref(l.id,"code",c.name)+'">'+esc(c.name)+'</a>').join("")+'</div>';
-      if(l.sections.some(s=>s.key==="code-guide"))body='<aside class="code-guide-jump"><span><strong>Разбор кода</strong><small>Пошаговое объяснение переменных, функций и синтаксиса урока.</small></span><a class="button primary" href="'+lessonHref(l.id,"code-guide")+'">Читать разбор →</a></aside>'+body;
+      if(l.sections.some(s=>s.key==="code-guide"))body='<aside class="code-guide-jump"><span><strong>Разбор кода</strong><small>Пошаговое объяснение переменных, функций и синтаксиса урока.</small></span><a class="button" href="'+lessonHref(l.id,"code-guide")+'">← Читать разбор</a></aside>'+body;
       body+=file?'<div class="code-block"><div class="code-label"><span>'+esc(file.name)+'</span></div><pre><code>'+esc(file.text)+'</code></pre></div><a class="button" href="'+esc(file.source)+'" target="_blank" rel="noopener noreferrer">Открыть на GitHub ↗</a>':'<div class="empty">В этом уроке нет отдельных исходников.</div>';
     }else if(key==="quiz"){
       body='<div id="quiz"></div>';
@@ -131,8 +195,14 @@
       const s=l.sections.find(s=>s.key===key)||l.sections[0];
       body='<article class="markdown">'+(s?.html||'<p>Материал пока отсутствует.</p>')+'</article>';
     }
-    const prev=lessons[i-1],next=lessons[i+1];
-    return top+body+'<nav class="lesson-footer" aria-label="Соседние уроки">'+(prev?'<a href="'+lessonHref(prev.id)+'">← '+num(prev.number)+' · '+esc(prev.title)+'</a>':'<a href="#home">← К программе</a>')+(next?'<a href="'+lessonHref(next.id)+'">'+num(next.number)+' · '+esc(next.title)+' →</a>':'<a href="#review">К повторению →</a>')+'</nav>';
+    if(docs["MATH_FROM_ZERO.md"]&&(key==="deep"||l.number===3&&(key==="start"||key==="theory"))){
+      body='<aside class="stage-reference"><span><strong>Формулы пока непонятны?</strong><small>Справочник объясняет символы, степени, логарифмы и производные с самых основ. После чтения вернитесь к этому этапу.</small></span><a class="button" href="'+docHref("MATH_FROM_ZERO.md")+'">Математика с нуля ↗</a></aside>'+body;
+    }
+    if(docs["VIDEO_LESSONS.md"]&&(key==="start"||key==="theory")){
+      body+='<aside class="stage-reference"><span><strong>Дополнительное объяснение на видео</strong><small>Подборка русскоязычных лекций для каждого урока. Просмотр не обязателен и не изменяет прогресс.</small></span><a class="button" href="'+docHref("VIDEO_LESSONS.md")+'">Видеотека ↗</a></aside>';
+    }
+    const finish=index===plan.length-1;
+    return top+'<section class="stage-content" aria-label="'+esc(step.title)+'">'+body+'</section><section class="stage-footer" aria-label="Итог этапа"><div class="stage-footer-heading"><span class="eyebrow">'+(finish?"ПОСЛЕДНИЙ ЭТАП":"ГОТОВЫ ПРОДОЛЖИТЬ?")+'</span><h2>'+(finish?"Закрепите результат":"Продолжите в своём темпе")+'</h2><p class="hint">'+(finish?"Переход по кнопке завершения отметит урок как пройденный.":"Следующий этап продолжает этот урок. Можно вернуться назад в любое время.")+'</p></div>'+stageButtons(l,targets,"bottom")+'</section>';
   }
   function quiz(l) {
     const root=$("quiz");
@@ -218,14 +288,25 @@
       if(r.section==="quiz")quiz(l);
       document.title=l.title+" · CUDA Train";
     }else if(r.page==="doc"){
-      content.innerHTML='<nav class="breadcrumb"><a href="#home">Курс</a><span>›</span><span>Материалы</span></nav><div class="eyebrow">СПРАВОЧНЫЕ МАТЕРИАЛЫ</div><h1>'+esc(r.doc.title)+'</h1><article class="markdown">'+r.doc.html+'</article>';document.title=r.doc.title+" · CUDA Train";
+      const activeLesson=byId[state.last],saved=activeLesson?savedPosition(activeLesson):null;
+      const back=activeLesson&&saved?'<a class="button" href="'+lessonHref(activeLesson.id,saved.section,saved.file)+'">← Вернуться к текущему этапу</a>':'<a class="button" href="#home">← К программе</a>';
+      const extra=r.doc.id==="GPU_TUNING.md"?'<div class="study-track"><h2>Заключительный практический раздел</h2><p class="hint">После завершения 15 уроков закрепите реальные настройки GPU и распределённые вычисления.</p><div class="section-actions"><a class="button" href="'+lessonHref(lessons.at(-1).id,stagePlan(lessons.at(-1)).at(-1).key)+'">← Последний урок</a>'+(docs["HARDWARE_LABS.md"]?'<a class="button primary" href="'+docHref("HARDWARE_LABS.md")+'">Практические лабораторные →</a>':'<a class="button primary" href="#review">К повторению →</a>')+'</div></div>':r.doc.id==="HARDWARE_LABS.md"?'<div class="study-track"><h2>Закрепите профессиональные навыки</h2><p class="hint">Практические задачи завершают основной учебный маршрут.</p><div class="section-actions"><a class="button" href="'+(docs["GPU_TUNING.md"]?docHref("GPU_TUNING.md"):lessonHref(lessons.at(-1).id,stagePlan(lessons.at(-1)).at(-1).key))+'">← Предыдущая глава</a><a class="button primary" href="#review">К повторению →</a></div></div>':(r.doc.id==="MATH_FROM_ZERO.md"||r.doc.id==="VIDEO_LESSONS.md")?'<div class="study-track"><h2>Вернуться к учебному маршруту</h2>'+back+'</div>':"";
+      content.innerHTML='<nav class="breadcrumb"><a href="#home">Курс</a><span>›</span><span>Материалы</span></nav><div class="eyebrow">СПРАВОЧНЫЕ МАТЕРИАЛЫ</div><h1>'+esc(r.doc.title)+'</h1>'+((r.doc.id==="MATH_FROM_ZERO.md"||r.doc.id==="VIDEO_LESSONS.md")?'<div class="section-actions" style="margin-bottom:20px">'+back+'</div>':"")+'<article class="markdown">'+r.doc.html+'</article>'+extra;document.title=r.doc.title+" · CUDA Train";
     }else if(r.page==="review"){
       content.innerHTML=review();$("flash-lesson")?.addEventListener("change",e=>{flashLesson=e.target.value;flashIndex=0;flashShown=false;flash()});$("flash-unknown")?.addEventListener("change",e=>{onlyUnknown=e.target.checked;flashIndex=0;flashShown=false;flash()});flash();document.title="Карточки · CUDA Train";
     }else{content.innerHTML=home();document.title="CUDA Train · практический курс"}
     sidebar();addCopy();enhanceDiagrams(content);setMenu(false);
     if(focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
-    if(r.lesson){const active=content.querySelector(".tab.active");if(active){const bar=active.parentElement;bar.scrollLeft=Math.max(0,active.offsetLeft-bar.offsetLeft-30)}}
+    if(r.lesson&&focus){const panel=content.querySelector(".stage-panel");if(panel)panel.setAttribute("data-focused","true")}
   }
+  $("content").addEventListener("click",event=>{
+    const finish=event.target.closest("[data-finish-lesson]");
+    if(!finish||!byId[finish.dataset.finishLesson])return;
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    state.done[finish.dataset.finishLesson]=true;
+    persist();
+    sidebar();
+  });
   window.addEventListener("hashchange",()=>{if(location.hash==="#content"){ $("content").focus();return }render(true)});
   // Search results and sidebar links close the mobile drawer even if hash is unchanged.
   $("sidebar").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});

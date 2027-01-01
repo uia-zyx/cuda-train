@@ -1,4 +1,7 @@
 # Урок 10 · Внутри Transformer и LLM
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← GEMM](../09-linear-algebra/README.md) · [PyTorch →](../11-pytorch/README.md)
 
 

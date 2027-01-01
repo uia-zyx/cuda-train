@@ -1,4 +1,7 @@
 # Урок 14 · LLM serving, очереди, безопасность
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← Multi-GPU](../13-distributed/README.md) · [Capstone →](../15-capstone/README.md)
 
 

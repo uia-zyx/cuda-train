@@ -15,9 +15,9 @@ for p in root.rglob("*.md"):
 lessons=sorted(p for p in (root/"lessons").iterdir() if p.is_dir() and p.name[:2].isdigit())
 assert [p.name[:2] for p in lessons]==[f"{i:02}" for i in range(1,16)],"lesson sequence"
 for lesson in lessons:
-    for name in ("README.md","PRACTICE.md","Makefile"):
+    for name in ("README.md","START_HERE.md","PRACTICE.md","Makefile"):
         assert (lesson/name).is_file(), (lesson,name)
     assert any(p.suffix in (".cpp",".cu",".py") for p in lesson.iterdir()), lesson
-assert len(list((root/"lessons").glob("*/[0-9][0-9]_*.cu")))==15,"CUDA lab count"
+assert len(list((root/"lessons").glob("*/[0-9][0-9]_*.cu")))==16,"CUDA lab count"
 assert len(list((root/"lessons").glob("*/[0-9][0-9]_*.cpp")))==4,"CPU lab count"
-print(f"Course structure PASS: {len(lessons)} lessons, 15 CUDA, 4 C++")
+print(f"Course structure PASS: {len(lessons)} lessons, 16 CUDA, 4 C++")

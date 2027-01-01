@@ -1,4 +1,7 @@
 # Урок 11 · PyTorch, custom operators и обучение
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← LLM](../10-transformers/README.md) · [Triton →](../12-triton/README.md)
 
 

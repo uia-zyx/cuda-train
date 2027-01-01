@@ -1,4 +1,7 @@
 # Урок 07 · Streams, events, CUDA Graphs
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← Примитивы](../06-primitives/README.md) · [Измерения →](../08-profiling/README.md)
 
 

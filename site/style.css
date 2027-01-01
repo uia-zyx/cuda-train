@@ -144,3 +144,66 @@ mark.active-hit{color:var(--ed-active-text)}
   .diagram-caption{display:block}
   .diagram-colour-toggle{margin-top:9px;width:100%}
 }
+
+/* Sequential study route, independent of the order of files in the repository. */
+.resume-hint{margin:12px 0 0!important;font-size:.81rem!important;color:var(--muted)}
+.stage-panel{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:20px;margin:17px 0 28px}
+.stage-position{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono)}
+.stage-position-label{font-size:.77rem;letter-spacing:.065em;text-transform:uppercase;font-weight:750;color:var(--accent)}
+.stage-position-secondary{font-size:.73rem;color:var(--muted)}
+.stage-progress{height:5px;margin:10px 0 14px}
+.stage-current-title{font-size:clamp(1.38rem,2.4vw,1.8rem);letter-spacing:-.03em;margin:8px 0 5px}
+.stage-tip{font-size:.89rem;margin:0 0 17px;color:var(--muted);max-width:680px}
+.stage-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stage-nav-button{display:flex;align-items:center;gap:11px;min-height:60px;padding:11px 14px;border:1px solid var(--border);background:var(--panel2);border-radius:8px;color:var(--text);font-size:.86rem}
+.stage-nav-button:hover{text-decoration:none;border-color:var(--outline-strong);background:var(--hover)}
+.stage-nav-button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.stage-nav-button.primary:hover{background:var(--accent-hover,var(--accent-strong));color:var(--bg)}
+.stage-next .stage-arrow{order:2;margin-left:auto}
+.stage-next .stage-nav-text{text-align:left}
+.stage-arrow{flex:0 0 auto;font-size:1.28rem;font-weight:700}
+.stage-nav-text{min-width:0;display:block}
+.stage-nav-text small{display:block;font-size:.66rem;font-weight:550;letter-spacing:.02em;opacity:.8;margin-bottom:3px}
+.stage-nav-text strong{display:block;font-size:.89rem;line-height:1.28;overflow-wrap:anywhere}
+.stage-outline{margin-top:14px;border-top:1px solid var(--border);padding-top:11px}
+.stage-outline summary{cursor:pointer;min-height:40px;padding:6px 2px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.84rem;font-weight:650;color:var(--muted);list-style:none}
+.stage-outline summary::-webkit-details-marker{display:none}
+.stage-outline summary:hover{color:var(--text)}
+.stage-expand{font-size:1.12rem;line-height:1;transition:transform .14s}
+.stage-outline[open] .stage-expand{transform:rotate(180deg)}
+.stage-count{font:650 .7rem var(--mono);border:1px solid var(--border);padding:3px 6px;border-radius:4px;margin-left:5px}
+.stage-list{list-style:none;margin:7px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stage-list li{min-width:0}
+.stage-step{display:flex;align-items:center;gap:7px;min-height:46px;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.8rem;line-height:1.27}
+.stage-step:hover{text-decoration:none;border-color:var(--outline-strong);background:var(--panel2)}
+.stage-step.active{border:2px solid var(--accent);font-weight:700;background:var(--panel2)}
+.step-number{flex:0 0 auto;font:700 .72rem var(--mono);color:var(--muted)}
+.current-marker{margin-left:auto;color:var(--muted);font-size:.61rem;font-weight:750;flex:0 0 auto}
+.stage-content{min-width:0}
+.stage-footer{margin:36px 0 0;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.stage-footer-heading{margin-bottom:16px}
+.stage-footer-heading h2{margin:4px 0 7px;font-size:1.4rem}
+.stage-footer-heading p{margin:0}
+@media(max-width:1020px){.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){
+  .stage-panel{padding:15px;margin-top:12px;margin-bottom:24px}
+  .stage-position-label{font-size:.71rem}
+  .stage-position-secondary{font-size:.67rem}
+  .stage-current-title{font-size:1.36rem}
+  .stage-tip{font-size:.85rem;margin-bottom:13px}
+  .stage-nav-button{padding:10px;gap:7px;min-height:62px}
+  .stage-nav-text small{font-size:.62rem}
+  .stage-nav-text strong{font-size:.81rem}
+  .stage-arrow{font-size:1rem}
+  .stage-list{grid-template-columns:1fr}
+  .stage-outline summary{min-height:44px}
+  .stage-footer{padding:15px}
+  .stage-footer-heading h2{font-size:1.25rem}
+  .stage-footer .stage-buttons{grid-template-columns:1fr}
+}
+@media(max-width:355px){.stage-panel{padding:12px}.stage-buttons{gap:7px}.stage-nav-button{padding:8px 7px;gap:5px}.stage-nav-text strong{font-size:.76rem}.stage-position-secondary{display:none}}
+.stage-reference{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:12px 0 16px;border:1px solid var(--border);background:var(--panel2);border-radius:8px}
+.stage-reference strong{display:block;color:var(--text);font-size:.92rem;margin-bottom:3px}
+.stage-reference small{display:block;color:var(--muted);max-width:540px}
+.stage-reference a{flex-shrink:0;font-size:.81rem}
+@media(max-width:500px){.stage-reference{align-items:flex-start;flex-direction:column;padding:13px}.stage-reference a{width:100%;min-height:44px}}

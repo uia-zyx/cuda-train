@@ -12,6 +12,7 @@ from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = (
+    ("START_HERE.md", "start", "Введение простым языком"),
     ("README.md", "theory", "Теория"),
     ("DEEP_DIVE.md", "deep", "Углубление и математика"),
     ("TERMS.md", "terms", "Термины"),
@@ -25,6 +26,7 @@ DOCS = {
     "PLAN.md": "План обучения",
     "ROADMAP.md": "Полная дорожная карта (52 недели)",
     "CS_FOUNDATIONS.md": "Основы информатики",
+    "MATH_FROM_ZERO.md": "Математика с нуля",
     "CPP_SYNTAX.md": "Синтаксис C++ и CUDA",
     "GLOSSARY.md": "Словарь терминов",
     "RESEARCH.md": "Исследования и реальные проекты",
@@ -32,10 +34,13 @@ DOCS = {
     "LLM_ENGINEERING.md": "Инженерия языковых моделей (LLM)",
     "QUANTIZATION.md": "Квантование и форматы",
     "TRAINING.md": "Обучение и оптимизаторы",
+    "GPU_TUNING.md": "Практический тюнинг и шардинг GPU",
+    "HARDWARE_LABS.md": "Практические лабораторные по GPU и кластерам",
     "METRICS.md": "Справочник метрик",
     "docker/README.md": "Docker и воспроизводимый запуск",
     "EXAMPLES.md": "Все примеры",
     "INTERVIEW.md": "Собеседование",
+    "VIDEO_LESSONS.md": "Видеоуроки на русском",
     "SOURCES.md": "Источники",
     "projects/README.md": "Итоговые проекты",
     "projects/BENCHMARK.md": "Шаблон измерений",

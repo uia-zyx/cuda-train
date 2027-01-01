@@ -1,4 +1,7 @@
 # Урок 12 · Triton: kernels на Python DSL
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← PyTorch](../11-pytorch/README.md) · [Multi-GPU →](../13-distributed/README.md)
 
 

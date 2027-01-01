@@ -22,6 +22,10 @@ if __name__ == "__main__":
         assert len(data["lessons"])==15
         assert [x["number"] for x in data["lessons"]]==list(range(1,16))
         assert all({"theory","practice"} <= {s["key"] for s in l["sections"]} for l in data["lessons"])
+        for lesson in data["lessons"]:
+            if (ROOT/"lessons"/lesson["id"]/"START_HERE.md").is_file():
+                assert lesson["sections"][0]["key"]=="start", "Введение должно быть первым разделом"
+
         assert all(l["code"] for l in data["lessons"])
         assert all(q["options"][q["correct"]] for l in data["lessons"] for q in l["quiz"])
         src=ROOT/"lessons/03-math/README.md"
@@ -30,6 +34,8 @@ if __name__ == "__main__":
         assert "<table>" in rendered and "&lt;cstdio&gt;" in rendered and "<script>" not in rendered and 'href="javascript:' not in rendered
         assert url_for(ROOT,src,"reference.py")=="#lesson/03-math/code/reference.py"
         assert url_for(ROOT,src,"../04-cuda-runtime/README.md")=="#lesson/04-cuda-runtime/theory"
+        assert url_for(ROOT,src,"START_HERE.md")=="#lesson/03-math/start"
+
         assert url_for(ROOT,src,"../../PLAN.md")=="#doc/PLAN.md"
         bad=dest/"bad.json"
         bad.write_text('[{"question":"x","options":["a","b"],"correct":4,"explanation":"x"}]')

@@ -1,4 +1,7 @@
 # Урок 05 · Память, coalescing, банки
+
+**Начни здесь:** [объяснение простыми словами](START_HERE.md). Не пропускай вводный этап.
+
 [← Runtime](../04-cuda-runtime/README.md) · [Примитивы →](../06-primitives/README.md)
 
 
