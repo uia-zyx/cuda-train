@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="375" viewBox="0 0 720 375" role="img">
+<title>Наклон кривой f(x)=x²</title>
+<desc>На графике отмечены точки 2,4 и 2.5,6.25, где шаг вправо 0.5. Отношение прироста 2.25 к 0.5 равно 4.5; меньший шаг приближает наклон к 4.</desc>
+<rect width="720" height="375" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#171717">
+ <text x="30" y="35" font-size="25" font-weight="700">Как меняется результат?</text>
+ <g stroke="#333" stroke-width="1.8" fill="none">
+  <path d="M65 70 V310 H392"/>
+  <path d="M58 79 L65 67 L72 79 M381 303 L395 310 L381 317"/>
+ </g>
+ <g font-size="19"><text x="37" y="69">f(x)</text><text x="396" y="331">x</text></g>
+ <!-- x scale 90 px/unit, y scale 23 px/unit -->
+ <path d="M65 310 Q200 310 335 103" stroke="#111" stroke-width="3.3" fill="none"/>
+ <!-- (2,4): (245,218); (2.5,6.25): (290,166.25) -->
+ <path d="M205 258.8889 L324 137.2444" stroke="#888" stroke-width="2" stroke-dasharray="9 6" fill="none"/>
+ <path d="M245 218 H290 V166.25" fill="none" stroke="#111" stroke-width="2"/>
+ <path d="M245 218 V310 M290 166.25 V310" stroke="#8a8a8a" stroke-dasharray="5 6" stroke-width="1.4"/>
+ <path d="M65 218 H245 M65 166.25 H290" stroke="#aaa" stroke-dasharray="5 6" stroke-width="1.2"/>
+ <path d="M245 218 L290 166.25" stroke="#111" stroke-width="3.2"/>
+ <circle cx="245" cy="218" r="5.5" fill="#111"/>
+ <circle cx="290" cy="166.25" r="5.5" fill="#111"/>
+ <g font-size="18"><text x="38" y="224">4</text><text x="16" y="172">6.25</text><text x="238" y="337">2</text><text x="278" y="337">2.5</text><text x="58" y="338">0</text><text x="301" y="198">Δf</text><text x="259" y="240">h</text><text x="302" y="92" font-size="20">f(x)=x²</text></g>
+ <rect x="424" y="68" width="269" height="247" rx="6" stroke="#777" fill="#f4f4f4"/>
+ <g font-size="19"><text x="440" y="99" font-weight="700">Изменили вход</text><text x="440" y="128">h = 2.5 − 2 = 0.5</text><text x="440" y="165" font-weight="700">Изменился выход</text><text x="440" y="194">Δf = 6.25 − 4 = 2.25</text><text x="440" y="231" font-weight="700">Наклон отрезка</text><text x="440" y="260" font-size="22">2.25 / 0.5 = 4.5</text><text x="440" y="294" font-size="18">Уменьшаем h → наклон к 4</text></g>
+ <text x="360" y="360" font-size="18" text-anchor="middle">Штриховая касательная показывает наклон в самой точке x=2.</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="355" viewBox="0 0 720 355" role="img">
+<title>Степень, логарифм, корень</title>
+<desc>Степень ищет результат 2 умножить на себя три раза. Логарифм ищет показатель 3, а квадратный корень ищет неотрицательное основание 3.</desc>
+<rect width="720" height="355" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#171717">
+ <text x="30" y="39" font-size="25" font-weight="700">Три разных вопроса</text>
+ <g>
+  <rect x="30" y="60" width="660" height="84" rx="5" stroke="#555" fill="#f3f3f3"/>
+  <text x="48" y="87" font-size="19" font-weight="700">Степень: найти результат</text>
+  <text x="48" y="127" font-size="30">2³ = 2 × 2 × 2 =</text>
+  <rect x="375" y="97" width="80" height="38" fill="#222" rx="4"/><text x="415" y="125" font-size="29" text-anchor="middle" fill="#fff">8</text>
+  <text x="485" y="125" font-size="19">известны 2 и 3</text>
+ </g>
+ <g>
+  <rect x="30" y="154" width="660" height="84" rx="5" stroke="#555" fill="#fff"/>
+  <text x="48" y="181" font-size="19" font-weight="700">Логарифм: найти показатель</text>
+  <text x="48" y="220" font-size="30">log₂(8) =</text>
+  <rect x="240" y="190" width="80" height="38" fill="#222" rx="4"/><text x="280" y="218" font-size="29" text-anchor="middle" fill="#fff">3</text>
+  <text x="350" y="218" font-size="19">поскольку 2³ = 8</text>
+ </g>
+ <g>
+  <rect x="30" y="248" width="660" height="84" rx="5" stroke="#555" fill="#f3f3f3"/>
+  <text x="48" y="275" font-size="19" font-weight="700">Квадратный корень: найти основание</text>
+  <text x="48" y="314" font-size="30">√9 =</text>
+  <rect x="158" y="285" width="80" height="38" fill="#222" rx="4"/><text x="198" y="313" font-size="29" text-anchor="middle" fill="#fff">3</text>
+  <text x="268" y="313" font-size="19">поскольку 3 × 3 = 9</text>
+ </g>
+</g>
+</svg>

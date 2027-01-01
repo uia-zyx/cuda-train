@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img">
+<title>Длина вектора по двум координатам</title>
+<desc>Правый треугольник имеет горизонтальную сторону 3, вертикальную сторону 4, диагональ 5. Евклидова норма вычисляется как корень из суммы квадратов трёх и четырёх.</desc>
+<rect width="720" height="300" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#171717">
+ <text x="30" y="37" font-size="25" font-weight="700">Как найти длину вектора [3,4]</text>
+ <path d="M90 251 H219 V79 Z" fill="#f3f3f3" stroke="#333" stroke-width="2.5"/>
+ <path d="M90 251 L219 79" stroke="#111" stroke-width="5"/>
+ <path d="M201 251 V233 H219" fill="none" stroke="#111" stroke-width="2"/>
+ <circle cx="90" cy="251" r="5" fill="#111"/><circle cx="219" cy="79" r="5" fill="#111"/>
+ <g font-size="22" text-anchor="middle"><text x="155" y="280">3</text><text x="239" y="173">4</text><text x="132" y="151" font-size="27" font-weight="700">5</text></g>
+ <text x="215" y="66" font-size="19">[3,4]</text>
+ <rect x="305" y="67" width="385" height="190" rx="5" fill="#f4f4f4" stroke="#888"/>
+ <text x="325" y="101" font-size="20" font-weight="700">1. Квадраты координат</text>
+ <text x="325" y="128" font-size="23">3² = 9; 4² = 16</text>
+ <text x="325" y="165" font-size="20" font-weight="700">2. Сумма квадратов</text>
+ <text x="325" y="192" font-size="23">9 + 16 = 25</text>
+ <text x="325" y="225" font-size="20" font-weight="700">3. Квадратный корень</text>
+ <text x="570" y="231" font-size="28" font-weight="700">√25 = 5</text>
+</g>
+</svg>
