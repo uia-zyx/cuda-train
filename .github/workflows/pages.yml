@@ -1,4 +1,4 @@
-name: CUDA Train site
+name: Compute Atlas site
 on:
   push:
     branches: [main]

@@ -6,6 +6,7 @@ import hashlib
 import html
 from html.parser import HTMLParser
 import json
+import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -70,7 +71,24 @@ DOCS = {
     "README.md": "О курсе",
 }
 CODE_SUFFIXES = {".c", ".cc", ".cxx", ".cpp", ".hpp", ".h", ".cu", ".cuh", ".py", ".sh", ".bash", ".json", ".txt", ".mk", ".yaml", ".yml"}
-GITHUB = "https://github.com/uia-zyx/cuda-train/blob/main/"
+ORIGINAL_REPOSITORY = "uia-zyx/cuda-train"
+REPOSITORY = os.environ.get("GITHUB_REPOSITORY", ORIGINAL_REPOSITORY)
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", REPOSITORY):
+    raise ValueError("Invalid GITHUB_REPOSITORY")
+GITHUB = f"https://github.com/{REPOSITORY}/blob/main/"
+
+def self_link(value: str) -> str:
+    """Retarget only this course's own GitHub/Colab URLs after a repo rename."""
+    for prefix in ("https://github.com/", "https://colab.research.google.com/github/"):
+        old = prefix + ORIGINAL_REPOSITORY
+        if value == old or value.startswith(old + "/"):
+            return prefix + REPOSITORY + value[len(old):]
+    old_owner, old_repo = ORIGINAL_REPOSITORY.split("/", 1)
+    owner, repo = REPOSITORY.split("/", 1)
+    old_pages = f"https://{old_owner}.github.io/{old_repo}"
+    if value == old_pages or value.startswith(old_pages + "/"):
+        return f"https://{owner}.github.io/{repo}" + value[len(old_pages):]
+    return value
 SECTIONS_BY_FILE = {name: key for name, key, _ in SECTIONS}
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -78,7 +96,7 @@ def url_for(root: Path, source: Path, value: str) -> str:
     """Rewrite repository-relative links to learning views; block unsafe schemes."""
     u = urlsplit(value)
     if u.scheme in ("https", "http"):
-        return value
+        return self_link(value)
     if u.scheme or u.netloc:
         return "#"
     if not u.path:
@@ -600,8 +618,8 @@ def main():
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     # Pages and embedded previews may cache files by URL. Give each static
     # dependency its exact content revision; new HTML never loads old data.js.
-    index = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
-    for name in ("data.js", "editor.js", "playground.js", "terms.js", "app.js", "style.css"):
+    index = (Path(__file__).parent / "index.html").read_text(encoding="utf-8").replace("https://github.com/" + ORIGINAL_REPOSITORY, "https://github.com/" + REPOSITORY)
+    for name in ("data.js", "editor.js", "playground.js", "terms.js", "app.js", "style.css", "icon.svg"):
         stamp = hashlib.sha256((out / name).read_bytes()).hexdigest()[:16]
         old = f'"./{name}"'
         if old not in index:

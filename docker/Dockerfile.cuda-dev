@@ -13,7 +13,7 @@ ENV CUDA_HOME=/usr/local/cuda-${CUDA_TOOLKIT_MM} \
 COPY docker/install-toolkit.sh /tmp/install-toolkit.sh
 RUN bash /tmp/install-toolkit.sh cuda "${CUDA_TOOLKIT_MM}" "${WITH_NSIGHT}" && rm /tmp/install-toolkit.sh
 LABEL org.opencontainers.image.source="https://github.com/uia-zyx/cuda-train" \
-      org.opencontainers.image.description="CUDA Train C++/CUDA development environment"
+      org.opencontainers.image.description="Compute Atlas C++/CUDA development environment"
 WORKDIR /course
 COPY --chown=1000:1000 . .
 # No CUDA device is used here. Compile for explicitly selected GPU architectures.

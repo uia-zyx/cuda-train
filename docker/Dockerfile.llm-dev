@@ -23,7 +23,7 @@ RUN python -m pip install --no-cache-dir --index-url https://pypi.org/simple -r 
 COPY docker/bridge-wheel-headers.py /tmp/bridge-wheel-headers.py
 RUN python /tmp/bridge-wheel-headers.py && rm /tmp/bridge-wheel-headers.py
 LABEL org.opencontainers.image.source="https://github.com/uia-zyx/cuda-train" \
-      org.opencontainers.image.description="CUDA Train LLM/PyTorch/Triton development environment"
+      org.opencontainers.image.description="Compute Atlas LLM/PyTorch/Triton development environment"
 WORKDIR /course
 COPY --chown=1000:1000 . .
 # Compile the actual course custom op for sm_86, validate imports/autograd,

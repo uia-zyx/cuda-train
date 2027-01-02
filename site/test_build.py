@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from build import md_html, url_for, read_quiz, validate_svg, diagram_html, copy_diagrams, svg_has_colour
+from build import md_html, url_for, read_quiz, validate_svg, diagram_html, copy_diagrams, svg_has_colour, REPOSITORY, self_link
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -22,7 +22,12 @@ if __name__ == "__main__":
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         index=(dest/"index.html").read_text(encoding="utf-8")
-        for name in ("data.js","editor.js","playground.js","terms.js","app.js","style.css"):
+        assert "Compute Atlas" in index and "АТЛАС ВЫЧИСЛЕНИЙ" in index
+        assert f'https://github.com/{REPOSITORY}"' in index
+        assert self_link("https://github.com/uia-zyx/cuda-train-fork")=="https://github.com/uia-zyx/cuda-train-fork"
+        assert self_link("https://colab.research.google.com/github/uia-zyx/cuda-train/blob/main/notebooks/x.ipynb").endswith(f"/github/{REPOSITORY}/blob/main/notebooks/x.ipynb")
+        assert 'const KEY = "cuda-train:v1"' in (dest/"app.js").read_text(encoding="utf-8")
+        for name in ("data.js","editor.js","playground.js","terms.js","app.js","style.css","icon.svg"):
             stamp=hashlib.sha256((dest/name).read_bytes()).hexdigest()[:16]
             assert f'"./{name}?v={stamp}"' in index
         assert len(data["lessons"])==15
@@ -53,7 +58,7 @@ if __name__ == "__main__":
                 assert len(bridges)>=5 and all(l["id"] in actual for l in bridges)
                 models=[l for l in curriculum if l["module"]=="models-scratch"]
                 assert len(models)>=16 and all(l["id"] in actual for l in models)
-                notebook_lessons=[l for l in models if "colab.research.google.com/github/uia-zyx/cuda-train/blob/main/notebooks/" in l["html"]]
+                notebook_lessons=[l for l in models if f"colab.research.google.com/github/{REPOSITORY}/blob/main/notebooks/" in l["html"]]
                 assert len(notebook_lessons)>=12
                 assert len(list((ROOT/"notebooks").glob("[0-9][0-9]-*.ipynb")))==12
             assert len(glossary)>=200 and len({t["term"].casefold() for t in glossary})==len(glossary)
