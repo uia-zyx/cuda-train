@@ -20,3 +20,19 @@ jobs:
       - run: apt-get update && apt-get install -y --no-install-recommends make g++
       - run: make cuda-build ARCH=86
       - run: make clean && make cuda-build ARCH=89
+      - name: Verify the two-architecture fatbin lesson (compile only)
+        shell: bash
+        run: |
+          set -eu
+          nvcc -O2 -std=c++17 \
+            -gencode arch=compute_86,code=sm_86 \
+            -gencode arch=compute_89,code=sm_89 \
+            -gencode arch=compute_86,code=compute_86 \
+            lessons/04-cuda-runtime/00_first_kernel.cu -o first-fat
+          cuobjdump --list-elf first-fat > first-fat.elf.txt
+          cuobjdump --dump-ptx first-fat > first-fat.ptx.txt
+          cat first-fat.elf.txt
+          grep -F 'sm_86' first-fat.elf.txt
+          grep -F 'sm_89' first-fat.elf.txt
+          grep -E '^[[:space:]]*\.target[[:space:]]+sm_86([,[:space:]]|$)' first-fat.ptx.txt
+          # GPU execution is deliberately not attempted on this CPU runner.
