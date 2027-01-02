@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img"><title>Потоковый декодер UTF-8</title><desc>Приходит 208, декодер удерживает его и выводит пустую строку. Следующий байт 175 завершает Я. Третий байт 33 даёт восклицательный знак. Результат Я!</desc><rect width="640" height="440" rx="12" fill="#fff"/><g font-family="Arial,sans-serif" fill="#20242b"><text x="24" y="38" font-size="26" font-weight="bold">Почему буква приходит по частям?</text><text x="24" y="70" font-size="19">Потоковый декодер UTF-8 ждёт завершённый знак.</text>
+<g font-size="19" font-weight="bold" text-anchor="middle"><text x="100" y="111">Пришло</text><text x="320" y="111">Буфер декодера</text><text x="540" y="111">Вывод</text></g>
+<g text-anchor="middle" font-size="22">
+<rect x="31" y="125" width="138" height="63" rx="8" fill="#d9eaf6"/><text x="100" y="162">208</text>
+<rect x="207" y="125" width="226" height="63" rx="8" fill="#f0dfc8"/><text x="320" y="151">208 ждёт</text><text x="320" y="175" font-size="17">не хватает байта</text>
+<rect x="471" y="125" width="138" height="63" rx="8" fill="#e9eef2"/><text x="540" y="162">пусто</text>
+<rect x="31" y="207" width="138" height="63" rx="8" fill="#d9eaf6"/><text x="100" y="244">175</text>
+<rect x="207" y="207" width="226" height="63" rx="8" fill="#dcece3"/><text x="320" y="234">208 + 175</text><text x="320" y="257" font-size="17">полная буква</text>
+<rect x="471" y="207" width="138" height="63" rx="8" fill="#16735a"/><text x="540" y="247" fill="#fff" font-weight="bold">Я</text>
+<rect x="31" y="289" width="138" height="63" rx="8" fill="#d9eaf6"/><text x="100" y="326">33</text>
+<rect x="207" y="289" width="226" height="63" rx="8" fill="#dcece3"/><text x="320" y="326">готовый ASCII</text>
+<rect x="471" y="289" width="138" height="63" rx="8" fill="#16735a"/><text x="540" y="329" fill="#fff" font-weight="bold">!</text>
+</g><g stroke="#506275" stroke-width="2" fill="none"><path d="M169 156h30m-7-5 7 5-7 5M433 156h30m-7-5 7 5-7 5M169 238h30m-7-5 7 5-7 5M433 238h30m-7-5 7 5-7 5M169 320h30m-7-5 7 5-7 5M433 320h30m-7-5 7 5-7 5"/></g>
+<text x="24" y="390" font-size="22" font-weight="bold" fill="#166a53">Итог: Я!</text><text x="24" y="420" font-size="18">При завершении потока неполный знак — ошибка.</text></g></svg>
