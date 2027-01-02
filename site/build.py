@@ -532,6 +532,30 @@ def build_curriculum(root: Path, glossary: list[dict] | None = None) -> list[dic
         })
     return output
 
+def add_learning_context(root: Path, curriculum: list[dict], glossary: list[dict]) -> tuple[int,int]:
+    """Curated motivation, history and computational tradeoffs, never invented filler.
+    Validate IDs and every field so an author can extend the ordered audit safely.
+    """
+    path=root / "site" / "learning_context.json"
+    if not path.is_file():
+        return 0,0
+    data=json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data,dict) or set(data)!={"lessons","terms"}:
+        raise ValueError("Invalid learning context manifest")
+    keys={"problem","history","example","application","optimization","limit"}
+    for kind,items,id_field,required in (("lessons",curriculum,"id",keys|{"before"}),("terms",glossary,"term",keys)):
+        context=data[kind]
+        if not isinstance(context,dict):
+            raise ValueError(f"Invalid learning context group: {kind}")
+        lookup={item[id_field]:item for item in items}
+        for ident,record in context.items():
+            if ident not in lookup or not isinstance(record,dict) or set(record)!=required:
+                raise ValueError(f"Unknown or incomplete learning context: {kind}/{ident}")
+            if any(not isinstance(value,str) or not value.strip() or len(value)>1200 for value in record.values()):
+                raise ValueError(f"Invalid learning context text: {kind}/{ident}")
+            lookup[ident]["context"]=record
+    return len(data["lessons"]),len(data["terms"])
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -566,7 +590,10 @@ def main():
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
     glossary = build_glossary(root)
-    data = {"lessons": lessons, "docs": docs, "curriculum": build_curriculum(root, glossary), "glossary": glossary}
+    curriculum = build_curriculum(root, glossary)
+    covered, terms_covered = add_learning_context(root, curriculum, glossary)
+    data = {"lessons": lessons, "docs": docs, "curriculum": curriculum, "glossary": glossary,
+            "contextCoverage":{"lessons":covered,"totalLessons":len(curriculum),"terms":terms_covered,"totalTerms":len(glossary)}}
     # External JavaScript data, not interpolated into an HTML script tag.
     (out / "data.js").write_text("window.COURSE=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     # Pages and embedded previews may cache files by URL. Give each static
@@ -580,6 +607,7 @@ def main():
         index = index.replace(old, f'"./{name}?v={stamp}"')
     (out / "index.html").write_text(index, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Motivation and optimization context: {covered}/{len(curriculum)} lessons, {terms_covered}/{len(glossary)} terms (curated, no synthetic placeholders)")
     print(f"Built {len(data['curriculum'])} independent lessons · {len(lessons)} reference modules · {sum(len(l['sections']) for l in lessons)} sections · {sum(len(l['code']) for l in lessons)} code files · {sum(len(l['quiz']) for l in lessons)} quiz questions · {diagram_count} diagrams → {out}")
 if __name__ == "__main__":
     main()

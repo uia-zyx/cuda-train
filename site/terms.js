@@ -21,7 +21,7 @@
   function addEntry(w,priority=2) {
     if(!w||typeof w.term!=="string"||!w.term.trim()||typeof w.meaning!=="string"||!w.meaning.trim())return;
     const id=terms.length;
-    terms.push({term:w.term,pronunciation:String(w.pronunciation||""),meaning:w.meaning,example:String(w.example||"")});
+    terms.push({term:w.term,pronunciation:String(w.pronunciation||""),meaning:w.meaning,example:String(w.example||""),context:w.context&&typeof w.context==="object"?w.context:null});
     addAlias(w.term,id,priority);
     for(const part of w.term.split(" / "))if(part!==w.term)addAlias(part,id,priority-1);
     // Only straightforward English plurals from curated single-word terms.
@@ -120,8 +120,17 @@
     const section=create("div","term-definition");
     if(includeTitle)section.append(create("h3","",item.term));
     if(item.pronunciation)section.append(create("p","term-reading","Как прочитать: "+item.pronunciation));
+    if(item.context?.problem)section.append(create("p","term-context-problem","Зачем нужно: "+item.context.problem));
     section.append(create("p","term-meaning",item.meaning));
     if(item.example)section.append(create("p","term-example","Пример: "+item.example));
+    if(item.context){
+      const details=create("div","term-context-more");
+      for(const [label,key] of [["История и задача","history"],["Простой пример","example"],["Применение","application"],["Вычисления и оптимизация","optimization"],["Ограничение","limit"]]){
+        if(!item.context[key])continue;
+        const line=create("p","term-context-line");line.append(create("strong","",label+": "),document.createTextNode(item.context[key]));details.append(line);
+      }
+      section.append(details);
+    }
     return section;
   }
   function open(button,ids,title=null){
@@ -130,7 +139,7 @@
     trigger=button;button.setAttribute("aria-expanded","true");
     heading.textContent=title||(terms[ids[0]]?.term||"Термины");
     body.replaceChildren(...ids.map(id=>definition(id,!!title)));
-    if(ids.some(id=>/^(ln|lg|exp|isclose|sqrt|log₂|Вещественные|Иррациональное|Предел)\b/i.test(terms[id]?.term)||/^(Вещественные|Иррациональное|Предел)/.test(terms[id]?.term))){const math=create("a","term-full","Полное объяснение в математике ↗");math.href="#doc/MATH_FROM_ZERO.md";body.append(math);}
+    if(ids.some(id=>/^(ln|lg|exp|isclose|sqrt|log₂|Вещественные|Иррациональное|Предел)\b/i.test(terms[id]?.term)||/^(Вещественные|Иррациональное|Предел)/.test(terms[id]?.term))){const math=create("a","term-full","Полное объяснение в математике ↗");math.href="#study/math-2c98c9cc5215";body.append(math);}
     if(ids.some(id=>/^(Quantization|Scale|Zero point|Exponent|Mantissa|Bias|Nibble|INT4|INT8|FP4|NVFP4|MXFP4|E2M1)\b/i.test(terms[id]?.term))){const quant=create("a","term-full","Полное объяснение квантования ↗");quant.href="#doc/QUANTIZATION.md";body.append(quant);}
     if(window.COURSE?.docs?.some(d=>d.id==="GLOSSARY.md")){
       const link=create("a","term-full","Полный словарь ↗");link.href="#doc/GLOSSARY.md";body.append(link);

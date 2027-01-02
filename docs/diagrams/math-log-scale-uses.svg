@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="476" viewBox="0 0 640 476" role="img">
+<title>Обычная шкала и десятичная логарифмическая шкала</title>
+<desc>На обычной шкале от 0 до 1000 числа 1 и 10 почти совпадают у начала, 100 стоит ближе к началу, а 1000 далеко. На логарифмической шкале 1,10,100,1000 отстоят друг от друга на одинаковые интервалы, потому что соседние значения отличаются в 10 раз.</desc>
+<rect width="640" height="476" rx="14" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="24" y="40" font-size="26" font-weight="700">Как сравнить очень разные числа?</text>
+<text x="24" y="73" font-size="20">Одни и те же четыре числа на двух шкалах.</text>
+<text x="24" y="120" font-size="22" font-weight="700">Обычная (разность)</text>
+<path d="M54 178H584" fill="none" stroke="#333f50" stroke-width="2.5"/>
+<g stroke="#1b57a6" stroke-width="2.5" fill="#1b57a6">
+<path d="M55 165V191"/><path d="M59 165V191"/><path d="M107 165V191"/><path d="M584 165V191"/>
+</g>
+<path d="M55 163L35 145M59 163L80 145" fill="none" stroke="#1b57a6" stroke-width="1.5"/>
+<text x="28" y="141" font-size="17">1</text><text x="76" y="141" font-size="17">10</text>
+<text x="107" y="215" text-anchor="middle" font-size="19">100</text><text x="584" y="215" text-anchor="middle" font-size="19">1000</text>
+<text x="24" y="247" font-size="18" fill="#414b58">Между 10 и 100 разность 90, до 1000 — 900.</text>
+<path d="M24 268H616" stroke="#d5d9de"/>
+<text x="24" y="306" font-size="22" font-weight="700">Логарифмическая (отношение)</text>
+<path d="M54 355H584" fill="none" stroke="#333f50" stroke-width="2.5"/>
+<g stroke="#b65c15" stroke-width="2.5"><path d="M54 342V368"/><path d="M231 342V368"/><path d="M407 342V368"/><path d="M584 342V368"/></g>
+<g font-size="20" text-anchor="middle" font-weight="700"><text x="54" y="392">1</text><text x="231" y="392">10</text><text x="407" y="392">100</text><text x="584" y="392">1000</text></g>
+<g fill="#984909" font-size="20" text-anchor="middle" font-weight="700"><text x="142" y="342">×10</text><text x="319" y="342">×10</text><text x="495" y="342">×10</text></g>
+<g font-size="18" text-anchor="middle"><text x="54" y="419">lg=0</text><text x="231" y="419">lg=1</text><text x="407" y="419">lg=2</text><text x="584" y="419">lg=3</text></g>
+<text x="24" y="456" font-size="19">Равный шаг на шкале = одинаковый множитель.</text>
+</g></svg>

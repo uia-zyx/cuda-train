@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="557" viewBox="0 0 640 557" role="img">
+<title>Восемь чисел: семь сложений, три зависимых этапа</title>
+<desc>Четыре попарных суммы сначала дают 3,7,11,15, две следующие дают 10,26, последняя сумма даёт 36. Всего 4+2+1=7 сложений, но зависимая глубина 3 этапа.</desc>
+<rect width="640" height="557" rx="14" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="24" y="40" font-size="26" font-weight="700">Семь сложений за три этапа</text>
+<text x="24" y="73" font-size="19">Пары одного уровня могут считаться одновременно.</text>
+<g stroke="#a2afbf" stroke-width="2" fill="none">
+<path d="M60 146L94 219M128 146L94 219M196 146L230 219M264 146L230 219M332 146L366 219M400 146L366 219M468 146L502 219M536 146L502 219"/>
+<path d="M94 263L162 328M230 263L162 328M366 263L434 328M502 263L434 328"/>
+<path d="M162 372L298 437M434 372L298 437"/>
+</g>
+<g fill="#e1edfc" stroke="#1b57a6" stroke-width="2">
+<rect x="37" y="101" width="46" height="45" rx="6"/><rect x="105" y="101" width="46" height="45" rx="6"/><rect x="173" y="101" width="46" height="45" rx="6"/><rect x="241" y="101" width="46" height="45" rx="6"/><rect x="309" y="101" width="46" height="45" rx="6"/><rect x="377" y="101" width="46" height="45" rx="6"/><rect x="445" y="101" width="46" height="45" rx="6"/><rect x="513" y="101" width="46" height="45" rx="6"/>
+</g>
+<g text-anchor="middle" font-size="23" font-weight="700"><text x="60" y="130">1</text><text x="128" y="130">2</text><text x="196" y="130">3</text><text x="264" y="130">4</text><text x="332" y="130">5</text><text x="400" y="130">6</text><text x="468" y="130">7</text><text x="536" y="130">8</text></g>
+<g fill="#fff0df" stroke="#b65c15" stroke-width="2"><rect x="64" y="219" width="60" height="44" rx="7"/><rect x="200" y="219" width="60" height="44" rx="7"/><rect x="336" y="219" width="60" height="44" rx="7"/><rect x="472" y="219" width="60" height="44" rx="7"/><rect x="122" y="328" width="80" height="44" rx="7"/><rect x="394" y="328" width="80" height="44" rx="7"/></g>
+<g text-anchor="middle" font-size="23" font-weight="700"><text x="94" y="248">3</text><text x="230" y="248">7</text><text x="366" y="248">11</text><text x="502" y="248">15</text><text x="162" y="357">10</text><text x="434" y="357">26</text></g>
+<g fill="#177148" stroke="#177148" stroke-width="2"><rect x="250" y="437" width="96" height="48" rx="8"/></g>
+<text x="298" y="468" text-anchor="middle" fill="#fff" font-weight="700" font-size="27">36</text>
+<g font-size="17" font-weight="700"><text x="24" y="196">Этап 1 · четыре сложения</text><text x="24" y="306">Этап 2 · два сложения</text><text x="24" y="415">Этап 3 · одно сложение</text></g>
+<text x="24" y="524" font-size="21" font-weight="700">Работа 4+2+1=7 · глубина log₂(8)=3</text>
+<text x="24" y="547" font-size="16">При достаточном количестве исполнителей.</text>
+</g></svg>

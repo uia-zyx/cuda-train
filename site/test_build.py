@@ -40,6 +40,15 @@ if __name__ == "__main__":
             assert {"architectures","frontier","cuda135"} <= {l["module"] for l in curriculum}
             assert all("<script>" not in l["html"] and 'href="javascript:' not in l["html"] for l in curriculum)
             glossary=data["glossary"]
+            if (ROOT/"site"/"learning_context.json").is_file():
+                authored=json.loads((ROOT/"site"/"learning_context.json").read_text(encoding="utf-8"))
+                actual={l["id"]:l["context"] for l in curriculum if "context" in l}
+                actual_terms={t["term"]:t["context"] for t in glossary if "context" in t}
+                assert actual==authored["lessons"] and actual_terms==authored["terms"]
+                assert len(actual)>=80 and len(actual_terms)>=47
+                assert data["contextCoverage"]=={"lessons":len(actual),"totalLessons":len(curriculum),"terms":len(actual_terms),"totalTerms":len(glossary)}
+                assert all(x["id"] in actual for x in curriculum[:80])
+                assert "log₂ N / log₂(x) / log2 / log₂" in actual_terms
             assert len(glossary)>=200 and len({t["term"].casefold() for t in glossary})==len(glossary)
             assert all(0<=i<len(glossary) for l in curriculum for i in l["terms"])
             lifetime=next(l for l in curriculum if l["title"]=="Lifetime асинхронных буферов")
