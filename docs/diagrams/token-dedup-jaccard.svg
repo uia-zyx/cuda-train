@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img">
+<title>Коэффициент Жаккара как доля общих шинглов</title>
+<desc>Три шингла в каждом документе: два общих, один только A и один только B. Объединение содержит четыре уникальных пары; коэффициент Жаккара равен 2/4=0.5. Общие элементы выделены рамкой и надписью, а не только цветом.</desc>
+<rect width="640" height="510" rx="14" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="26" y="40" font-weight="700" font-size="26">Сколько общих частей текста?</text>
+<text x="26" y="75" font-size="20">A: красный шар летит вверх</text>
+<text x="26" y="103" font-size="20">B: красный шар летит быстро</text>
+<rect x="25" y="136" width="399" height="236" rx="24" fill="#e1edfc" stroke="#1b57a6" stroke-width="3"/>
+<rect x="216" y="136" width="399" height="236" rx="24" fill="#ffe9cc" fill-opacity="0.8" stroke="#b65c15" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="216" y="136" width="208" height="236" rx="8" fill="#dbece3" stroke="#177148" stroke-width="3"/>
+<g text-anchor="middle" font-weight="700" font-size="21">
+<text x="120" y="176" fill="#1b57a6">Только A</text><text x="320" y="176" fill="#177148">Общие A и B</text><text x="520" y="176" fill="#984909">Только B</text></g>
+<g text-anchor="middle" font-size="19">
+<text x="120" y="245">летит</text><text x="120" y="272">вверх</text>
+<rect x="228" y="206" width="184" height="50" rx="6" fill="#ffffff" stroke="#177148" stroke-width="2"/><text x="320" y="236">красный шар</text>
+<rect x="228" y="273" width="184" height="50" rx="6" fill="#ffffff" stroke="#177148" stroke-width="2"/><text x="320" y="303">шар летит</text>
+<text x="520" y="245">летит</text><text x="520" y="272">быстро</text>
+</g>
+<g text-anchor="middle" font-size="19" font-weight="700">
+<text x="120" y="346">1 шингл</text><text x="320" y="346">2 шингла</text><text x="520" y="346">1 шингл</text>
+</g>
+<text x="26" y="410" font-size="21">Пересечение: 2. Объединение: 4.</text>
+<text x="26" y="449" font-weight="700" font-size="27">J = 2 / 4 = 0.5 (50%)</text>
+<text x="26" y="486" font-size="18" fill="#414b58">Сходство наборов словесных пар, не смыслов.</text>
+</g></svg>

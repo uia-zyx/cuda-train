@@ -275,3 +275,99 @@ for bad in [[([], [])], [([1],[])] ]:
         self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', program],
                                                  text=True, timeout=10),
                          expected_padding + expected_packing)
+
+    def test_dedup_examples_and_independent_oracles(self):
+        text = (ROOT / 'DATA_TOKENIZATION.md').read_text(encoding='utf-8')
+        blocks = re.findall(r"```python\n(.*?)\n```", text, re.S)
+        markers = ['def sha_text', 'def normalized_key_demo', 'def shingles_demo',
+                   'def signature_demo', 'def lsh_candidate_probability']
+        expected = [
+            "[97, 98, 99] 32 64\n"
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\n"
+            "True False\n",
+            "ёж й\nFalse True\nstrasse\nFalse\n",
+            "[('красный', 'шар'), ('летит', 'вверх'), ('шар', 'летит')]\n"
+            "[('красный', 'шар'), ('шар', 'летит')]\n3 3 4 0.5\nNone\n",
+            "['a', 'b', 'c', 'b']\n['a', 'b', 'a', 'd']\n12 24 0.5\n",
+            "0.2 0.0784\n0.5 0.4375\n0.8 0.8704\n",
+        ]
+        snippets = []
+        for marker, output in zip(markers, expected):
+            selected = [code for code in blocks if marker in code]
+            self.assertEqual(len(selected), 1)
+            snippets.append(selected[0])
+            self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', selected[0]],
+                                                     text=True, timeout=10), output)
+        lab = str(ROOT / 'lessons/10-transformers/data_tokenization_lab.py')
+        oracle = r"""
+import itertools, math, runpy
+module = runpy.run_path(LAB_PATH)
+
+samples = ["", "abc", "ABC", "  ЁЖ\tИ\u0306  ", "ёж й", "е", "ё",
+           "Straße", "strasse", "🙂", "a a a", "a b a c", "x\n  y"]
+for text in samples:
+    assert sha_text(text) == module["sha"](text)
+    assert normalized_key_demo(text) == module["normalized_key"](text)
+for a, b in itertools.product(samples, repeat=2):
+    assert exact_copy(a, b) == (a.encode("utf-8") == b.encode("utf-8"))
+
+def list_shingles(text, k):
+    words = module["normalized_key"](text).split()
+    unique = []
+    for i in range(len(words)):
+        if i+k <= len(words):
+            piece = tuple(words[i+j] for j in range(k))
+            if piece not in unique:
+                unique.append(piece)
+    return unique
+
+for k in range(1,5):
+    for a, b in itertools.product(samples, repeat=2):
+        a_list, b_list = list_shingles(a,k), list_shingles(b,k)
+        a_set, b_set = shingles_demo(a,k), shingles_demo(b,k)
+        assert a_set == set(a_list) == module["shingles"](a,k)
+        assert b_set == set(b_list) == module["shingles"](b,k)
+        common = sum(1 for x in a_list if x in b_list)
+        union = len(a_list) + sum(1 for x in b_list if x not in a_list)
+        expected = common / union if union else None
+        assert jaccard_demo(a_set,b_set) == expected
+        assert module["jaccard"](a_set,b_set) == expected
+for function in (shingles_demo, module["shingles"]):
+    try:
+        function("abc",0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid k accepted")
+
+universe = ("a","b","c","d")
+orders = list(itertools.permutations(universe))
+sets = [set(group) for n in range(1,5) for group in itertools.combinations(universe,n)]
+for a,b in itertools.product(sets, repeat=2):
+    sig_a, sig_b = signature_demo(a,orders), signature_demo(b,orders)
+    # Independent reference, select minimum position in each permutation.
+    ref_a = [min(a,key=order.index) for order in orders]
+    ref_b = [min(b,key=order.index) for order in orders]
+    assert sig_a == ref_a and sig_b == ref_b
+    equal = sum(x == y for x,y in zip(sig_a,sig_b))
+    assert math.isclose(equal/len(orders), len(a & b)/len(a | b))
+
+# Explicit Bernoulli event enumeration, independent of the closed formula.
+for similarity in (0.,0.2,0.5,0.8,1.):
+    for rows,bands in ((1,1),(2,2),(3,2)):
+        total=0.
+        for pattern in itertools.product([False,True],repeat=rows*bands):
+            if any(all(pattern[i*rows:(i+1)*rows]) for i in range(bands)):
+                count=sum(pattern)
+                total += similarity**count * (1-similarity)**(len(pattern)-count)
+        assert math.isclose(total,lsh_candidate_probability(similarity,rows,bands),abs_tol=1e-12)
+try:
+    signature_demo(set(), orders)
+except ValueError:
+    pass
+else:
+    raise AssertionError("empty MinHash accepted")
+"""
+        program = "\n".join(snippets) + "\nLAB_PATH=" + repr(lab) + "\n" + oracle
+        self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', program],
+                                                 text=True, timeout=10), "".join(expected))
