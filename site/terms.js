@@ -131,6 +131,7 @@
     heading.textContent=title||(terms[ids[0]]?.term||"Термины");
     body.replaceChildren(...ids.map(id=>definition(id,!!title)));
     if(ids.some(id=>/^(ln|lg|exp|isclose|sqrt|log₂|Вещественные|Иррациональное|Предел)\b/i.test(terms[id]?.term)||/^(Вещественные|Иррациональное|Предел)/.test(terms[id]?.term))){const math=create("a","term-full","Полное объяснение в математике ↗");math.href="#doc/MATH_FROM_ZERO.md";body.append(math);}
+    if(ids.some(id=>/^(Quantization|Scale|Zero point|Exponent|Mantissa|Bias|Nibble|INT4|INT8|FP4|NVFP4|MXFP4|E2M1)\b/i.test(terms[id]?.term))){const quant=create("a","term-full","Полное объяснение квантования ↗");quant.href="#doc/QUANTIZATION.md";body.append(quant);}
     if(window.COURSE?.docs?.some(d=>d.id==="GLOSSARY.md")){
       const link=create("a","term-full","Полный словарь ↗");link.href="#doc/GLOSSARY.md";body.append(link);
     }
