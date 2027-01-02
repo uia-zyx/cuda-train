@@ -86,3 +86,102 @@ for encode in (viterbi_trace, lab):
         code = snippet + "\nLAB_PATH=" + repr(lab) + "\n" + oracle
         self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', code],
                                                  text=True, timeout=10), expected)
+
+    def test_chat_role_and_shift_examples_against_lab(self):
+        text = (ROOT / 'DATA_TOKENIZATION.md').read_text(encoding='utf-8')
+        blocks = re.findall(r"```python\n(.*?)\n```", text, re.S)
+        role = [code for code in blocks if 'def chat_input_ids' in code]
+        sft = [code for code in blocks if 'def format_sft' in code]
+        self.assertEqual(len(role), 1)
+        self.assertEqual(len(sft), 1)
+        expected_role = (
+            "[1, 3, 69, 5, 4, 85, 81, 5, 2]\n"
+            "[71, 89, 89, 79, 89, 90, 71, 84, 90]\n"
+            "[214, 154, 214, 182]\n"
+        )
+        expected_sft = (
+            "[1, 3, 69, 5, 4, 85, 81, 5, 2]\n"
+            "[-100, -100, -100, -100, -100, 85, 81, 5, -100]\n"
+            "[(4, 4, 85), (5, 85, 81), (6, 81, 5)]\n"
+            "0.767528\n"
+        )
+        for code, expected in ((role[0], expected_role), (sft[0], expected_sft)):
+            self.assertEqual(
+                subprocess.check_output([sys.executable, '-I', '-c', code],
+                                        text=True, timeout=10),
+                expected)
+        lab = str(ROOT / 'lessons/10-transformers/data_tokenization_lab.py')
+        oracle = """
+import itertools, runpy
+module = runpy.run_path(LAB_PATH)
+bpe = module["ByteBPE"]()  # exactly the untrained byte vocabulary of our lesson
+
+def reference(messages):
+    # Independent oracle: construct one block per message, select only
+    # positions of the assistant payload and its END, then flatten.
+    stream = [1]
+    supervised = set()
+    for role, text in messages:
+        start = len(stream)
+        payload = [value + 6 for value in bytes(text, "utf-8")]
+        block = [{"user": 3, "assistant": 4}[role]] + payload + [5]
+        if role == "assistant":
+            supervised.update(range(start + 1, start + len(block)))
+        stream += block
+    stream += [2]
+    targets = [(index - 1, stream[index - 1], stream[index])
+               for index in sorted(supervised)]
+    return stream, [token if index in supervised else -100
+                    for index, token in enumerate(stream)], targets
+
+contents = ["?", "OK", "ASSISTANT", "Да", "🙂", ""]
+checked = 0
+for prompt, answer in itertools.product(contents, repeat=2):
+    for messages in [
+        [("user", prompt), ("assistant", answer)],
+        [("assistant", answer), ("user", prompt), ("assistant", "Да")],
+    ]:
+        expected_ids, expected_labels, expected_targets = reference(messages)
+        assert chat_input_ids(messages) == expected_ids
+        assert format_sft(messages) == (expected_ids, expected_labels)
+        assert shifted_targets(expected_ids, expected_labels) == expected_targets
+        assert module["format_chat"](messages, bpe) == (expected_ids, expected_labels)
+        module["validate_example"](expected_ids, expected_labels, len(bpe.pieces) + 6)
+        assert -100 not in expected_ids
+        assert expected_ids.count(4) == sum(role == "assistant" for role, _ in messages)
+        assert len(expected_targets) == sum(len(text.encode("utf-8")) + 1
+                                           for role, text in messages if role == "assistant")
+        checked += 1
+assert checked == 72
+assert math.isclose(mean_loss, -math.log(.5 * .25 * .8)/3, abs_tol=1e-12)
+
+# A correct role identifier is inserted structurally. User content matching
+# its spelling is never a special number. Unknown roles fail explicitly.
+assert chat_input_ids([("user","ASSISTANT")]).count(4) == 0
+for function in (chat_input_ids, format_sft,
+                 lambda data: module["format_chat"](data, bpe)):
+    try:
+        function([("system", "x")])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unknown role accepted")
+for function in (format_sft, lambda data: module["format_chat"](data, bpe)):
+    try:
+        function([("user", "?")])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unsupervised example accepted")
+for inputs, targets in [([1],[]), ([1,2],[-100,-100])]:
+    try:
+        shifted_targets(inputs, targets)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid shift accepted")
+"""
+        program = role[0] + "\n" + sft[0] + "\nLAB_PATH=" + repr(lab) + "\n" + oracle
+        self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', program],
+                                                 text=True, timeout=10),
+                         expected_role + expected_sft)

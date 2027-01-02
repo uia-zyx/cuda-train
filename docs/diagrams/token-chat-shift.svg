@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="660" viewBox="0 0 640 660" role="img">
+<title>Один сдвиг меток и три цели ассистента</title>
+<desc>Ключевые позиции 4–7 диалога. Логиты позиции 4 предсказывают метку 5, 85; логиты позиции 5 предсказывают метку 6, 81; логиты позиции 6 предсказывают метку 7, END=5. Метка на самой позиции 4 игнорируется. Средняя ошибка трёх целей около 0.767528.</desc>
+<rect width="640" height="660" rx="14" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="24" y="40" font-size="26" font-weight="700">Логиты предсказывают следующий ID</text>
+<text x="24" y="73" font-size="19">Фрагмент диалога: четыре соседние позиции.</text>
+<g text-anchor="middle" font-size="22" font-weight="700">
+<text x="206" y="112">4</text><text x="323" y="112">5</text><text x="440" y="112">6</text><text x="557" y="112">7</text></g>
+<text x="25" y="112" font-size="19" font-weight="700">Позиция</text>
+<g fill="#e0ecfc" stroke="#1b57a6" stroke-width="2">
+<rect x="153" y="125" width="106" height="51" rx="7"/><rect x="270" y="125" width="106" height="51" rx="7"/><rect x="387" y="125" width="106" height="51" rx="7"/><rect x="504" y="125" width="106" height="51" rx="7"/>
+</g>
+<text x="25" y="147" font-size="18" font-weight="700">Вход</text><text x="25" y="169" font-size="18">input_ids</text>
+<g text-anchor="middle" font-size="23" font-weight="700">
+<text x="206" y="157">4</text><text x="323" y="157">85</text><text x="440" y="157">81</text><text x="557" y="157">5</text>
+</g>
+<g fill="#edf0f3" stroke="#707981" stroke-width="2" stroke-dasharray="6 4"><rect x="153" y="247" width="106" height="51" rx="7"/></g>
+<g fill="#fff0de" stroke="#b65c15" stroke-width="2">
+<rect x="270" y="247" width="106" height="51" rx="7"/><rect x="387" y="247" width="106" height="51" rx="7"/><rect x="504" y="247" width="106" height="51" rx="7"/>
+</g>
+<g stroke="#0c5dba" stroke-width="4" fill="none">
+<path d="M206 177 L316 239"/><path d="M323 177 L433 239"/><path d="M440 177 L550 239"/>
+</g>
+<g fill="#0c5dba">
+<path d="M305 239L323 243L313 228Z"/><path d="M422 239L440 243L430 228Z"/><path d="M539 239L557 243L547 228Z"/>
+</g>
+<text x="25" y="270" font-size="18" font-weight="700">Цель</text><text x="25" y="291" font-size="18">labels</text>
+<g text-anchor="middle" font-size="23" font-weight="700">
+<text x="206" y="279" fill="#505a67">−100</text><text x="323" y="279">85</text><text x="440" y="279">81</text><text x="557" y="279">5</text></g>
+<text x="25" y="329" font-size="19" font-weight="700">Стрелка: ряд логитов → метка следующей позиции.</text>
+<text x="25" y="359" font-size="19">Метка 4-й позиции = −100, но ряд 4-й позиции</text>
+<text x="25" y="384" font-size="19">участвует: его цель стоит на 5-й позиции.</text>
+<path d="M25 410H615" stroke="#d5d9de" stroke-width="1.5"/>
+<text x="25" y="443" font-size="23" font-weight="700">Ошибка только трёх разрешённых целей</text>
+<g font-size="19">
+<text x="25" y="478">4 → 85</text><text x="220" y="478">p = 0.50</text><text x="435" y="478">−ln(p) = 0.693</text>
+<text x="25" y="514">5 → 81</text><text x="220" y="514">p = 0.25</text><text x="435" y="514">−ln(p) = 1.386</text>
+<text x="25" y="550">6 → 5</text><text x="220" y="550">p = 0.80</text><text x="435" y="550">−ln(p) = 0.223</text>
+</g>
+<rect x="25" y="571" width="590" height="52" rx="8" fill="#dbece3" stroke="#177148" stroke-width="2"/>
+<text x="45" y="604" font-size="22" font-weight="700">Среднее: сумма ошибок / 3 ≈ 0.767528</text>
+<text x="25" y="647" font-size="17" fill="#414b58">Пунктир: исключённая метка. Сплошные стрелки: цели.</text>
+</g></svg>
