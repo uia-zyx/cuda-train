@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
 for p in root.rglob("*.md"):
-    if "build" in p.parts:continue
+    if any(name in p.parts for name in ("build", "node_modules", "dist")):continue
     # Code examples may contain C++/Triton expressions like kernel[grid](...).
     # Fenced and inline literals are not Markdown navigation links.
     content=re.sub(r"(?ms)^\s*```[^\n]*\n.*?^\s*```\s*$","",p.read_text())
