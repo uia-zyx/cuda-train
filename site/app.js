@@ -553,7 +553,7 @@
     }else{content.innerHTML=home();document.title="Compute Atlas · Атлас вычислений"}
     if(r.page==="home"&&window.CudaPlayground){const actions=content.querySelector(".hero-actions");if(actions){const b=document.createElement("button");b.type="button";b.className="pg-home";b.textContent="▶ Песочница кода";b.onclick=()=>window.CudaPlayground.standalone();actions.append(b)}}
     if(r.page==="home")content.querySelectorAll(".micro-module").forEach(d=>d.addEventListener("toggle",()=>d.open?openModules.add(d.dataset.module):openModules.delete(d.dataset.module)));
-    sidebar();enhanceReading(content,r);addCopy();enhanceDiagrams(content);window.CudaTerms?.enhance(content,{skipGlossary:r.doc?.id==="GLOSSARY.md"||r.section==="terms"});setMenu(false);
+    sidebar();enhanceReading(content,r);addCopy();enhanceDiagrams(content);window.ComputeVisuals?.enhance(content);window.CudaTerms?.enhance(content,{skipGlossary:r.doc?.id==="GLOSSARY.md"||r.section==="terms"});setMenu(false);
     renderedBase=routeBase();
     if(!jumpToReadingSection(focus)&&focus){window.scrollTo({top:0,behavior:"instant"});content.focus({preventScroll:true})}
     if(r.lesson&&focus){const panel=content.querySelector(".stage-panel");if(panel)panel.setAttribute("data-focused","true")}

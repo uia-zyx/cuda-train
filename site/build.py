@@ -230,7 +230,8 @@ def diagram_html(root: Path, source: Path, alt: str, link: str) -> str:
     validate_svg(p)
     href = "./diagrams/" + quote(p.name)
     colour = "yes" if svg_has_colour(p) else "no"
-    return (f'<span class="diagram" data-diagram-colour="{colour}"><a href="{E(href)}" target="_blank" rel="noopener noreferrer" '
+    visual = ' data-visual="slide-rule"' if p.name == "math-slide-rule.svg" else ""
+    return (f'<span class="diagram" data-diagram-colour="{colour}"{visual}><a href="{E(href)}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{E(alt)} — открыть изображение полностью"><img src="{E(href)}" '
             f'alt="{E(alt)}" loading="lazy" decoding="async"></a>'
             f'<span class="diagram-caption">{E(alt)} · нажмите для увеличения ↗</span></span>')
@@ -606,7 +607,7 @@ def main():
             else:
                 docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "editor.js", "playground.js", "terms.js", "icon.svg"):
+    for name in ("index.html", "style.css", "app.js", "editor.js", "playground.js", "terms.js", "visuals.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
     glossary = build_glossary(root)
@@ -619,7 +620,7 @@ def main():
     # Pages and embedded previews may cache files by URL. Give each static
     # dependency its exact content revision; new HTML never loads old data.js.
     index = (Path(__file__).parent / "index.html").read_text(encoding="utf-8").replace("https://github.com/" + ORIGINAL_REPOSITORY, "https://github.com/" + REPOSITORY)
-    for name in ("data.js", "editor.js", "playground.js", "terms.js", "app.js", "style.css", "icon.svg"):
+    for name in ("data.js", "editor.js", "playground.js", "terms.js", "app.js", "style.css", "visuals.js", "icon.svg"):
         stamp = hashlib.sha256((out / name).read_bytes()).hexdigest()[:16]
         old = f'"./{name}"'
         if old not in index:

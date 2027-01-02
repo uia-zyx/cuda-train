@@ -18,7 +18,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as temp:
         dest=Path(temp)
         subprocess.run([sys.executable,str(HERE/"build.py"),"--root",str(ROOT),"--out",str(dest)],check=True)
-        for f in ("index.html","style.css","app.js","editor.js","playground.js","terms.js","data.js","icon.svg",".nojekyll"):
+        for f in ("index.html","style.css","app.js","editor.js","playground.js","terms.js","visuals.js","data.js","icon.svg",".nojekyll"):
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         index=(dest/"index.html").read_text(encoding="utf-8")
@@ -27,10 +27,12 @@ if __name__ == "__main__":
         assert self_link("https://github.com/uia-zyx/cuda-train-fork")=="https://github.com/uia-zyx/cuda-train-fork"
         assert self_link("https://colab.research.google.com/github/uia-zyx/cuda-train/blob/main/notebooks/x.ipynb").endswith(f"/github/{REPOSITORY}/blob/main/notebooks/x.ipynb")
         assert 'const KEY = "cuda-train:v1"' in (dest/"app.js").read_text(encoding="utf-8")
-        for name in ("data.js","editor.js","playground.js","terms.js","app.js","style.css","icon.svg"):
+        for name in ("data.js","editor.js","playground.js","terms.js","app.js","style.css","visuals.js","icon.svg"):
             stamp=hashlib.sha256((dest/name).read_bytes()).hexdigest()[:16]
             assert f'"./{name}?v={stamp}"' in index
         assert len(data["lessons"])==15
+        ruler = next(x for x in data["curriculum"] if 'math-slide-rule.svg' in x["html"])
+        assert 'data-visual="slide-rule"' in ruler["html"] and 'math-log-linear-scale.svg' in ruler["html"]
         rounding = next(x for x in data["curriculum"] if 'math-basic-rounding.svg' in x["html"])
         assert 'data-diagram-colour="yes"' in rounding["html"]
         assert svg_has_colour(ROOT/"docs/diagrams/math-basic-rounding.svg")
