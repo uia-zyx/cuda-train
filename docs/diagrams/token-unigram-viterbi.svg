@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="590" viewBox="0 0 640 590" role="img">
+<title>Алгоритм Витерби на строке aba</title>
+<desc>Вершины 0, 1, 2, 3 — границы букв. Допустимые рёбра: 0→1 a, 0→2 ab, 1→2 b, 1→3 ba, 2→3 a. Сплошной толстый путь 0→1→3 оптимален, пунктирный путь 0→2→3 проигрывает.</desc>
+<rect width="640" height="590" rx="14" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="26" y="40" font-size="25" font-weight="700">Где можно разрезать «aba»?</text>
+<text x="26" y="73" font-size="20">0 перед первой буквой, 3 после последней.</text>
+<g fill="#f4f5f7" stroke="#9aa3ae" stroke-width="1.5">
+<rect x="76" y="97" width="161" height="54"/><rect x="237" y="97" width="161" height="54"/><rect x="398" y="97" width="161" height="54"/>
+</g>
+<g text-anchor="middle" font-size="25" font-weight="700"><text x="156" y="132">a</text><text x="316" y="132">b</text><text x="478" y="132">a</text></g>
+<g text-anchor="middle" fill="#414b58" font-size="19"><text x="76" y="182">0</text><text x="237" y="182">1</text><text x="398" y="182">2</text><text x="559" y="182">3</text></g>
+<g fill="none" stroke="#8d939b" stroke-width="1.4" stroke-dasharray="4 5"><path d="M76 190V249"/><path d="M237 190V249"/><path d="M398 190V249"/><path d="M559 190V249"/></g>
+<g fill="none">
+<!-- 0 to 2, rejected: arc above nodes -->
+<path d="M94 260 C154 192 320 192 379 260" stroke="#d77b29" stroke-width="4" stroke-dasharray="10 7"/>
+<!-- 0 to 1, chosen -->
+<path d="M99 285H213" stroke="#1b57a6" stroke-width="8"/>
+<!-- 1 to 2, another candidate -->
+<path d="M261 285H374" stroke="#707981" stroke-width="3"/>
+<!-- 2 to 3, rejected -->
+<path d="M422 285H535" stroke="#d77b29" stroke-width="4" stroke-dasharray="10 7"/>
+<!-- 1 to 3, chosen: arc below nodes -->
+<path d="M254 310 C315 394 478 394 542 309" stroke="#1b57a6" stroke-width="8"/>
+</g>
+<g><path d="M370 245L384 268L361 257Z" fill="#d77b29"/><path d="M213 277L225 285L213 293Z" fill="#1b57a6"/><path d="M373 279L382 285L373 291Z" fill="#707981"/><path d="M534 279L545 285L534 291Z" fill="#d77b29"/><path d="M533 315L550 300L545 325Z" fill="#1b57a6"/></g>
+<g fill="#ffffff" stroke="#20242b" stroke-width="2.5"><circle cx="76" cy="285" r="22"/><circle cx="237" cy="285" r="22"/><circle cx="398" cy="285" r="22"/><circle cx="559" cy="285" r="22"/></g>
+<g text-anchor="middle" font-weight="700" font-size="23"><text x="76" y="293">0</text><text x="237" y="293">1</text><text x="398" y="293">2</text><text x="559" y="293">3</text></g>
+<g text-anchor="middle" font-size="20"><text x="237" y="216" fill="#984909" font-weight="700">ab · 0.15</text><text x="156" y="270" fill="#154d93" font-weight="700">a · 0.10</text><text x="318" y="270" fill="#59616b">b · 0.10</text><text x="479" y="270" fill="#984909">a · 0.10</text><text x="398" y="408" fill="#154d93" font-weight="700">ba · 0.55</text></g>
+<text x="26" y="457" font-size="21" font-weight="700">Обратный ход: 3 ← 1 ← 0</text>
+<text x="26" y="490" font-size="21">Итог: a + ba, вес = 0.10 × 0.55 = 0.055</text>
+<path d="M30 523H89" stroke="#1b57a6" stroke-width="8"/>
+<text x="100" y="530" font-size="19">Лучший путь</text>
+<path d="M320 523H379" stroke="#d77b29" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="390" y="530" font-size="19">Проигравший путь</text>
+<text x="26" y="565" fill="#414b58" font-size="18">Толщина и пунктир различимы и без цвета.</text>
+</g></svg>

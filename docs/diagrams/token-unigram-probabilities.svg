@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="512" viewBox="0 0 640 512" role="img">
+<title>Три способа разложить aba на части слова</title>
+<desc>Три строки показывают части текста и длину полосы, пропорциональную произведению вероятностей: a+b+a 0.001, ab+a 0.015, a+ba 0.055. Последняя строка выигрывает. Цвет и надпись различают лучший вариант.</desc>
+<rect width="640" height="512" rx="14" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="26" y="40" font-weight="700" font-size="26">Три разбиения одной строки</text>
+<text x="26" y="73" font-size="19">Длина полосы = произведение вероятностей.</text>
+<text x="26" y="112" font-size="20" font-weight="700">1. a + b + a</text>
+<rect x="26" y="125" width="65" height="40" rx="7" fill="#e4ecfc" stroke="#1b57a6" stroke-width="2"/>
+<rect x="101" y="125" width="65" height="40" rx="7" fill="#e4ecfc" stroke="#1b57a6" stroke-width="2"/>
+<rect x="176" y="125" width="65" height="40" rx="7" fill="#e4ecfc" stroke="#1b57a6" stroke-width="2"/>
+<text font-size="22" text-anchor="middle" x="58" y="153">a</text><text x="133" y="153" font-size="22" text-anchor="middle">b</text><text x="208" y="153" font-size="22" text-anchor="middle">a</text>
+<text x="26" y="190" font-size="18">0.10 × 0.10 × 0.10</text>
+<rect x="328" y="131" width="250" height="28" rx="4" fill="#f3f4f6" stroke="#d6d9df"/><rect x="328" y="131" width="4.55" height="28" rx="2" fill="#64748b"/><text x="328" y="188" font-size="22" font-weight="700">0.001</text>
+
+<path d="M26 209H610" stroke="#e0e0e0"/>
+<text x="26" y="240" font-size="20" font-weight="700">2. ab + a</text>
+<rect x="26" y="253" width="140" height="40" rx="7" fill="#fff1df" stroke="#b65c15" stroke-width="2"/><rect x="176" y="253" width="65" height="40" rx="7" fill="#e4ecfc" stroke="#1b57a6" stroke-width="2"/>
+<text x="96" y="281" font-size="22" text-anchor="middle">ab</text><text x="208" y="281" font-size="22" text-anchor="middle">a</text>
+<text x="26" y="318" font-size="18">0.15 × 0.10</text>
+<rect x="328" y="259" width="250" height="28" rx="4" fill="#f3f4f6" stroke="#d6d9df"/><rect x="328" y="259" width="68.18" height="28" rx="3" fill="#d77b29"/><text x="328" y="316" font-size="22" font-weight="700">0.015</text>
+
+<path d="M26 337H610" stroke="#e0e0e0"/>
+<text x="26" y="369" font-size="20" font-weight="700">3. a + ba</text>
+<rect x="26" y="382" width="65" height="40" rx="7" fill="#e4ecfc" stroke="#1b57a6" stroke-width="2"/><rect x="101" y="382" width="140" height="40" rx="7" fill="#dbece3" stroke="#177148" stroke-width="2"/>
+<text x="58" y="410" font-size="22" text-anchor="middle">a</text><text x="171" y="410" font-size="22" text-anchor="middle">ba</text>
+<text x="26" y="448" font-size="18">0.10 × 0.55</text>
+<rect x="328" y="387" width="250" height="28" rx="4" fill="#177148"/><text x="328" y="446" font-size="22" font-weight="700">0.055 — лучший путь</text>
+<text x="26" y="487" font-size="18" fill="#3f4755">Все варианты склеиваются обратно в «aba».</text>
+</g></svg>
