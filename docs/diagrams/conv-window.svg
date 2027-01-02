@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img">
 <title>Свёрточный фильтр на числовой матрице</title>
 <desc>Левое верхнее окно два на два умножается поэлементно на фильтр и суммируется. Результат равен минус два.</desc>
-<rect x="1" y="1" width="638" height="388" rx="18" fill="#fafafa" stroke="#111" stroke-width="2"/>
+<rect x="1" y="1" width="638" height="388" rx="18" fill="#fafafa" stroke="#111" stroke-width="2" />
 <g font-family="sans-serif" fill="#111">
 <text x="30" y="40" font-weight="700" font-size="24">Свёртка: одно положение окна</text>
 <text x="36" y="81" font-size="19">Вход 3 × 3</text>
 <text x="304" y="81" font-size="19">Фильтр 2 × 2</text>
 <g stroke="#111" stroke-width="1.5" fill="#fff">
-<rect x="36" y="96" width="204" height="204"/>
-<rect x="36" y="96" width="136" height="136" fill="#d9d9d9"/>
-<path d="M104 96V300M172 96V300M36 164H240M36 232H240" fill="none"/>
-<rect x="304" y="96" width="136" height="136" fill="#eee"/><path d="M372 96V232M304 164H440"/>
+<rect x="36" y="96" width="204" height="204" />
+<rect x="36" y="96" width="136" height="136" fill="#dbeaff" stroke="#174e9e" />
+<path d="M104 96V300M172 96V300M36 164H240M36 232H240" fill="none" />
+<rect x="304" y="96" width="136" height="136" fill="#faebc3" stroke="#896115" /><path d="M372 96V232M304 164H440" />
 </g>
 <g font-size="22" text-anchor="middle">
 <text x="70" y="137">1</text><text x="138" y="137">2</text><text x="206" y="137">3</text>
@@ -19,7 +19,7 @@
 <text x="338" y="137">1</text><text x="406" y="137">−1</text><text x="338" y="205">1</text><text x="406" y="205">−1</text>
 <text x="270" y="175" font-size="27">×</text>
 </g>
-<text x="475" y="146" font-size="19">Сумма</text><rect x="496" y="160" width="80" height="65" rx="5" fill="#111"/><text x="536" y="201" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">−2</text>
+<text x="475" y="146" font-size="19">Сумма</text><rect x="496" y="160" width="80" height="65" rx="5" fill="#126b57" stroke="#126b57" /><text x="536" y="201" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">−2</text>
 <text x="36" y="333" font-size="19">1·1 + 2·(−1) + 4·1 + 5·(−1) = −2</text>
 <text x="36" y="363" font-size="17">Далее окно сдвигается; одни и те же веса.</text>
 </g></svg>

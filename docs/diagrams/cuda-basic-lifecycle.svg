@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" role="img">
 <title>Путь массива между CPU и GPU</title>
 <desc>CPU хранит массив h с числами 0–9. Выделяется отдельная память d на GPU, H2D копирует числа, ядро прибавляет единицу, D2H копирует результат 1–10 обратно, GPU буфер освобождается.</desc>
-<rect width="720" height="448" fill="#fff"/>
+<rect width="720" height="448" fill="#fff" />
 <g font-family="system-ui, sans-serif" fill="#171717">
  <text x="28" y="35" font-size="25" font-weight="700">Два устройства, один результат</text>
- <rect x="28" y="56" width="282" height="356" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
- <rect x="410" y="56" width="282" height="356" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+ <rect x="28" y="56" width="282" height="356" rx="8" fill="#dbeaff" stroke="#174e9e" stroke-width="2" />
+ <rect x="410" y="56" width="282" height="356" rx="8" fill="#d3eee2" stroke="#126b57" stroke-width="2" />
  <g font-size="22" font-weight="700" text-anchor="middle"><text x="169" y="87">CPU · Host</text><text x="551" y="87">GPU · Device</text></g>
  <g font-size="18" text-anchor="middle"><text x="169" y="109">RAM · массив h</text><text x="551" y="109">Память устройства · d</text></g>
- <rect x="43" y="127" width="252" height="55" rx="4" fill="#fff" stroke="#444"/>
+ <rect x="43" y="127" width="252" height="55" rx="4" fill="#fff" stroke="#444" />
  <text x="55" y="150" font-size="18">1. Подготовить h</text><text x="169" y="172" text-anchor="middle" font-size="20" font-weight="700">0, 1, 2, …, 9</text>
- <rect x="425" y="127" width="252" height="55" rx="4" fill="#fff" stroke="#444" stroke-dasharray="6 4"/>
+ <rect x="425" y="127" width="252" height="55" rx="4" fill="#fff" stroke="#444" stroke-dasharray="6 4" />
  <text x="438" y="151" font-size="18">2. Выделен d (cudaMalloc)</text><text x="551" y="172" text-anchor="middle" font-size="17">Место есть, чисел ещё нет</text>
- <rect x="425" y="205" width="252" height="53" rx="4" fill="#fff" stroke="#444"/>
+ <rect x="425" y="205" width="252" height="53" rx="4" fill="#fff" stroke="#444" />
  <text x="551" y="227" font-size="18" text-anchor="middle">3. H2D → d</text><text x="551" y="248" font-size="20" font-weight="700" text-anchor="middle">0, 1, 2, …, 9</text>
- <path d="M296 211 H421 M411 204 L424 211 L411 218" stroke="#222" stroke-width="2.5" fill="none"/>
+ <path d="M296 211 H421 M411 204 L424 211 L411 218" stroke="#222" stroke-width="2.5" fill="none" />
  <text x="360" y="202" font-size="16" text-anchor="middle">копия</text>
- <rect x="425" y="275" width="252" height="55" rx="4" fill="#3c3c3c" stroke="#222"/>
+ <rect x="425" y="275" width="252" height="55" rx="4" fill="#126b57" stroke="#222" />
  <g fill="#fff" text-anchor="middle"><text x="551" y="297" font-size="18">4. Функция add_one</text><text x="551" y="319" font-size="20" font-weight="700">1, 2, 3, …, 10</text></g>
- <path d="M425 342 H299 M309 335 L296 342 L309 349" stroke="#222" stroke-width="2.5" fill="none"/>
+ <path d="M425 342 H299 M309 335 L296 342 L309 349" stroke="#222" stroke-width="2.5" fill="none" />
  <text x="360" y="333" font-size="16" text-anchor="middle">D2H</text>
- <rect x="43" y="330" width="252" height="65" rx="4" fill="#fff" stroke="#444"/>
+ <rect x="43" y="330" width="252" height="65" rx="4" fill="#fff" stroke="#444" />
  <text x="55" y="354" font-size="18">5. Получить и проверить</text><text x="169" y="381" text-anchor="middle" font-size="21" font-weight="700">1, 2, 3, …, 10</text>
- <rect x="425" y="352" width="252" height="43" rx="4" fill="#fff" stroke="#777" stroke-dasharray="6 4"/>
+ <rect x="425" y="352" width="252" height="43" rx="4" fill="#fff" stroke="#777" stroke-dasharray="6 4" />
  <text x="551" y="379" font-size="18" text-anchor="middle">6. d освобождён (cudaFree)</text>
  <text x="360" y="436" text-anchor="middle" font-size="17">Сначала подготовить, затем вычислить, потом забрать числа.</text>
 </g>

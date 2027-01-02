@@ -164,13 +164,53 @@ def diagram_path(root: Path, source: Path, value: str) -> Path | None:
     except (ValueError, OSError):
         return None
 
+def svg_has_colour(path: Path) -> bool:
+    """Detect authored chromatic paint, not filename or a synthetic colour filter.
+
+    Course diagrams use self-contained presentation attributes. Recognise hex
+    RGB/RGBA, rgb() and the common named colour paints. Neutral greys, no-paint,
+    local marker references and a transparent fill do not enable a toggle.
+    Called only after validate_svg; never inject parsed SVG into page markup.
+    """
+    paints = {"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"}
+    named = {"red", "blue", "green", "yellow", "orange", "purple", "violet", "indigo",
+             "teal", "navy", "olive", "maroon", "aqua", "cyan", "magenta", "fuchsia",
+             "lime", "pink", "brown", "gold", "coral", "tomato", "rebeccapurple"}
+    for elem in ET.parse(path).getroot().iter():
+        for key, raw in elem.attrib.items():
+            if key.rsplit("}", 1)[-1].lower() not in paints:
+                continue
+            value = raw.strip().lower()
+            if value in named:
+                return True
+            match = re.fullmatch(r"#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})", value)
+            if match:
+                digits = match.group(1)
+                n = 1 if len(digits) in (3, 4) else 2
+                rgba = [int(digits[i:i+n], 16) for i in range(0, len(digits), n)]
+                if len(rgba) == 4 and rgba[3] == 0:
+                    continue
+                if len(set(rgba[:3])) > 1:
+                    return True
+            match = re.fullmatch(r"rgba?\(\s*(\d+(?:\.\d+)?%?)\s*[, ]\s*(\d+(?:\.\d+)?%?)\s*[, ]\s*(\d+(?:\.\d+)?%?)(?:\s*[,/]\s*(\d+(?:\.\d+)?%?))?\s*\)", value)
+            if match:
+                rgb = [float(x[:-1]) * 2.55 if x.endswith("%") else float(x) for x in match.groups()[:3]]
+                alpha = match.group(4)
+                if alpha is not None and float(alpha.rstrip("%")) == 0:
+                    continue
+                if max(rgb) - min(rgb) > 0.001:
+                    return True
+    return False
+
+
 def diagram_html(root: Path, source: Path, alt: str, link: str) -> str:
     p = diagram_path(root, source, link)
     if p is None:
         return '<span class="diagram-unavailable">Диаграмма недоступна: ' + E(alt) + '</span>'
     validate_svg(p)
     href = "./diagrams/" + quote(p.name)
-    return (f'<span class="diagram"><a href="{E(href)}" target="_blank" rel="noopener noreferrer" '
+    colour = "yes" if svg_has_colour(p) else "no"
+    return (f'<span class="diagram" data-diagram-colour="{colour}"><a href="{E(href)}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{E(alt)} — открыть изображение полностью"><img src="{E(href)}" '
             f'alt="{E(alt)}" loading="lazy" decoding="async"></a>'
             f'<span class="diagram-caption">{E(alt)} · нажмите для увеличения ↗</span></span>')

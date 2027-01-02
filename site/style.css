@@ -125,8 +125,8 @@ html[data-theme=light] .primary,html[data-theme=light] .primary:hover{color:#fff
 .tok-builtin{font-weight:650;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px}
 .tok-property{font-weight:700}
 mark.active-hit{color:var(--ed-active-text)}
-.diagram img{filter:grayscale(1)}
-.diagram.diagram-colour img{filter:none}
+.diagram img{filter:none}
+.diagram.diagram-monochrome img{filter:grayscale(1)}
 .diagram-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .diagram-caption-text{flex:1;min-width:160px}
 .diagram-colour-toggle{flex:0 0 auto;min-height:44px;font-size:.78rem;padding:10px 12px}

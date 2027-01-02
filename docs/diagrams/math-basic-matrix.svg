@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img">
 <title>Одна клетка матричного произведения</title>
 <desc>Матрица A два на три и B три на два. Выделенная строка A и столбец B образуют клетку C с числом 14 как сумма трёх пар произведений.</desc>
-<rect width="720" height="350" fill="#fff"/>
+<rect width="720" height="350" fill="#fff" />
 <g font-family="system-ui, sans-serif" fill="#171717">
  <text x="28" y="36" font-size="25" font-weight="700">Строка × столбец = одна клетка</text>
  <text x="100" y="70" font-size="22" text-anchor="middle">A (2×3)</text>
  <text x="328" y="70" font-size="22" text-anchor="middle">B (3×2)</text>
  <text x="555" y="70" font-size="22" text-anchor="middle">C (2×2)</text>
  <g stroke="#222" stroke-width="1.8">
-  <rect x="28" y="84" width="48" height="48" fill="#353535"/><rect x="76" y="84" width="48" height="48" fill="#353535"/><rect x="124" y="84" width="48" height="48" fill="#353535"/>
-  <rect x="28" y="132" width="48" height="48" fill="#f3f3f3"/><rect x="76" y="132" width="48" height="48" fill="#f3f3f3"/><rect x="124" y="132" width="48" height="48" fill="#f3f3f3"/>
-  <rect x="280" y="84" width="48" height="48" fill="#353535"/><rect x="328" y="84" width="48" height="48" fill="#f3f3f3"/>
-  <rect x="280" y="132" width="48" height="48" fill="#353535"/><rect x="328" y="132" width="48" height="48" fill="#f3f3f3"/>
-  <rect x="280" y="180" width="48" height="48" fill="#353535"/><rect x="328" y="180" width="48" height="48" fill="#f3f3f3"/>
-  <rect x="507" y="84" width="48" height="48" fill="#353535"/><rect x="555" y="84" width="48" height="48" fill="#f3f3f3"/>
-  <rect x="507" y="132" width="48" height="48" fill="#f3f3f3"/><rect x="555" y="132" width="48" height="48" fill="#f3f3f3"/>
+  <rect x="28" y="84" width="48" height="48" fill="#174e9e" /><rect x="76" y="84" width="48" height="48" fill="#174e9e" /><rect x="124" y="84" width="48" height="48" fill="#174e9e" />
+  <rect x="28" y="132" width="48" height="48" fill="#f3f3f3" /><rect x="76" y="132" width="48" height="48" fill="#f3f3f3" /><rect x="124" y="132" width="48" height="48" fill="#f3f3f3" />
+  <rect x="280" y="84" width="48" height="48" fill="#9f3516" /><rect x="328" y="84" width="48" height="48" fill="#f3f3f3" />
+  <rect x="280" y="132" width="48" height="48" fill="#9f3516" /><rect x="328" y="132" width="48" height="48" fill="#f3f3f3" />
+  <rect x="280" y="180" width="48" height="48" fill="#9f3516" /><rect x="328" y="180" width="48" height="48" fill="#f3f3f3" />
+  <rect x="507" y="84" width="48" height="48" fill="#126b57" /><rect x="555" y="84" width="48" height="48" fill="#f3f3f3" />
+  <rect x="507" y="132" width="48" height="48" fill="#f3f3f3" /><rect x="555" y="132" width="48" height="48" fill="#f3f3f3" />
  </g>
  <g font-size="24" text-anchor="middle">
   <g fill="#fff"><text x="52" y="116">1</text><text x="100" y="116">2</text><text x="148" y="116">3</text><text x="304" y="116">1</text><text x="304" y="164">2</text><text x="304" y="212">3</text><text x="531" y="116">14</text></g>
@@ -25,7 +25,7 @@
  <text x="28" y="206" font-size="18">Строка 0: 1, 2, 3</text>
  <text x="507" y="206" font-size="18">C[0,0] = 14</text>
  <text x="280" y="250" font-size="18">Столбец 0: 1, 2, 3</text>
- <rect x="28" y="269" width="664" height="60" rx="5" fill="#f0f0f0" stroke="#888"/>
+ <rect x="28" y="269" width="664" height="60" rx="5" fill="#f0f0f0" stroke="#888" />
  <text x="360" y="308" text-anchor="middle" font-size="25" font-weight="700">1×1 + 2×2 + 3×3 = 1+4+9 = 14</text>
 </g>
 </svg>

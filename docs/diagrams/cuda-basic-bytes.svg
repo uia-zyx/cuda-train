@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="355" viewBox="0 0 720 355" role="img">
 <title>Десять int занимают сорок байт</title>
 <desc>Каждый элемент int занимает четыре байта. Указатель d хранит условный адрес 1000, элемент с индексом 3 находится по адресу 1012, последний индекс 9 находится по адресу 1036.</desc>
-<rect width="720" height="355" fill="#fff"/>
+<rect width="720" height="355" fill="#fff" />
 <g font-family="system-ui, sans-serif" fill="#171717">
  <text x="27" y="34" font-size="25" font-weight="700">10 элементов × 4 байта = 40 байт</text>
- <rect x="31" y="53" width="220" height="62" rx="5" stroke="#222" fill="#f2f2f2" stroke-width="1.8"/>
+ <rect x="31" y="53" width="220" height="62" rx="5" stroke="#222" fill="#f2f2f2" stroke-width="1.8" />
  <text x="49" y="79" font-size="18">Указатель d</text><text x="49" y="102" font-size="20" font-weight="700">адрес 1000</text>
- <path d="M69 115 V145 M62 134 L69 147 L76 134" stroke="#333" stroke-width="2.3" fill="none"/>
+ <path d="M69 115 V145 M62 134 L69 147 L76 134" stroke="#333" stroke-width="2.3" fill="none" />
  <text x="268" y="86" font-size="19">Условный адрес начала</text>
  <text x="268" y="110" font-size="17">Не измеренный адрес GPU.</text>
  <g stroke="#222" stroke-width="1.8">
-  <rect x="37" y="157" width="64" height="62" fill="#383838"/>
-  <rect x="101" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="165" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="229" y="157" width="64" height="62" fill="#383838"/>
-  <rect x="293" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="357" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="421" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="485" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="549" y="157" width="64" height="62" fill="#f3f3f3"/>
-  <rect x="613" y="157" width="64" height="62" fill="#383838"/>
+  <rect x="37" y="157" width="64" height="62" fill="#174e9e" stroke="#174e9e" />
+  <rect x="101" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="165" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="229" y="157" width="64" height="62" fill="#174e9e" stroke="#174e9e" />
+  <rect x="293" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="357" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="421" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="485" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="549" y="157" width="64" height="62" fill="#f3f3f3" />
+  <rect x="613" y="157" width="64" height="62" fill="#174e9e" stroke="#174e9e" />
  </g>
  <g font-size="20" font-weight="700" text-anchor="middle">
   <g fill="#fff"><text x="69" y="183">d[0]</text><text x="261" y="183">d[3]</text><text x="645" y="183">d[9]</text></g>
@@ -27,9 +27,9 @@
   <g fill="#fff" font-size="17"><text x="69" y="206">1000</text><text x="261" y="206">1012</text><text x="645" y="206">1036</text></g>
   <g font-size="17" font-weight="400"><text x="133" y="206">1004</text><text x="197" y="206">1008</text><text x="325" y="206">1016</text><text x="389" y="206">1020</text><text x="453" y="206">1024</text><text x="517" y="206">1028</text><text x="581" y="206">1032</text></g>
  </g>
- <path d="M37 231 V243 H677 V231" stroke="#333" stroke-width="2" fill="none"/>
+ <path d="M37 231 V243 H677 V231" stroke="#333" stroke-width="2" fill="none" />
  <text x="357" y="268" font-size="20" text-anchor="middle" font-weight="700">Каждая клетка: 4 байта · весь буфер: 40 байт</text>
- <rect x="37" y="284" width="640" height="48" rx="5" fill="#f3f3f3" stroke="#777"/>
+ <rect x="37" y="284" width="640" height="48" rx="5" fill="#f3f3f3" stroke="#777" />
  <text x="357" y="315" font-size="21" text-anchor="middle">Адрес d[i] = 1000 + i × 4</text>
 </g>
 </svg>

@@ -433,16 +433,21 @@
       const title=document.createElement("span");
       title.className="diagram-caption-text";
       title.textContent=image.alt+" · нажмите для оригинала ↗";
+      caption.replaceChildren(title);
+      // A deliberately monochrome source has no different colour image. Do
+      // not present an action that can only change its button's text.
+      if(diagram.dataset.diagramColour!=="yes")return;
       const button=document.createElement("button");
-      button.type="button";button.className="diagram-colour-toggle";button.textContent="Показать цвета";button.setAttribute("aria-pressed","false");
-      button.setAttribute("aria-label","Показать оригинальные цвета схемы");
-      caption.replaceChildren(title,button);
-      button.addEventListener("click",()=>{
-        const colour=diagram.classList.toggle("diagram-colour");
-        button.setAttribute("aria-pressed",String(colour));
-        button.textContent=colour?"Чёрно-белый режим":"Показать цвета";
-        button.setAttribute("aria-label",colour?"Вернуть чёрно-белое изображение схемы":"Показать оригинальные цвета схемы");
-      });
+      button.type="button";button.className="diagram-colour-toggle";
+      const setMonochrome=mono=>{
+        diagram.classList.toggle("diagram-monochrome",mono);
+        button.setAttribute("aria-pressed",String(mono));
+        button.textContent=mono?"Показать цвета":"Чёрно-белый режим";
+        button.setAttribute("aria-label",mono?"Показать оригинальные цвета схемы":"Включить чёрно-белое изображение схемы");
+      };
+      setMonochrome(false);
+      caption.appendChild(button);
+      button.addEventListener("click",()=>setMonochrome(!diagram.classList.contains("diagram-monochrome")));
     });
   }
   function enhanceReading(content,r){

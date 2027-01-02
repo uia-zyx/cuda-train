@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="295" viewBox="0 0 720 295" role="img">
 <title>Один случайный выбор из четырёх карточек</title>
 <desc>В четырёх одинаковых по размеру карточках одна с цифрой 1 и три с цифрой 2. Вероятности соответственно одна четверть и три четверти.</desc>
-<rect width="720" height="295" fill="#fff"/>
+<rect width="720" height="295" fill="#fff" />
 <g font-family="system-ui, sans-serif" fill="#171717">
  <text x="30" y="37" font-size="25" font-weight="700">Один выбор из четырёх карточек</text>
  <g stroke="#222" stroke-width="2.5">
-  <rect x="40" y="62" width="145" height="100" rx="8" fill="#fff"/>
-  <rect x="205" y="62" width="145" height="100" rx="8" fill="#555"/>
-  <rect x="370" y="62" width="145" height="100" rx="8" fill="#555"/>
-  <rect x="535" y="62" width="145" height="100" rx="8" fill="#555"/>
+  <rect x="40" y="62" width="145" height="100" rx="8" fill="#faebc3" stroke="#896115" />
+  <rect x="205" y="62" width="145" height="100" rx="8" fill="#174e9e" stroke="#174e9e" />
+  <rect x="370" y="62" width="145" height="100" rx="8" fill="#174e9e" stroke="#174e9e" />
+  <rect x="535" y="62" width="145" height="100" rx="8" fill="#174e9e" stroke="#174e9e" />
  </g>
  <g font-size="53" font-weight="700" text-anchor="middle"><text x="112" y="132">1</text><g fill="#fff"><text x="277" y="132">2</text><text x="442" y="132">2</text><text x="607" y="132">2</text></g></g>
- <path d="M40 174 V185 H185 V174 M205 174 V185 H680 V174" stroke="#333" stroke-width="2" fill="none"/>
- <g text-anchor="middle"><text x="112" y="212" font-size="20">1 из 4</text><text x="442" y="212" font-size="20">3 из 4</text><text x="112" y="242" font-size="24" font-weight="700">25%</text><text x="442" y="242" font-size="24" font-weight="700">75%</text></g>
+ <path d="M40 174 V185 H185 V174 M205 174 V185 H680 V174" stroke="#333" stroke-width="2" fill="none" />
+ <g text-anchor="middle"><text x="112" y="212" font-size="20" fill="#896115">1 из 4</text><text x="442" y="212" font-size="20" fill="#174e9e">3 из 4</text><text x="112" y="242" font-size="24" font-weight="700" fill="#896115">25%</text><text x="442" y="242" font-size="24" font-weight="700" fill="#174e9e">75%</text></g>
  <text x="360" y="277" font-size="20" text-anchor="middle">0.25 + 0.75 = 1 (все возможные исходы)</text>
 </g>
 </svg>

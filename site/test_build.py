@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from build import md_html, url_for, read_quiz, validate_svg, diagram_html, copy_diagrams
+from build import md_html, url_for, read_quiz, validate_svg, diagram_html, copy_diagrams, svg_has_colour
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -26,6 +26,10 @@ if __name__ == "__main__":
             stamp=hashlib.sha256((dest/name).read_bytes()).hexdigest()[:16]
             assert f'"./{name}?v={stamp}"' in index
         assert len(data["lessons"])==15
+        rounding = next(x for x in data["curriculum"] if 'math-basic-rounding.svg' in x["html"])
+        assert 'data-diagram-colour="yes"' in rounding["html"]
+        assert svg_has_colour(ROOT/"docs/diagrams/math-basic-rounding.svg")
+        assert not svg_has_colour(ROOT/"docs/diagrams/cpp-clarity-array.svg")
         if (ROOT/"site"/"curriculum.json").is_file():
             curriculum=data["curriculum"]
             assert len(curriculum)>=200
@@ -88,6 +92,13 @@ if __name__ == "__main__":
         validate_svg(svg)
         rendered=md_html("![Память](../../docs/diagrams/gpu.svg)",base,source)
         assert '<img src="./diagrams/gpu.svg"' in rendered
+        assert 'data-diagram-colour="no"' in rendered and not svg_has_colour(svg)
+        colour_svg=folder/"colour.svg"
+        colour_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"><path stroke="#174e9e" d="M0 0L10 10"/></svg>', encoding="utf-8")
+        validate_svg(colour_svg)
+        assert svg_has_colour(colour_svg)
+        assert 'data-diagram-colour="yes"' in diagram_html(base,source,"colour","../../docs/diagrams/colour.svg")
+        colour_svg.unlink()
         assert "<svg" not in rendered
         for href in ("https://example.com/gpu.svg","javascript:alert","../../README.md","../../docs/diagrams/../secret.svg"):
             assert "<img" not in diagram_html(base,source,"invalid",href)
