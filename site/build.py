@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 import re
 import shutil
@@ -412,6 +413,28 @@ def lesson_glossary(text: str, matchers: list[tuple[int, re.Pattern]]) -> list[i
             matched_spans.append((pos, end))
     return result[:18]
 
+def heading_index(rendered: str) -> list[dict]:
+    """Collect actual generated IDs, not inferred slugs from raw Markdown."""
+    class Reader(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.rows = []
+            self.current = None
+        def handle_starttag(self, tag, attrs):
+            if tag in {"h2","h3","h4","h5","h6"} and dict(attrs).get("id"):
+                self.current={"level":int(tag[1]),"id":dict(attrs)["id"],"title":""}
+        def handle_data(self,data):
+            if self.current is not None:self.current["title"]+=data
+        def handle_endtag(self,tag):
+            if self.current is not None and tag==f"h{self.current['level']}":
+                self.current["title"]=self.current["title"].strip()
+                if self.current["title"]:self.rows.append(self.current)
+                self.current=None
+    reader=Reader()
+    reader.feed(rendered)
+    return reader.rows
+
+
 def build_curriculum(root: Path, glossary: list[dict] | None = None) -> list[dict]:
     """Curated independent phone lessons; stable IDs preserve learning progress."""
     manifest = root / "site" / "curriculum.json"
@@ -458,9 +481,11 @@ def build_curriculum(root: Path, glossary: list[dict] | None = None) -> list[dic
         # Link to the long-form reference; code links inside the source body
         # are resolved by the existing safe, repository-relative Markdown renderer.
         reference = f"\n\n[Полный материал и соседние примеры]({source.name})\n"
+        rendered=md_html(body + reference,root,source)
         output.append({
             "id": item["id"], "module": module, "moduleTitle": item["moduleTitle"],
-            "title": item["title"], "number": number, "html": md_html(body + reference, root, source),
+            "title": item["title"], "number": number, "html": rendered,
+            "headings": heading_index(rendered),
             "text": body, "check": item["check"], "answer": item["answer"],
             "source": item["source"],
             "terms": lesson_glossary(item["title"]+"\n"+body, matchers),

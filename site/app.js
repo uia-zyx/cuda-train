@@ -41,6 +41,74 @@
   const studyNumber = item => studyIndices[item.id]+1;
   const openModules = new Set();
   const openSidebarModules = new Set();
+  let sidebarLesson="", sidebarRouteLesson="";
+  const sidebarOpenGroups=new Set();
+  function studyHeadings(item){
+    if(Array.isArray(item.headings))return item.headings;
+    // Compatible with data.js published before the index was introduced;
+    // parse only the requested lesson, never all HTML on the initial render.
+    const temp=document.createElement("template");temp.innerHTML=item.html||"";
+    return [...temp.content.querySelectorAll("h2[id],h3[id],h4[id],h5[id],h6[id]")].map(h=>({id:h.id,title:h.textContent,level:Number(h.tagName.slice(1))}));
+  }
+  const studySectionHref=(id,section)=>studyHref(id)+"?section="+encodeURIComponent(section);
+  function sectionGroups(item){
+    const groups=[],stack=[];
+    for(const h of studyHeadings(item)){
+      while(stack.length&&h.level<=stack.at(-1).level)stack.pop();
+      if(!stack.length){const group={heading:h,children:[]};groups.push(group);stack.push({heading:h,level:h.level,group});continue}
+      const parent=stack.at(-1),group=parent.group;
+      // Preserve a maximum of four visible levels (module, lesson, group,
+      // child). Deeper headings keep their parent names in the final row.
+      const prefix=stack.slice(1).map(x=>x.heading.title);
+      group.children.push({...h,title:prefix.length?prefix.join(" › ")+" › "+h.title:h.title});
+      stack.push({heading:h,level:h.level,group});
+    }
+    return groups;
+  }
+  function sectionLink(item,h){
+    const current=route().item?.id===item.id&&routeSection()===h.id;
+    return '<a class="sidebar-sub-link'+(current?' active':'')+'" href="'+esc(studySectionHref(item.id,h.id))+'"'+(current?' aria-current="location"':'')+'>'+esc(h.title)+'</a>';
+  }
+  function branchHtml(item){
+    const active=route().item?.id===item.id?routeSection():"";
+    return '<ol class="sidebar-subgroup-list">'+sectionGroups(item).map((g,i)=>{
+      const groupKey=item.id+"-"+i,open=sidebarOpenGroups.has(groupKey)||g.children.some(h=>h.id===active);
+      if(!g.children.length)return '<li>'+sectionLink(item,g.heading)+'</li>';
+      return '<li><div class="sidebar-sub-row">'+sectionLink(item,g.heading)+'<button type="button" class="sidebar-group-toggle" data-key="'+esc(groupKey)+'" aria-controls="side-child-'+esc(groupKey)+'" aria-expanded="'+open+'" aria-label="Подглавы: '+esc(g.heading.title)+'">'+(open?'−':'+')+'</button></div><ol class="sidebar-subchildren" id="side-child-'+esc(groupKey)+'"'+(open?'':' hidden')+'>'+g.children.map(h=>'<li>'+sectionLink(item,h)+'</li>').join("")+'</ol></li>';
+    }).join("")+'</ol>';
+  }
+  function renderSidebarBranch(item){
+    const branch=$("side-branch-"+item.id),button=$("side-toggle-"+item.id);
+    if(!branch||!button)return;
+    const show=sidebarLesson===item.id;
+    branch.hidden=!show;branch.innerHTML=show?branchHtml(item):"";
+    button.setAttribute("aria-expanded",String(show));button.textContent=show?'−':'+';
+    branch.querySelectorAll(".sidebar-group-toggle").forEach(toggle=>toggle.onclick=()=>{
+      const open=toggle.getAttribute("aria-expanded")!=="true",child=$(toggle.getAttribute("aria-controls"));
+      toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?'−':'+';
+      child.hidden=!open;if(open)sidebarOpenGroups.add(toggle.dataset.key);else sidebarOpenGroups.delete(toggle.dataset.key);
+    });
+  }
+  function syncSidebarLocation(){
+    const active=route().item;
+    if(!active)return;
+    const selected=routeSection();
+    const group=$("side-branch-"+active.id);
+    if(!group||group.hidden)return;
+    for(const link of group.querySelectorAll(".sidebar-sub-link")){
+      const current=link.getAttribute("href")===studySectionHref(active.id,selected);
+      link.classList.toggle("active",current);
+      if(current){
+        link.setAttribute("aria-current","location");
+        const list=link.closest(".sidebar-subchildren");
+        if(list&&list.hidden){
+          list.hidden=false;
+          const toggle=list.previousElementSibling?.querySelector("button");
+          if(toggle){toggle.setAttribute("aria-expanded","true");toggle.textContent='−';sidebarOpenGroups.add(toggle.dataset.key)}
+        }
+      }else link.removeAttribute("aria-current");
+    }
+  }
   // One stable study route. Existing URLs continue to address their original section.
   const SPEC = [
     ["start","Теория простым языком","Начните с объяснения без специальной подготовки."],
@@ -121,11 +189,26 @@
     const r=route();
     if(curriculum.length){
       const active=r.item||studyResume();
-      if(active)openSidebarModules.add(String(active.module??""));
+      if(active){
+        openSidebarModules.add(String(active.module??""));
+        if(r.item&&sidebarRouteLesson!==active.id){sidebarRouteLesson=active.id;sidebarLesson=active.id;sidebarOpenGroups.clear()}else if(!r.item){sidebarRouteLesson=""}
+      }
       $("lesson-nav").innerHTML='<div class="nav-label">Короткие уроки</div>'+modules.map((m,i)=>{
         const done=m.lessons.filter(studyDone).length;
-        return '<details class="micro-nav-group" data-module="'+esc(m.id)+'"'+(openSidebarModules.has(m.id)?' open':'')+'><summary><span>'+num(i+1)+' · '+esc(m.title)+'</span><small>'+done+'/'+m.lessons.length+'</small></summary>'+m.lessons.map(item=>'<a class="nav-lesson'+(r.item?.id===item.id?' active':'')+'" href="'+studyHref(item.id)+'"'+(r.item?.id===item.id?' aria-current="page"':'')+'><span class="nav-index">'+num(studyNumber(item))+'</span><span>'+esc(item.title)+'</span><span class="nav-done" aria-label="'+(studyDone(item)?"Пройдено":"")+'">'+(studyDone(item)?"✓":"")+'</span></a>').join("")+'</details>';
+        return '<details class="micro-nav-group" data-module="'+esc(m.id)+'"'+(openSidebarModules.has(m.id)?' open':'')+'><summary><span>'+num(i+1)+' · '+esc(m.title)+'</span><small>'+done+'/'+m.lessons.length+'</small></summary>'+m.lessons.map(item=>{
+          const hasHeadings=Array.isArray(item.headings)?item.headings.length>0:item.id===r.item?.id&&studyHeadings(item).length>0;
+          return '<div class="sidebar-lesson-node"><div class="sidebar-lesson-row"><a class="nav-lesson'+(r.item?.id===item.id?' active':'')+'" href="'+studyHref(item.id)+'"'+(r.item?.id===item.id?' aria-current="page"':'')+'><span class="nav-index">'+num(studyNumber(item))+'</span><span>'+esc(item.title)+'</span><span class="nav-done" aria-label="'+(studyDone(item)?"Пройдено":"")+'">'+(studyDone(item)?"✓":"")+'</span></a>'+(hasHeadings?'<button type="button" class="sidebar-lesson-toggle" id="side-toggle-'+esc(item.id)+'" data-lesson="'+esc(item.id)+'" aria-controls="side-branch-'+esc(item.id)+'" aria-expanded="false" aria-label="Подразделы урока: '+esc(item.title)+'">+</button>':'')+'</div>'+(hasHeadings?'<div class="sidebar-lesson-branch" id="side-branch-'+esc(item.id)+'" hidden></div>':'')+'</div>';
+        }).join("")+'</details>';
       }).join("")+'<a class="resource-link'+(r.page==="reference"||r.page==="lesson"?' active':'')+'" href="#reference">Справочник: полные главы <span>↗</span></a>';
+      $("lesson-nav").querySelectorAll(".sidebar-lesson-toggle").forEach(toggle=>toggle.onclick=()=>{
+        const id=toggle.dataset.lesson,old=sidebarLesson;
+        sidebarLesson=old===id?"":id;sidebarOpenGroups.clear();
+        if(old&&studyById[old])renderSidebarBranch(studyById[old]);
+        if(sidebarLesson)renderSidebarBranch(studyById[sidebarLesson]);
+        syncSidebarLocation();
+      });
+      if(sidebarLesson&&studyById[sidebarLesson])renderSidebarBranch(studyById[sidebarLesson]);
+      syncSidebarLocation();
       $("lesson-nav").querySelectorAll(".micro-nav-group").forEach(d=>d.addEventListener("toggle",()=>d.open?openSidebarModules.add(d.dataset.module):openSidebarModules.delete(d.dataset.module)));
     }else $("lesson-nav").innerHTML = phases.map(([label,a,b])=>{
       const list=lessons.filter(l=>a<=l.number&&l.number<=b);
@@ -142,7 +225,7 @@
   }
   // Full-text search indexes the actual lesson text, code files, and question data.
   let searchable;
-  const getSearchable=()=>searchable??=curriculum.map(item=>({title:item.title,meta:"Урок "+num(studyNumber(item))+" · "+item.moduleTitle,text:[item.text,item.check,item.answer].join(" "),href:studyHref(item.id)})).concat(lessons.flatMap(l=>[
+  const getSearchable=()=>searchable??=curriculum.flatMap(item=>(item.headings||[]).map(h=>({title:h.title,meta:"Подглава · "+item.title,text:h.title,href:studySectionHref(item.id,h.id)}))).concat(curriculum.map(item=>({title:item.title,meta:"Урок "+num(studyNumber(item))+" · "+item.moduleTitle,text:[item.text,item.check,item.answer].join(" "),href:studyHref(item.id)}))).concat(lessons.flatMap(l=>[
     ...l.sections.map(s=>({title:l.title,meta:s.title,text:s.text,href:lessonHref(l.id,s.key)})),
     ...l.code.map(c=>({title:l.title,meta:c.name,text:c.text,href:lessonHref(l.id,"code",c.name)})),
     ...l.quiz.map(q=>({title:l.title,meta:"Тест",text:q.question+" "+q.options.join(" ")+" "+q.explanation,href:lessonHref(l.id,"quiz")}))
@@ -482,16 +565,22 @@
   });
   window.addEventListener("hashchange",()=>{
     if(location.hash==="#content"){ $("content").focus();return }
-    if(routeBase()===renderedBase&&routeSection()&&jumpToReadingSection(true)){window.CudaTerms?.close(false);return}
+    if(routeBase()===renderedBase&&routeSection()&&jumpToReadingSection(true)){window.CudaTerms?.close(false);syncSidebarLocation();return}
     if(routeBase()===renderedBase&&!routeSection()){
       window.CudaTerms?.close(false);
-      $("content").querySelectorAll(".reading-tree a[aria-current]").forEach(a=>a.removeAttribute("aria-current"));
+      $("content").querySelectorAll(".reading-tree a[aria-current]").forEach(a=>a.removeAttribute("aria-current"));syncSidebarLocation();
       window.scrollTo({top:0,behavior:"instant"});$("content").focus({preventScroll:true});return
     }
     render(true)
   });
   // Search results and sidebar links close the mobile drawer even if hash is unchanged.
-  $("sidebar").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+  $("sidebar").addEventListener("click",e=>{
+    const a=e.target.closest("a");if(!a)return;
+    setMenu(false);
+    if(a.classList.contains("sidebar-sub-link")&&a.getAttribute("href")===location.hash){
+      e.preventDefault();jumpToReadingSection(true);syncSidebarLocation();
+    }
+  });
   document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();$("content").focus();$("content").scrollIntoView()});
   render();
   warmSearch();

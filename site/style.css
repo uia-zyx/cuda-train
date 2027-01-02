@@ -339,3 +339,18 @@ mark.active-hit{color:var(--ed-active-text)}
 @media(max-width:600px){.playground-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}.pg-header{padding:10px 14px}.pg-main{padding:12px}.pg-tools button{flex:1 1 auto;padding:8px}.pg-header h2{font-size:1.2rem}.pg-language label{width:100%}.pg-selector{width:100%}.pg-output{max-height:230px}.pg-edit .cm-scroller{max-height:39vh!important}.pg-tools .pg-run{flex:1 1 43%}.pg-tools .pg-stop{flex:1 1 43%}}
 
 .term-code-inline{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}.term-code-inline:focus-visible{outline:1px solid var(--accent);outline-offset:2px}.term-full{display:block}
+
+/* Four-level curriculum sidebar. Only one lesson mounts its descendant links. */
+.sidebar-lesson-row,.sidebar-sub-row{display:flex;align-items:stretch;gap:3px;min-width:0}
+.sidebar-lesson-row>.nav-lesson{flex:1;min-width:0;overflow-wrap:anywhere}
+.sidebar-lesson-toggle,.sidebar-group-toggle{flex:0 0 34px;width:34px;min-height:44px;padding:0;border:1px solid transparent;background:transparent;color:var(--muted);font-size:1.04rem;line-height:1;border-radius:6px}
+.sidebar-lesson-toggle:hover,.sidebar-group-toggle:hover{background:var(--panel2);border-color:var(--border);color:var(--text)}
+.sidebar-lesson-toggle[aria-expanded=true],.sidebar-group-toggle[aria-expanded=true]{color:var(--text);background:var(--panel2)}
+.sidebar-lesson-branch{margin:0 0 5px 16px;padding:1px 0 5px 6px;border-left:1px solid var(--border);min-width:0}
+.sidebar-subgroup-list,.sidebar-subchildren{list-style:none;padding:0;margin:0}
+.sidebar-subchildren{margin-left:9px;padding-left:5px;border-left:1px solid var(--border)}
+.sidebar-sub-link{display:flex;align-items:center;min-height:44px;padding:6px 6px;font-size:.78rem;line-height:1.32;color:var(--muted);min-width:0;overflow-wrap:anywhere;border-radius:6px}
+.sidebar-sub-row>.sidebar-sub-link{flex:1}
+.sidebar-sub-link:hover,.sidebar-sub-link.active{background:var(--panel2);color:var(--text);text-decoration:none}
+.sidebar-sub-link[aria-current=location]{box-shadow:inset 2px 0 var(--accent);font-weight:650}
+@media(max-width:780px){.sidebar-lesson-toggle,.sidebar-group-toggle{flex-basis:44px;width:44px}.sidebar-lesson-branch{margin-left:12px}.sidebar-sub-link{font-size:.8rem}}
