@@ -45,10 +45,17 @@ if __name__ == "__main__":
                 actual={l["id"]:l["context"] for l in curriculum if "context" in l}
                 actual_terms={t["term"]:t["context"] for t in glossary if "context" in t}
                 assert actual==authored["lessons"] and actual_terms==authored["terms"]
-                assert len(actual)>=80 and len(actual_terms)>=47
+                assert len(actual)>=101 and len(actual_terms)>=53
                 assert data["contextCoverage"]=={"lessons":len(actual),"totalLessons":len(curriculum),"terms":len(actual_terms),"totalTerms":len(glossary)}
-                assert all(x["id"] in actual for x in curriculum[:80])
+                assert all(x["id"] in actual for x in curriculum[:85])
                 assert "log₂ N / log₂(x) / log2 / log₂" in actual_terms
+                bridges=[l for l in curriculum if l["id"].startswith("bridge-")]
+                assert len(bridges)>=5 and all(l["id"] in actual for l in bridges)
+                models=[l for l in curriculum if l["module"]=="models-scratch"]
+                assert len(models)>=16 and all(l["id"] in actual for l in models)
+                notebook_lessons=[l for l in models if "colab.research.google.com/github/uia-zyx/cuda-train/blob/main/notebooks/" in l["html"]]
+                assert len(notebook_lessons)>=12
+                assert len(list((ROOT/"notebooks").glob("[0-9][0-9]-*.ipynb")))==12
             assert len(glossary)>=200 and len({t["term"].casefold() for t in glossary})==len(glossary)
             assert all(0<=i<len(glossary) for l in curriculum for i in l["terms"])
             lifetime=next(l for l in curriculum if l["title"]=="Lifetime асинхронных буферов")

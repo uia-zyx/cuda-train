@@ -1,0 +1,36 @@
+name: Models from scratch notebook execution
+on:
+  push:
+    paths:
+      - 'notebooks/**'
+      - 'scripts/run_model_notebooks.py'
+      - 'docker/notebooks.Dockerfile'
+      - 'MODELS_FROM_SCRATCH.md'
+      - '.github/workflows/model-notebooks.yml'
+  pull_request:
+    paths:
+      - 'notebooks/**'
+      - 'scripts/run_model_notebooks.py'
+      - 'docker/notebooks.Dockerfile'
+      - 'MODELS_FROM_SCRATCH.md'
+      - '.github/workflows/model-notebooks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  execute-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: notebooks/requirements.txt
+      - run: python -m pip install -r notebooks/requirements.txt
+      - run: python scripts/run_model_notebooks.py "$RUNNER_TEMP/model-results"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: executed-model-notebooks
+          path: ${{ runner.temp }}/model-results

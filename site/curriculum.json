@@ -440,6 +440,16 @@
     "moduleTitle": "C++ и управление ресурсами"
   },
   {
+    "id": "bridge-object-storage",
+    "module": "cpp",
+    "moduleTitle": "C++ и управление ресурсами",
+    "title": "Имя, адрес и время жизни",
+    "source": "FOUNDATIONAL_BRIDGES.md",
+    "heading": "1. Имя, объект, адрес, память и время жизни",
+    "check": "Если у тебя остался адрес уничтоженного объекта, можно ли считать его живым?",
+    "answer": "Нет. Сохранённый адрес не продлевает жизнь объекта."
+  },
+  {
     "source": "CPP_SYNTAX.md",
     "heading": "5. Указатель, ссылка, адрес, индекс",
     "title": "Указатель, ссылка, адрес, индекс",
@@ -560,6 +570,16 @@
     "moduleTitle": "C++ для низкоуровневой инженерии"
   },
   {
+    "id": "bridge-async-lifetime",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии",
+    "title": "Когда можно освобождать данные",
+    "source": "FOUNDATIONAL_BRIDGES.md",
+    "heading": "2. Производитель, потребитель и безопасное завершение",
+    "check": "Когда можно удалить буфер, которым ещё пользуется работа?",
+    "answer": "После подтверждения, что все его потребители закончили использование."
+  },
+  {
     "source": "CPP_DEPTH.md",
     "heading": "03. RAII и время жизни асинхронного задания",
     "title": "RAII и время жизни асинхронного задания",
@@ -590,6 +610,16 @@
     "moduleTitle": "C++ для низкоуровневой инженерии"
   },
   {
+    "id": "bridge-bytes-alignment",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии",
+    "title": "Байты и размещение данных",
+    "source": "FOUNDATIONAL_BRIDGES.md",
+    "heading": "5. Шестнадцатеричные байты, порядок и выравнивание",
+    "check": "Чем порядок байтов отличается от выравнивания?",
+    "answer": "Порядок определяет, какой байт первый; выравнивание задаёт, по какому адресу начинается объект."
+  },
+  {
     "source": "CPP_DEPTH.md",
     "heading": "06. Alignment, padding и sizeof: почему структура весит больше суммы полей",
     "title": "Alignment, padding и sizeof: почему структура весит больше суммы полей",
@@ -608,6 +638,16 @@
     "id": "cppdepth-37b53ccc2f7b",
     "module": "cppdepth",
     "moduleTitle": "C++ для низкоуровневой инженерии"
+  },
+  {
+    "id": "bridge-lost-update",
+    "module": "cppdepth",
+    "moduleTitle": "C++ для низкоуровневой инженерии",
+    "title": "Почему две прибавки дают одну",
+    "source": "FOUNDATIONAL_BRIDGES.md",
+    "heading": "3. Потерянное обновление и правила передачи данных",
+    "check": "Почему два кассира могут записать итог 11 вместо 12?",
+    "answer": "Оба прочитали 10, оба прибавили 1 и оба записали 11."
   },
   {
     "source": "CPP_DEPTH.md",
@@ -778,6 +818,16 @@
     "id": "cuda-f1d000d4f680",
     "module": "cuda",
     "moduleTitle": "Первые CUDA-ядра"
+  },
+  {
+    "id": "bridge-grid-stride",
+    "module": "cuda",
+    "moduleTitle": "Первые CUDA-ядра",
+    "title": "Сетка, шаг и индексы 2D",
+    "source": "FOUNDATIONAL_BRIDGES.md",
+    "heading": "4. Индексы CUDA: сетка, шаг и двумерная таблица",
+    "check": "При N=10 и восьми исполнителях какие элементы обрабатывает исполнитель 1?",
+    "answer": "Элементы 1 и 9, затем 17 вне массива."
   },
   {
     "source": "lessons/04-cuda-runtime/CODE_GUIDE.md",
@@ -4478,5 +4528,165 @@
     "id": "interviewlabs-e621efcdecce",
     "module": "interviewlabs",
     "moduleTitle": "Инженерный практикум и собеседования"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "1. Как запустить и изучать",
+    "title": "Как запустить практикум",
+    "check": "Почему NumPy не ускоряется автоматически на CUDA?",
+    "answer": "NumPy-массивы находятся в CPU-памяти; для CUDA нужен соответствующий backend.",
+    "id": "models-a008c334cefe",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2. Порядок практикума",
+    "title": "Двенадцать собственных моделей",
+    "check": "В каком порядке переходить к GPT?",
+    "answer": "Сначала нейрон/MLP и память, затем причинное внимание и полное обучение.",
+    "id": "models-40be9db21a52",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.01. Нейрон и многослойная сеть",
+    "title": "Нейрон и многослойная сеть",
+    "check": "Почему одиночный линейный нейрон не решает XOR?",
+    "answer": "Две группы классов не разделяются одной прямой; нужен нелинейный скрытый слой.",
+    "id": "models-0369f37eb881",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.02. Свёрточная сеть для изображений",
+    "title": "Свёрточная сеть для изображений",
+    "check": "Почему одна свёртка использует одинаковые веса во многих местах?",
+    "answer": "Она ищет одинаковый локальный признак независимо от положения.",
+    "id": "models-23df65416033",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.03. Автокодировщик и VAE",
+    "title": "Автокодировщик и VAE",
+    "check": "Чем VAE отличается от обычного AE?",
+    "answer": "VAE обучает распределение скрытой переменной и регуляризацию KL, что позволяет осмысленно семплировать.",
+    "id": "models-4e553b7c939c",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.04. RNN и LSTM: память последовательности",
+    "title": "RNN и LSTM: память последовательности",
+    "check": "Зачем LSTM нужна отдельная память ячейки?",
+    "answer": "Она позволяет передавать информацию через много шагов с управляемыми воротами.",
+    "id": "models-bf540792015c",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.05. Создаём свой мини-GPT",
+    "title": "Создаём свой мини-GPT",
+    "check": "Почему маска в GPT запрещает читать будущие позиции?",
+    "answer": "На инференсе будущих правильных токенов ещё нет, и обучение не должно использовать их как подсказку.",
+    "id": "models-28386e361a4f",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.06. DDPM: диффузионная модель",
+    "title": "DDPM: диффузионная модель",
+    "check": "Почему обучаем предсказывать шум?",
+    "answer": "Зная шум и состояние в момент времени, можно построить шаг обратного процесса.",
+    "id": "models-7ce66c8fba7c",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.07. Flow Matching: поле скоростей",
+    "title": "Flow Matching: поле скоростей",
+    "check": "Чем учебный Flow Matching отличается от DDPM?",
+    "answer": "Он учит поле скоростей промежуточных точек; DDPM учит обратный стохастический шаг через шум.",
+    "id": "models-1a6efb8b3264",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.08. GAN: генератор против дискриминатора",
+    "title": "GAN: генератор против дискриминатора",
+    "check": "Почему GAN трудно обучать?",
+    "answer": "Две задачи меняются одновременно, возможны нестабильность и потеря разнообразия.",
+    "id": "models-51878acc7da4",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.09. Мультимодальная контрастивная модель",
+    "title": "Мультимодальная контрастивная модель",
+    "check": "Что означает контрастивное обучение?",
+    "answer": "Увеличиваем сходство правильных пар и отделяем неправильные варианты.",
+    "id": "models-73a194c5232f",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.10. Современный decoder: GQA, RoPE, SwiGLU",
+    "title": "Современный decoder: GQA, RoPE, SwiGLU",
+    "check": "Почему GQA уменьшает объём KV-кэша?",
+    "answer": "Несколько query heads разделяют меньше K/V heads; размер хранимых K/V уменьшается.",
+    "id": "models-6ca1fb209206",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.11. Sparse MoE: выбираемые эксперты",
+    "title": "Sparse MoE: выбираемые эксперты",
+    "check": "Почему больше экспертов не гарантирует ускорения?",
+    "answer": "Стоимость маршрутизации, дисбаланс и обмен между GPU могут съесть выигрыш.",
+    "id": "models-0636cd4680af",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "2.12. Selective SSM: выборочная память",
+    "title": "Selective SSM: выборочная память",
+    "check": "Почему учебная SSM не является полной Mamba?",
+    "answer": "Это скалярная иллюстрация идеи, а Mamba реализует векторные селективные состояния, scan и полный блок.",
+    "id": "models-5ea6f05ed6d7",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "3. Из учебной модели в инженерную (состояние источников: 02.01.2027)",
+    "title": "Современные архитектуры и промышленный путь",
+    "check": "Как различить учебную SSM и Mamba?",
+    "answer": "Учебная SSM — малый скалярный аналог; Mamba использует векторные селективные состояния, оптимизированный scan и полный блок.",
+    "id": "models-b8bdb93982e3",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
+  },
+  {
+    "source": "MODELS_FROM_SCRATCH.md",
+    "heading": "4. Проверка понимания и итоговая работа",
+    "title": "Итоговый проект",
+    "check": "Что измерить перед заявлением ускорения?",
+    "answer": "Реальную задержку, пропускную способность, память, корректность на том же устройстве и данных.",
+    "id": "models-2109466c2652",
+    "module": "models-scratch",
+    "moduleTitle": "Создание собственных моделей"
   }
 ]
