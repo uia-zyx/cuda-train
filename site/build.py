@@ -497,7 +497,7 @@ def main():
             else:
                 docs.append({"id": name, "title": label, "html": md_html(txt, root, p), "text": txt})
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "editor.js", "terms.js", "icon.svg"):
+    for name in ("index.html", "style.css", "app.js", "editor.js", "playground.js", "terms.js", "icon.svg"):
         shutil.copy2(Path(__file__).parent / name, out / name)
     diagram_count = copy_diagrams(root, out)
     glossary = build_glossary(root)
@@ -507,7 +507,7 @@ def main():
     # Pages and embedded previews may cache files by URL. Give each static
     # dependency its exact content revision; new HTML never loads old data.js.
     index = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
-    for name in ("data.js", "editor.js", "terms.js", "app.js", "style.css"):
+    for name in ("data.js", "editor.js", "playground.js", "terms.js", "app.js", "style.css"):
         stamp = hashlib.sha256((out / name).read_bytes()).hexdigest()[:16]
         old = f'"./{name}"'
         if old not in index:

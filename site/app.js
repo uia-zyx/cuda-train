@@ -457,6 +457,7 @@
     }else if(r.page==="review"){
       content.innerHTML=review();$("flash-lesson")?.addEventListener("change",e=>{flashLesson=e.target.value;flashIndex=0;flashShown=false;flash()});$("flash-unknown")?.addEventListener("change",e=>{onlyUnknown=e.target.checked;flashIndex=0;flashShown=false;flash()});flash();document.title="Карточки · CUDA Train";
     }else{content.innerHTML=home();document.title="CUDA Train · практический курс"}
+    if(r.page==="home"&&window.CudaPlayground){const actions=content.querySelector(".hero-actions");if(actions){const b=document.createElement("button");b.type="button";b.className="pg-home";b.textContent="▶ Песочница кода";b.onclick=()=>window.CudaPlayground.standalone();actions.append(b)}}
     if(r.page==="home")content.querySelectorAll(".micro-module").forEach(d=>d.addEventListener("toggle",()=>d.open?openModules.add(d.dataset.module):openModules.delete(d.dataset.module)));
     sidebar();enhanceReading(content,r);addCopy();enhanceDiagrams(content);window.CudaTerms?.enhance(content,{skipGlossary:r.doc?.id==="GLOSSARY.md"||r.section==="terms"});setMenu(false);
     renderedBase=routeBase();

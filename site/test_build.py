@@ -18,11 +18,11 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as temp:
         dest=Path(temp)
         subprocess.run([sys.executable,str(HERE/"build.py"),"--root",str(ROOT),"--out",str(dest)],check=True)
-        for f in ("index.html","style.css","app.js","editor.js","terms.js","data.js","icon.svg",".nojekyll"):
+        for f in ("index.html","style.css","app.js","editor.js","playground.js","terms.js","data.js","icon.svg",".nojekyll"):
             assert (dest/f).is_file(), f
         data = json.loads((dest/"data.js").read_text(encoding="utf-8").removeprefix("window.COURSE=").strip().removesuffix(";"))
         index=(dest/"index.html").read_text(encoding="utf-8")
-        for name in ("data.js","editor.js","terms.js","app.js","style.css"):
+        for name in ("data.js","editor.js","playground.js","terms.js","app.js","style.css"):
             stamp=hashlib.sha256((dest/name).read_bytes()).hexdigest()[:16]
             assert f'"./{name}?v={stamp}"' in index
         assert len(data["lessons"])==15

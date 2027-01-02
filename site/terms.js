@@ -5,6 +5,7 @@
   const aliases = new Map();
   const keyOf = s => String(s).trim().replace(/\s+/gu," ").toLocaleLowerCase("ru");
   const shortTechnical = new Set(["DP","TP","PP","EP","KV","SM","L1","L2","FP","IO","UI","AI","ML","VR"]);
+  const mathShort = new Set(["ln","lg","exp","log","sqrt","isclose","log2","log10","math.log","math.log2","math.log10","math.exp","math.sqrt","math.isclose"]);
   const ambiguous = new Set(["c","n","o","x","y","a","b","i","j","k","t","p","s","r","in","on","or","if","as","to","is","at","by","up","do","id","of"]);
   const escapeRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/gu,"\\s+");
   function addAlias(raw,id,priority=0) {
@@ -12,8 +13,8 @@
     const key=keyOf(label);
     if(!key||ambiguous.has(key)||label.length<2)return;
     const strict = label.length<=3 && /^[A-Z0-9]+$/.test(label);
-    if(label.length===2&&!shortTechnical.has(label))return;
-    if(label.length<=3&&!strict&&!/[\p{Script=Cyrillic}]/u.test(label)&&!["SoA","AoS"].includes(label))return;
+    if(label.length===2&&!shortTechnical.has(label)&&!mathShort.has(key))return;
+    if(label.length<=3&&!strict&&!/[\p{Script=Cyrillic}]/u.test(label)&&!["SoA","AoS"].includes(label)&&!mathShort.has(key))return;
     if(!aliases.has(key)||aliases.get(key).priority<priority)
       aliases.set(key,{id,label,strict,priority});
   }
@@ -129,6 +130,7 @@
     trigger=button;button.setAttribute("aria-expanded","true");
     heading.textContent=title||(terms[ids[0]]?.term||"Термины");
     body.replaceChildren(...ids.map(id=>definition(id,!!title)));
+    if(ids.some(id=>/^(ln|lg|exp|isclose|sqrt|log₂|Вещественные|Иррациональное|Предел)\b/i.test(terms[id]?.term)||/^(Вещественные|Иррациональное|Предел)/.test(terms[id]?.term))){const math=create("a","term-full","Полное объяснение в математике ↗");math.href="#doc/MATH_FROM_ZERO.md";body.append(math);}
     if(window.COURSE?.docs?.some(d=>d.id==="GLOSSARY.md")){
       const link=create("a","term-full","Полный словарь ↗");link.href="#doc/GLOSSARY.md";body.append(link);
     }
@@ -167,7 +169,7 @@
     if(root.dataset.termsEnhanced)return;
     root.dataset.termsEnhanced="1";
     const seen=new Set(),ids=new Set(),perBlock=new Map();
-    const blocks=[...root.querySelectorAll("h1,h2,h3,h4")];
+    const blocks=[...root.querySelectorAll("h1,h2,h3,h4,h5,h6")];
     let nextSection=0;
     const nodes=textNodes(root);
     for(const node of nodes){
@@ -179,7 +181,7 @@
         if(!h.contains(p)&&!(h.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING))break;
         nextSection++;seen.clear();
       }
-      const block=p.closest("p,li,td,th,h1,h2,h3,h4,blockquote,.quiz-feedback,.flash-answer,.micro-check-text")||root;
+      const block=p.closest("p,li,td,th,h1,h2,h3,h4,h5,h6,blockquote,.quiz-feedback,.flash-answer,.micro-check-text")||root;
       const inlineCode=p.closest("code");
       // Inline code is annotated ONLY when the entire rendered snippet is
       // an exact curated expression, never arbitrary sub-token replacement.
@@ -217,12 +219,23 @@
       if(d.open)annotation(d,{hint:false});
     }));
   }
+  function decorateCode(code){
+    // Only whole highlighted identifier tokens, preserving original text byte for byte.
+    code.querySelectorAll(".tok-function,.tok-builtin,.tok-keyword,.tok-type").forEach(span=>{
+      if(span.dataset.termToken)return;
+      const token=span.textContent, match=exact(token);
+      if(!match||!mathShort.has(keyOf(token)))return;
+      span.dataset.termToken="1";span.classList.add("term-code-inline");span.tabIndex=0;span.setAttribute("role","button");span.setAttribute("aria-label","Объяснить: "+token);span.setAttribute("aria-haspopup","dialog");span.setAttribute("aria-expanded","false");
+      span.addEventListener("click",event=>{event.stopPropagation();open(span,[match.id]);});span.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open(span,[match.id]);}});
+    });
+  }
   function enhanceCode(root){
     root.querySelectorAll(".code-block").forEach(block=>{
       if(block.dataset.termsCode)return;
       block.dataset.termsCode="1";
       const code=block.querySelector("pre code"), label=block.querySelector(".editor-actions")||block.querySelector(".code-label");
       if(!code||!label)return;
+      decorateCode(code);
       const ids=uniqueIds(code.textContent);
       if(!ids.length)return;
       label.append(control("Термины",ids,"term-code-button","Термины исходника"));
@@ -235,5 +248,5 @@
     for(const block of blocks)annotation(block);
     enhanceCode(root);
   }
-  window.CudaTerms=Object.freeze({enhance,close,matches,exact});
+  window.CudaTerms=Object.freeze({enhance,close,matches,exact,decorateCode});
 })();

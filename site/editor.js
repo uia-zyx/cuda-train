@@ -156,6 +156,7 @@
       pre.setAttribute("aria-label","Исходный код · "+labels[lang]+", "+lines.length+" строк; можно прокручивать");
       const id="editor-find-"+(++counter);
       label.innerHTML='<span class="editor-info"><i aria-hidden="true"></i><strong>'+esc(name==="text"?"Пример":name||labels[lang])+'</strong><span class="editor-meta">'+esc(labels[lang])+' · '+lines.length+' стр.</span></span><span class="editor-actions"><button type="button" class="editor-find-toggle" aria-expanded="false" aria-controls="'+id+'" title="Найти в исходном коде">⌕ <span>Найти</span></button><button type="button" class="editor-wrap-toggle" aria-pressed="false" title="Перенос длинных строк">↵ <span>Перенос</span></button><button type="button" class="editor-copy" aria-label="Копировать исходный код без номеров строк">⧉ <span>Копировать</span></button></span>';
+      window.CudaPlayground?.attach(block,raw,lang,label);
       const find=document.createElement("div");find.id=id;find.className="editor-findbar";find.hidden=true;
       find.innerHTML='<label class="sr-only" for="'+id+'-input">Поиск в коде</label><input id="'+id+'-input" type="search" placeholder="Найти в коде…" autocomplete="off"><span class="editor-match-status" role="status" aria-live="polite"></span><button type="button" class="editor-find-prev" aria-label="Предыдущий результат" title="Предыдущий результат">↑</button><button type="button" class="editor-find-next" aria-label="Следующий результат" title="Следующий результат">↓</button>';
       label.after(find);
@@ -163,6 +164,7 @@
       let hits=[],current=0;
       function draw(scroll=false){
         code.innerHTML=lines.map((ts,i)=>'<span class="code-line" data-ln="'+(i+1)+'"><span class="line-no" data-ln="'+(i+1)+'" aria-hidden="true"></span><span class="code-cell">'+ts.map(t=>paintToken(t,hits,current)).join("")+'</span></span>').join("\n");
+        window.CudaTerms?.decorateCode(code);
         status.textContent=query.value?(hits.length?(current+1)+" / "+hits.length:"0 совпадений"):"Введите текст";
         prev.disabled=next.disabled=!hits.length;
         pre.style.setProperty("--gutter",Math.max(3,String(lines.length).length+2)+"ch");

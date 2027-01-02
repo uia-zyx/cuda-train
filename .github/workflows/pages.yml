@@ -27,6 +27,21 @@ jobs:
         run: python3 site/test_build.py
       - name: Verify source highlighting
         run: node site/test_editor.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/ide/package-lock.json
+      - name: Build optional browser IDE
+        run: |
+          npm ci --prefix site/ide --ignore-scripts --no-audit --no-fund
+          npm run build --prefix site/ide
+      - uses: actions/cache@v4
+        with:
+          path: site/ide/.wheel-cache
+          key: pyodide-wheels-${{ hashFiles('site/ide/package-lock.json', 'site/ide/download_wheels.py') }}
+      - name: Mirror verified Python scientific packages
+        run: python3 site/ide/download_wheels.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
