@@ -185,3 +185,93 @@ for inputs, targets in [([1],[]), ([1,2],[-100,-100])]:
         self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', program],
                                                  text=True, timeout=10),
                          expected_role + expected_sft)
+
+    def test_padding_and_packing_against_lab(self):
+        text = (ROOT / 'DATA_TOKENIZATION.md').read_text(encoding='utf-8')
+        blocks = re.findall(r"```python\n(.*?)\n```", text, re.S)
+        padding = [code for code in blocks if 'fixed = 8 * len(lengths)' in code]
+        packing = [code for code in blocks if 'def pack_examples' in code]
+        self.assertEqual(len(padding), 1)
+        self.assertEqual(len(packing), 1)
+        expected_padding = "фиксированный: 16 8\nдинамический: 10 2\nупакованный: 8 0\n"
+        expected_packing = (
+            "[10, 11, 2, 20, 2]\n"
+            "[-100, 11, 2, -100, 2]\n"
+            "[0, 0, 0, 1, 1]\n"
+            "[0, 1, 2, 0, 1]\n"
+            "1 0 0 0 0\n"
+            "1 1 0 0 0\n"
+            "1 1 1 0 0\n"
+            "0 0 0 1 0\n"
+            "0 0 0 1 1\n"
+            "[(0, 10, 11), (1, 11, 2), (3, 20, 2)]\n"
+        )
+        for code, expected in ((padding[0], expected_padding), (packing[0], expected_packing)):
+            self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', code],
+                                                     text=True, timeout=10), expected)
+
+        lab = str(ROOT / 'lessons/10-transformers/data_tokenization_lab.py')
+        oracle = """
+import copy, itertools, runpy
+module = runpy.run_path(LAB_PATH)
+
+assert module["padding_cost"]([3,5], 2) == (8,10,2)
+
+def independent_reference(examples):
+    # Build permitted intervals independently, then initialize the matrix
+    # only at causal pairs lying inside the same source interval.
+    sizes = [len(tokens) for tokens, _ in examples]
+    length = sum(sizes)
+    mask = [[False] * length for _ in range(length)]
+    ids = []
+    labels = []
+    segments = []
+    positions = []
+    start = 0
+    for s, (tokens, targets) in enumerate(examples):
+        end = start + len(tokens)
+        for i in range(start, end):
+            ids.append(tokens[i-start])
+            labels.append(-100 if i == start else targets[i-start])
+            segments.append(s)
+            positions.append(i-start)
+            for j in range(start, i+1):
+                mask[i][j] = True
+        start = end
+    return ids, labels, segments, positions, mask
+
+checked = 0
+for count in range(1,4):
+    for sizes in itertools.product(range(1,5), repeat=count):
+        examples = []
+        for s, size in enumerate(sizes):
+            ids = [10 + s * 10 + k for k in range(size)]
+            targets = [token if k % 2 == 0 else -100 for k, token in enumerate(ids)]
+            examples.append((ids, targets))
+        before = copy.deepcopy(examples)
+        actual = pack_examples(examples)
+        assert actual == independent_reference(examples)
+        assert actual == module["pack_isolated"](examples)
+        assert examples == before
+        ids, labels, segments, positions, mask = actual
+        assert sum(sum(row) for row in mask) == sum(n*(n+1)//2 for n in sizes)
+        for i in range(len(ids)-1):
+            if segments[i] != segments[i+1]:
+                assert labels[i+1] == -100
+                assert not mask[i+1][i]
+        checked += 1
+assert checked == 84
+
+for bad in [[([], [])], [([1],[])] ]:
+    for fn in (pack_examples, module["pack_isolated"]):
+        try:
+            fn(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid input accepted")
+"""
+        program = padding[0] + "\n" + packing[0] + "\nLAB_PATH=" + repr(lab) + "\n" + oracle
+        self.assertEqual(subprocess.check_output([sys.executable, '-I', '-c', program],
+                                                 text=True, timeout=10),
+                         expected_padding + expected_packing)

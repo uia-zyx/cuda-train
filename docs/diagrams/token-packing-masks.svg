@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" role="img">
+<title>Обычная причинная и изолированная маски для документов длины 3 и 2</title>
+<desc>Две матрицы 5 на 5. При обычной causal маске B читает A через шесть клеток в нижнем левом блоке. При изолированной маске эти клетки становятся нулями. В строке i=4 разрешение j=3 равно 1, но j=2 равно 0. Цвет, цифры и пунктир выделяют междокументные связи.</desc>
+<rect width="640" height="600" rx="14" fill="#ffffff"/>
+<g font-family="Arial,sans-serif" fill="#20242b">
+<text x="24" y="40" font-size="26" font-weight="700">EOS сам не запрещает внимание</text>
+<text x="24" y="70" font-size="19">i — читающая позиция; j — доступная позиция.</text>
+<text x="47" y="119" font-size="21" font-weight="700">Обычная causal</text>
+<text x="151" y="151" font-size="19" text-anchor="middle">j</text><text x="31" y="168" font-size="18">i</text>
+<text x="38" y="207" font-size="19" text-anchor="middle">0</text><text x="76" y="171" font-size="19" text-anchor="middle">0</text>
+<rect x="56" y="180" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="76" y="207" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="98" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="118" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="140" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="160" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="182" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="202" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="224" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="244" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="38" y="249" font-size="19" text-anchor="middle">1</text><text x="118" y="171" font-size="19" text-anchor="middle">1</text>
+<rect x="56" y="222" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="76" y="249" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="98" y="222" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="118" y="249" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="140" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="160" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="182" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="202" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="224" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="244" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="38" y="291" font-size="19" text-anchor="middle">2</text><text x="160" y="171" font-size="19" text-anchor="middle">2</text>
+<rect x="56" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="76" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="98" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="118" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="140" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="160" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="182" y="264" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="202" y="291" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="224" y="264" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="244" y="291" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="38" y="333" font-size="19" text-anchor="middle">3</text><text x="202" y="171" font-size="19" text-anchor="middle">3</text>
+<rect x="56" y="306" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="76" y="333" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="98" y="306" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="118" y="333" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="140" y="306" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="160" y="333" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="182" y="306" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="202" y="333" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="224" y="306" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="244" y="333" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="38" y="375" font-size="19" text-anchor="middle">4</text><text x="244" y="171" font-size="19" text-anchor="middle">4</text>
+<rect x="56" y="348" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="76" y="375" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="98" y="348" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="118" y="375" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="140" y="348" width="41" height="41" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="160" y="375" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="182" y="348" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="202" y="375" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="224" y="348" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="244" y="375" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<path d="M181.5 180V390M56 305.5H266" stroke="#303b48" stroke-width="3"/>
+<text x="47" y="423" font-size="22" font-weight="700">15 разрешённых пар</text>
+<text x="356" y="119" font-size="21" font-weight="700">Изолированная</text>
+<text x="460" y="151" font-size="19" text-anchor="middle">j</text><text x="340" y="168" font-size="18">i</text>
+<text x="347" y="207" font-size="19" text-anchor="middle">0</text><text x="385" y="171" font-size="19" text-anchor="middle">0</text>
+<rect x="365" y="180" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="385" y="207" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="407" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="427" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="449" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="469" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="491" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="511" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="533" y="180" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="553" y="207" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="347" y="249" font-size="19" text-anchor="middle">1</text><text x="427" y="171" font-size="19" text-anchor="middle">1</text>
+<rect x="365" y="222" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="385" y="249" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="407" y="222" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="427" y="249" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="449" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="469" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="491" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="511" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="533" y="222" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="553" y="249" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="347" y="291" font-size="19" text-anchor="middle">2</text><text x="469" y="171" font-size="19" text-anchor="middle">2</text>
+<rect x="365" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="385" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="407" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="427" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="449" y="264" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="469" y="291" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="491" y="264" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="511" y="291" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="533" y="264" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="553" y="291" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="347" y="333" font-size="19" text-anchor="middle">3</text><text x="511" y="171" font-size="19" text-anchor="middle">3</text>
+<rect x="365" y="306" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="385" y="333" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="407" y="306" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="427" y="333" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="449" y="306" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="469" y="333" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="491" y="306" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="511" y="333" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="533" y="306" width="41" height="41" fill="#f1f3f5" stroke="#a7b0ba" stroke-width="1"/><text x="553" y="333" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<text x="347" y="375" font-size="19" text-anchor="middle">4</text><text x="553" y="171" font-size="19" text-anchor="middle">4</text>
+<rect x="365" y="348" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="385" y="375" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="407" y="348" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="427" y="375" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="449" y="348" width="41" height="41" fill="#fff2df" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="469" y="375" text-anchor="middle" font-size="22" font-weight="700">0</text>
+<rect x="491" y="348" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="511" y="375" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="533" y="348" width="41" height="41" fill="#deebfc" stroke="#a7b0ba" stroke-width="1"/><text x="553" y="375" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<path d="M490.5 180V390M365 305.5H575" stroke="#303b48" stroke-width="3"/>
+<text x="356" y="423" font-size="22" font-weight="700">9 разрешённых пар</text>
+<path d="M25 446H615" stroke="#d5d9de" stroke-width="1.5"/><rect x="26" y="468" width="34" height="24" fill="#ffd6a8" stroke="#b65c15" stroke-width="2" stroke-dasharray="4 2"/><text x="74" y="487" font-size="20">Между A и B: 6 клеток 1 → 0.</text><text x="26" y="525" font-size="20">Глобальные позиции 0,1,2 принадлежат A.</text><text x="26" y="553" font-size="20">Глобальные позиции 3,4 принадлежат B.</text><text x="26" y="583" font-size="19" fill="#414b58">1 — доступ разрешён, 0 — запрещён.</text></g></svg>
