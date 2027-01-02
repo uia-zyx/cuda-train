@@ -29,10 +29,12 @@ class BeginnerNeuralExamples(unittest.TestCase):
     def test_exact_optimizer_first_step(self):
         markdown = (ROOT / 'TRAINING.md').read_text(encoding='utf-8')
         snippets = re.findall(r'```python\n(.*?)\n```', markdown, re.S)
-        self.assertEqual(len(snippets), 1)
-        result = subprocess.run([sys.executable, '-I', '-c', snippets[0]],
-                                check=True, capture_output=True, text=True, timeout=10)
-        self.assertIn('1.6 1.9 1.898', result.stdout)
+        expected = ['1.6 1.9 1.898','[0.0, 0.05, 0.1, 0.088284, 0.06, 0.031716, 0.02]','4.666667 5.5 1.533333','[0.6, 0.8] 1.0']
+        self.assertEqual(len(snippets), len(expected))
+        for snippet, output in zip(snippets,expected):
+            with self.subTest(output=output):
+                result = subprocess.run([sys.executable, '-I', '-c', snippet],check=True,capture_output=True,text=True,timeout=10)
+                self.assertIn(output, result.stdout)
 
 
 if __name__ == '__main__':
