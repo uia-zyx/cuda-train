@@ -1,0 +1,24 @@
+"""Run exact introductory neural-network examples from the reader."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class BeginnerNeuralExamples(unittest.TestCase):
+    def test_exact_examples(self):
+        markdown = (ROOT / 'NEURAL_NETWORKS_FROM_ZERO.md').read_text(encoding='utf-8')
+        expected = ['[0.245, 0.665, 0.09] 0.408', '42.0 42.0 32.9476',
+                    '[0.330238, 0.669762] [0.660477, 2.679046]']
+        snippets = re.findall(r'```python\n(.*?)\n```', markdown, re.S)
+        self.assertEqual(len(snippets), len(expected))
+        for snippet, output in zip(snippets, expected):
+            with self.subTest(output=output):
+                result = subprocess.run([sys.executable, '-I', '-c', snippet],
+                                        check=True, capture_output=True, text=True, timeout=10)
+                self.assertIn(output, result.stdout)
+
+if __name__ == '__main__':
+    unittest.main()
